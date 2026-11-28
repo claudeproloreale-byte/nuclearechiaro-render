@@ -6,8 +6,8 @@
 //   B7  36,5–42   zoom indietro: i tre circuiti e le "pareti"                    B8  42,5–48,5 la collina gira: centrale sul mare
 //   B9  49–56     ritorno alla centrale con le torri, torta 26% / 74%                   B10 56,5–64  torre trasparente: pioggia, aria, vapore
 //   B11 64,5–71   camera alla bocca della torre                                  B12 71,5–75,5 acqua fresca che torna, torre che si richiude
-//   B13 76–84     estate: la collina gira sulla centrale del grande fiume              B14 84,5–89  inquadratura larga, pennacchi fra le nuvole
-//   B15 89,5–91,9 saluto; paesaggio pulito fino a 93,9
+//   (B13 tolta nella revisione della v2)                                         B14 76–80,5  inquadratura larga, pennacchi fra le nuvole
+//   B15 81–83,4   saluto; paesaggio pulito fino a 85,4
 import { track, smooth, ramp, win, clamp01 } from '/comune/base.js';
 import { rt, B } from '../tempi.js';
 import { PHI_MARE, PHI_FIUME } from './mondo.js';
@@ -30,11 +30,11 @@ export const CAM = track(rt([
   [0, CAM_B1a], [5.0, CAM_B1b], [5.6, CAM_B1b], [9.6, CAM_B2], [10.6, CAM_B2], [14.2, CAM_W], [15.6, CAM_W], [17.4, CAM_IMPIANTO],
   [29.6, CAM_IMPIANTO], [31.4, CAM_COND], [36.2, CAM_COND], [38.4, CAM_TRE], [42.6, CAM_TRE], [44.4, CAM_MARE], [48.8, CAM_MARE],
   [50.8, CAM_FIUME], [56.4, CAM_FIUME], [58.2, CAM_TORRE], [64.6, CAM_TORRE], [67.2, CAM_BOCCA], [71.4, CAM_BOCCA], [73.2, CAM_RITORNO],
-  [75.6, CAM_RITORNO], [77.4, CAM_ESTATE], [84.4, CAM_ESTATE], [86.4, CAM_FINE], [93.9, CAM_FINE],
+  [75.6, CAM_RITORNO], [77.6, CAM_FINE], [85.4, CAM_FINE],
 ]));
-export const FOV = track(rt([[0, 44], [10.6, 44], [14.2, 30], [56.4, 30], [58.2, 36], [64.6, 36], [67.2, 40], [71.4, 40], [73.2, 40], [75.6, 40], [77.4, 30], [84.4, 30], [86.4, 44], [93.9, 44]]));
+export const FOV = track(rt([[0, 44], [10.6, 44], [14.2, 30], [56.4, 30], [58.2, 36], [64.6, 36], [67.2, 40], [71.4, 40], [73.2, 40], [75.6, 40], [77.6, 44], [85.4, 44]]));
 // rotazione della collina: mare a sinistra (gira in senso orario), grande fiume a destra
-export const GIRO = track(rt([[0, 0], [42.7, 0], [44.5, -PHI_MARE], [49.0, -PHI_MARE], [50.8, 0], [75.7, 0], [77.3, -PHI_FIUME], [84.1, -PHI_FIUME], [85.8, 0]]));
+export const GIRO = track(rt([[0, 0], [42.7, 0], [44.5, -PHI_MARE], [49.0, -PHI_MARE], [50.8, 0]]));
 const CUPOLA = track(rt([[15.4, 1], [16.6, 0.1], [41.6, 0.1], [42.6, 1]]));
 const SALA = track(rt([[15.8, 1], [17.0, 0.1], [41.6, 0.1], [42.6, 1]]));
 const TORRE_APRE = track(rt([[57.2, 1], [58.3, 0.08], [74.4, 0.08], [75.6, 1]]));
@@ -44,14 +44,14 @@ export const CIRC = { primario: 31.9, secondario: 33.1, terzo: 34.9, spenti: [41
 export function stato(tn, t) {
   const off = 1 - smooth(ramp(t, ...CIRC.spenti));
   const on = k => smooth(ramp(t, k, k + 0.5)) * off;
-  const estate = smooth(ramp(t, 76.0, 77.2)) * (1 - smooth(ramp(t, 84.2, 85.4)));
+  const estate = 0;   // B13 (estate sul grande fiume) tolta nella revisione della v2
   // B13: «abbassa la potenza» → la macchia tiepida dello scarico nel fiume si restringe
   const caldoFiume = 0.75 - 0.45 * smooth(ramp(t, 80.6, 81.8));
   const pennacchio = 1;
   return {
     cam: CAM(tn), fov: FOV(tn), giro: GIRO(tn), estate,
     pesci: 0, pesciMare: win(t, 43.6, 49.2, 0.5), mare: win(t, 45.0, 48.6, 0.4),
-    pesciFiume: win(t, 76.8, 84.2, 0.5), fiumeG: win(t, 77.4, 83.9, 0.4), caldoFiume,
+    pesciFiume: 0, fiumeG: 0, caldoFiume,
     centrale: {
       cupola: CUPOLA(tn), sala: SALA(tn), circ: [on(CIRC.primario), on(CIRC.secondario), Math.max(on(CIRC.terzo), win(t, 71.8, 75.6, 0.5))], pareti: win(t, 38.3, 41.8, 0.5),
       torre: {

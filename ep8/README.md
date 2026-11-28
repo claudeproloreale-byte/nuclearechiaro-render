@@ -2,7 +2,12 @@
 
 **Scaletta di riferimento: nell'app di produzione** (https://claude.ai/artifact/LKLS4NqcETV4Hw6c2gwk4S, `scalette/p8`; versioni in `versioni/p8-v<k>`). Come si lavora: `piano app/app.md` nel progetto. Note su dati e fonti: `nuclearechiaro video 8/scaletta.md` nel progetto.
 
-**Stato:** v2 (28/11/2026), 93,9 s, 540×960, senza audio (labiale simulato).
+**Stato:** v3 (28/11/2026), 85,4 s, 540×960, senza audio (labiale simulato).
+- **v3:** tolta la B13 (estate sul grande fiume) per accorciare il video; B14 e B15 anticipate di 8,5 s. Corrette le 3 note della v2:
+  - B2: disco della pentola più grande (raggio 0,66) e più al centro (x 0,36, y 1,58).
+  - B6: verso la torre i capi del terzo circuito sono scambiati (caldo esce a destra e passa davanti, freddo a sinistra e resta dietro): i tubi non si incrociano più. Sul mare restano come prima.
+  - B9: icona del fiume ridisegnata (prato ovale, fiume che serpeggia e si allarga, increspature, canne), un po' più grande.
+  - Il sito del grande fiume resta nel mondo (dietro la collina) ma non si vede più; `estate`, `pesciFiume`, `fiumeG` a 0.
 - **v2:** corrette le 9 note della v1 e la B9 nuova della scaletta.
   - B9: niente più giro verso il carbone; torta 26% azzurro (con una torre) / 74% bianco (con un fiume), dalle ore 12 in senso orario.
   - B13: la collina gira sulla centrale del grande fiume (senza torri, al posto del sito a carbone). Presa a monte e scarico a valle; su «abbassa la potenza» la macchia tiepida si restringe.
@@ -31,10 +36,10 @@ Collina che ruota come un piccolo pianeta (come nella puntata 2) con tre luoghi:
 | Montaggio | `video/ep8.js` |
 
 ## Tempi (scaletta)
-B1 0,5–5,0 · B2 5,5–10,0 · B3 10,5–14,5 · B4 15,0–22,0 · B5 22,5–29,0 · B6 29,5–36,0 · B7 36,5–42,0 · B8 42,5–48,5 · B9 49,0–56,0 · B10 56,5–64,0 · B11 64,5–71,0 · B12 71,5–75,5 · B13 76,0–84,0 · B14 84,5–89,0 · B15 89,5–91,9 · paesaggio pulito 92,4–93,9.
-Rotazioni della collina: verso il mare 42,7–44,5, ritorno 49,0–50,8; verso il grande fiume 75,7–77,3, ritorno 84,1–85,8. Torta della B9: 51,7–56,4.
+B1 0,5–5,0 · B2 5,5–10,0 · B3 10,5–14,5 · B4 15,0–22,0 · B5 22,5–29,0 · B6 29,5–36,0 · B7 36,5–42,0 · B8 42,5–48,5 · B9 49,0–56,0 · B10 56,5–64,0 · B11 64,5–71,0 · B12 71,5–75,5 · (B13 tolta) · B14 76,0–80,5 · B15 81,0–83,4 · paesaggio pulito 83,9–85,4.
+Rotazioni della collina: verso il mare 42,7–44,5, ritorno 49,0–50,8 (la rotazione verso il grande fiume è stata tolta con la B13). Torta della B9: 51,7–56,4.
 
 ## Rendering
 Prova a metà risoluzione: `PAGE='ep8.html?w=540&h=960' VW=540 VH=960 node render.js still 2,20,46,61,80`.
-Video intero a metà risoluzione (circa 0,2 s per fotogramma, due processi): `seg 0 1409 a.mp4` e `seg 1409 2817 b.mp4`.
+Video intero a metà risoluzione (circa 0,2 s per fotogramma, due processi): `seg 0 1281 a.mp4` e `seg 1281 2562 b.mp4`.
 `node_modules`: come la puntata 7 (`npm install` nella cartella `video`).

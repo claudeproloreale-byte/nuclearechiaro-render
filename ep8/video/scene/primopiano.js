@@ -10,7 +10,7 @@ import { THREE, V, ramp, smooth, pop, clamp01, lerp, hash, std, basic, mesh, win
 import { TRAME } from './fumo.js';
 
 export const PENTOLA = [5.7, 10.4], TORTA = [18.6, 26.6], TERZO = 19.7, STACCO = 22.9, TERMO = [23.3, 26.6], CARBONE = [27.0, 29.4], GAS = [28.1, 29.4];
-export const OMINO = [68.9, 71.4], TERMO_FIUME = [77.3, 83.9];
+export const OMINO = [68.9, 71.4], TERMO_FIUME = [-9, -8]   // B13 tolta;
 
 // sbuffi di vapore dentro un'icona (sprite del primo piano)
 function vapore(parent, n, o = {}) {
@@ -29,7 +29,7 @@ export function creaPrimoPiano8(I, hud) {
   const icone = [];
   const edgeM = std(0x2f5fb0, { roughness: 0.5 });
   // ---------------- B2 pentola
-  const icP = I.icon(0.78, 1.72, 0.46); icone.push(icP);
+  const icP = I.icon(0.36, 1.58, 0.66);   // nota v2: più grande e più al centro icone.push(icP);
   const steel = std(0xb9c6d8, { metalness: 0.5, roughness: 0.35 }), steelD = std(0x8a9ab0, { metalness: 0.5, roughness: 0.4 });
   { const g = new THREE.Group(); g.position.y = -0.16; g.rotation.x = 0.32; icP.c.add(g);
     mesh(new THREE.CylinderGeometry(0.25, 0.22, 0.24, 40, 1, true), std(0xb9c6d8, { metalness: 0.5, roughness: 0.35, side: THREE.DoubleSide }), g, V(0, 0, 0));
@@ -132,8 +132,24 @@ export function creaPrimoPiano8(I, hud) {
     mesh(new THREE.LatheGeometry(prof, 24), std(0xffffff, { roughness: 0.9, emissive: 0xdfe8f5, emissiveIntensity: 0.3 }), torre9, V(0, -0.1, 0));
     mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.02, 24, 1, true), std(0xe8604a), torre9, V(0, 0.075, 0)); }
   const vap9 = vapore(torre9, 6, { y: 0.1, sale: 0.09, larg: 0.03, s0: 0.035, vita: 1.8, seme: 9, vento: 0.02 });
-  const fiume9 = new THREE.Group(); fiume9.position.copy(dir((P26 + 1) * PI, R9 * 0.52)); ic9.c.add(fiume9);
-  for (let k = 0; k < 3; k++) { const pts = []; for (let i = 0; i <= 20; i++) { const u = i / 20; pts.push(V(-0.11 + u * 0.22, (1 - k) * 0.045 + Math.sin(u * PI * 3) * 0.014, 0)); } mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 30, 0.011, 6), basic(0x3f9be8), fiume9); }
+  const fiume9 = new THREE.Group(); fiume9.position.copy(dir((P26 + 1) * PI, R9 * 0.47)); fiume9.scale.setScalar(1.3); ic9.c.add(fiume9);
+  { // nota v2: icona del fiume più bella — prato ovale, fiume che serpeggia e si allarga verso chi guarda, increspature, canne
+    const prato = mesh(new THREE.CircleGeometry(0.15, 40), basic(0x7cc96a), fiume9, V(0, 0, -0.004)); prato.scale.set(1.05, 0.8, 1);
+    mesh(new THREE.CircleGeometry(0.15, 40), basic(0x5fb257), fiume9, V(0, -0.035, -0.006)).scale.set(1.08, 0.72, 1);
+    const cl = u => [Math.sin(u * PI * 1.6 + 0.4) * 0.05 - 0.02 + u * 0.03, 0.11 - u * 0.22, 0.008 + u * 0.03];   // x, y, mezza larghezza
+    const sx = [], dx = []; for (let i = 0; i <= 24; i++) { const u = i / 24, [x, y, w] = cl(u); sx.push(new THREE.Vector2(x - w, y)); dx.push(new THREE.Vector2(x + w, y)); }
+    const sh = new THREE.Shape([...sx, ...dx.reverse()]);
+    mesh(new THREE.ShapeGeometry(sh, 24), basic(0x3f9be8), fiume9, V(0, 0, 0));
+    const sh2 = new THREE.Shape([...sx.map(p => new THREE.Vector2(p.x + 0.004, p.y)), ...dx.map(p => new THREE.Vector2(p.x - 0.004, p.y))]);
+    mesh(new THREE.ShapeGeometry(sh2, 24), basic(0x6fc0f5), fiume9, V(0, 0, 0.001)).scale.set(1, 1, 1);
+    // increspature bianche sull'acqua
+    [[0.3, 0.5], [0.55, 0.6], [0.8, 0.7]].forEach(([u, l]) => { const [x, y, w] = cl(u); const pts = []; for (let i = 0; i <= 8; i++) { const v = i / 8; pts.push(V(x - w * l + v * 2 * w * l, y + Math.sin(v * PI * 2) * 0.006, 0.003)); } mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 12, 0.0055, 5), basic(0xffffff), fiume9); });
+    // canne sulle rive
+    const cannaM = basic(0x3f8f3a), testaM = basic(0x8a5a2b);
+    [[-0.1, -0.03, 0.07], [-0.085, -0.04, 0.055], [0.1, 0.02, 0.06], [0.115, 0.01, 0.045]].forEach(([x, y, h]) => {
+      mesh(new THREE.PlaneGeometry(0.007, h), cannaM, fiume9, V(x, y + h / 2, 0.004));
+      mesh(new THREE.CircleGeometry(0.009, 10), testaM, fiume9, V(x, y + h, 0.005)).scale.set(0.8, 1.8, 1); });
+  }
   const TORTA9 = [51.7, 56.4];
 
   function aggiorna(t, tn) {

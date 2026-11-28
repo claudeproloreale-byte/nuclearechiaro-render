@@ -131,8 +131,12 @@ export function creaCentrale8(world, o = {}) {
     // davanti alla centrale, ben in vista: escono dalla sala turbine, corrono a terra verso sinistra ed entrano nella torre T1 dal davanti
     // caldo (fuori) e freddo (dentro) paralleli
     const [tx, tz] = T1, ty = hillY(tx, tz) - 0.1;
-    hotC = pipeCurve([...capoCaldo, g0(-1.6, -36.35, 0.22), g0(-4.6, -36.3, 0.22), g0(-6.75, -37.2, 0.22), g0(-7.05, -39.6, 0.22), V(tx - 0.05, ty + 0.3, -41.6), V(tx, ty + 0.45, tz + 1.2), V(tx, ty + 1.1, tz), V(tx, ty + 2.5, tz)]);
-    coldC = pipeCurve([V(tx + 0.45, ty + 0.2, -41.3), g0(-6.4, -39.5, 0.14), g0(-6.15, -37.6, 0.14), g0(-4.6, -36.85, 0.14), g0(-1.2, -36.9, 0.14), ...capoFreddo]);
+    // (nota v2) i capi sono scambiati rispetto al mare: il caldo esce a destra e passa davanti, il freddo esce a sinistra e resta dietro,
+    // così i due tubi non si incrociano davanti alla sala turbine
+    const capoCaldoT = [hl(CDX + 0.42, CDY - 0.2, TZ + 0.55).add(hallG.position), V(CDX + 0.42, CDY - 0.2, -38.0), V(CDX + 0.45, HG + 0.22, -37.45)];
+    const capoFreddoT = [V(CDX - 0.45, HG + 0.14, -37.6), V(CDX - 0.42, CDY - 0.2, -38.0), hl(CDX - 0.42, CDY - 0.2, TZ + 0.55).add(hallG.position)];
+    hotC = pipeCurve([...capoCaldoT, g0(CDX + 0.3, -36.5, 0.22), g0(-1.6, -36.35, 0.22), g0(-4.6, -36.3, 0.22), g0(-6.75, -37.2, 0.22), g0(-7.05, -39.6, 0.22), V(tx - 0.05, ty + 0.3, -41.6), V(tx, ty + 0.45, tz + 1.2), V(tx, ty + 1.1, tz), V(tx, ty + 2.5, tz)]);
+    coldC = pipeCurve([V(tx + 0.45, ty + 0.2, -41.3), g0(-6.4, -39.5, 0.14), g0(-6.15, -37.6, 0.14), g0(-4.6, -36.85, 0.14), g0(-1.3, -36.95, 0.14), ...capoFreddoT]);
     tube(hotC, 0.085, hotPipeM, world, 240); tube(coldC, 0.085, terPipeM, world, 240);
   } else if (uscita === 'mare') {
     // presa e scarico: tubi che scendono verso l'acqua (mareA = presa, mareB = scarico, punti del sito)
