@@ -1,4 +1,5 @@
-# Puntata 8 — voce dell'autore (p8-voce_1-mejorada-v2.mp3, versione migliorata, mandata in chat il 29/11/2026, 99,4 s, 31 frasi
+# Puntata 8 — voce dell'autore (p8-voce_2-mejorada-v2.mp3, versione migliorata, mandata in chat il 29/11/2026 sera: B1 rifatta,
+# il resto come la prima registrazione; 99,6 s, 32 frasi
 # rilevate a -50 dB con detect8.py -> phrases_raw.json). Stesso metodo della puntata 7 (ep7/audio/voice_ep7.py):
 # ogni battuta della scaletta si appoggia sulla voce; dove la voce è più lunga l'animazione rallenta, dove è più corta
 # l'animazione va alla sua velocità e la pausa dopo si allunga (tranne la B1, che si stringe sulla voce: è il gancio).
@@ -13,44 +14,45 @@ a, sr = sf.read('voce_in.wav', dtype='float64')
 if a.ndim > 1: a = a.mean(1)
 FPS = 30
 PH = json.load(open('phrases_raw.json'))
-# testo registrato (trascrizione di controllo, Whisper small). B10 e B11 sono registrate con parole diverse dalla scaletta:
-#  0 Questo non è fumo! | 1 La nuvola bianca che esce fuori da una centrale nucleare è acqua. | 2 La stessa che esce dalla pentola quando cuoci la pasta.
+# testo registrato (confermato dall'autore il 29/11/2026):
+#  0 Questo NON È FUMO! | 1 La nuvola bianca che esce fuori da una centrale nucleare è acqua. | 2 La stessa che esce dalla pentola quando cuoci la pasta.
 #  3 Ma perché una centrale deve buttare fuori tutto questo calore?
-#  4 Il reattore scalda l'acqua, | 5 il vapore fa girare la turbina… | 6 ma solo circa un terzo del calore diventa elettricità.
-#  7 Il resto va tolto: | 8 lo chiede la fisica, | 9 e vale per tutte le centrali a vapore, anche a carbone e a gas.
-#  10 Dopo la turbina il vapore deve tornare acqua: | 11 succede nel condensatore, | 12 raffreddato da un terzo circuito.
-#  13 I circuiti sono separati: | 14 l'acqua del reattore non incontra mai quella che va fuori.
-#  15 Vicino al mare o a un grande fiume, l'acqua si prende fresca e si restituisce un po' più tiepida.
-#  16 Le torri di raffreddamento servono dove l'acqua è poca. | 17 Tre quarti delle centrali nucleari non le hanno nemmeno.
-#  18 Dentro la torre | 19 l'acqua cade a pioggia | 20 e una piccola parte evapora. | 21 L'aria invece entra dal basso | 22 e sale, portando via il calore.
-#  23 Uscendo dalla torre, il vapore incontra l'aria fredda e si trasforma in piccole goccioline. | 24 Queste formano la nuvola bianca, | 25 come il tuo fiato d'inverno.
-#  26 Il resto dell'acqua, ormai fresca, torna al condensatore.
-#  27 Quindi quella nuvola non è inquinamento: | 28 è acqua che sale in cielo (da confermare con l'autore).
-#  29 Hai qualche domanda? | 30 Fammela nei commenti!
+#  4 Il reattore scalda l'acqua, | 5 il vapore fa girare la turbina, | 6 ma solo circa un terzo del calore diventa elettricità.
+#  7 Il resto va tolto: | 8 lo chiede la fisica, e vale per tutte le centrali a vapore, anche a carbone e a gas.
+#  9 Dopo la turbina il vapore deve tornare acqua: | 10 succede nel condensatore, | 11 raffreddato da un terzo circuito.
+#  12 I circuiti sono separati: | 13 l'acqua del reattore non incontra mai quella che va fuori.
+#  14 Vicino al mare o a un grande fiume, l'acqua si prende fresca e si restituisce un po' più tiepida.
+#  15 Le torri di raffreddamento servono dove l'acqua è poca. | 16 Tre quarti delle centrali nucleari non le hanno nemmeno.
+#  17 Dentro la torre, | 18 l'acqua cade a pioggia | 19 e una piccola parte evapora, | 20 l'aria invece entra dal basso | 21 e sale, portando via il calore.
+#  22 Uscendo dalla torre, il vapore incontra l'aria fredda | 23 e si trasforma in piccole goccioline. | 24 Queste formano la nuvola bianca. | 25 Come il tuo fiato d'inverno.
+#  26 Il resto dell'acqua, ormai fresca, | 27 torna al condensatore.
+#  28 Quindi quella nuvola non è inquinamento: | 29 è acqua che sale in cielo.
+#  30 Hai qualche domanda? | 31 Fammela nei commenti!
 # battute: (id, inizio, fine di scaletta (ep8/video/tempi.js, B), frasi, ancore [(t scaletta, frase, istante nella registrazione)])
 BLK = [
   ('b1', 0.5, 3.0, [0], []),
-  ('b2', 3.5, 10.0, [1, 2], [(6.8, 2, 8.84)]),                               # la pentola compare su «pentola»
+  ('b2', 3.5, 10.0, [1, 2], [(6.8, 2, 9.01)]),                               # la pentola compare su «pentola»
   ('b3', 10.5, 14.5, [3], []),
-  ('b4', 15.0, 22.0, [4, 5, 6], [(18.6, 6, 20.24), (19.7, 6, 21.13)]),      # la torta compare su «ma solo», lo spicchio su «un terzo»
-  ('b5', 22.5, 29.0, [7, 8, 9], [(22.9, 7, 24.87),                           # lo spicchio si stacca su «il resto»
-                                 (27.0, 9, 30.76), (28.1, 9, 31.3)]),       # carbone e gas sulle parole
-  ('b6', 29.5, 36.0, [10, 11, 12], [(33.1, 11, 37.52)]),                     # il terzo circuito si accende su «condensatore»
-  ('b7', 36.5, 42.0, [13, 14], [(38.3, 14, 43.79)]),                         # pareti luminose su «l'acqua del reattore»
-  ('b8', 42.5, 48.5, [15], [(45.0, 15, 51.78)]),                             # l'acqua entra ed esce su «si prende fresca»
-  ('b9', 49.0, 56.0, [16, 17], [(51.7, 17, 60.01)]),                         # la torta 26/74 su «tre quarti»
-  ('b10', 56.5, 64.0, [18, 19, 20, 21, 22], [(58.4, 19, 65.35),             # pioggia su «l'acqua cade a pioggia»
-                                              (60.3, 20, 68.3),              # vapore su «evapora»
-                                              (61.8, 21, 69.65)]),           # aria su «l'aria invece entra dal basso»
-  ('b11', 64.5, 71.0, [23, 24, 25], [(68.9, 25, 83.59)]),                    # l'omino su «come il tuo fiato d'inverno»
-  ('b12', 71.5, 75.5, [26], [(72.0, 26, 87.81)]),                            # l'acqua torna fresca su «fresca»
-  ('b14', 76.0, 80.5, [27, 28], []),
-  ('b15', 81.0, 83.4, [29, 30], [(81.9, 30, 98.35)]),                        # la mascotte indica i commenti su «fammela nei commenti»
+  ('b4', 15.0, 22.0, [4, 5, 6], [(18.6, 6, 20.41), (19.7, 6, 21.30)]),      # la torta compare su «ma solo», lo spicchio su «un terzo»
+  ('b5', 22.5, 29.0, [7, 8], [(22.9, 7, 25.45),                              # lo spicchio si stacca su «il resto»
+                              (27.0, 8, 30.94), (28.1, 8, 31.48)]),         # carbone e gas sulle parole
+  ('b6', 29.5, 36.0, [9, 10, 11], [(33.1, 10, 37.70)]),                      # il terzo circuito si accende su «condensatore»
+  ('b7', 36.5, 42.0, [12, 13], [(38.3, 13, 43.97)]),                         # pareti luminose su «l'acqua del reattore»
+  ('b8', 42.5, 48.5, [14], [(45.0, 14, 51.96)]),                             # l'acqua entra ed esce su «si prende fresca»
+  ('b9', 49.0, 56.0, [15, 16], [(51.7, 16, 60.19)]),                         # la torta 26/74 su «tre quarti»
+  ('b10', 56.5, 64.0, [17, 18, 19, 20, 21], [(58.4, 18, 65.53),             # pioggia su «l'acqua cade a pioggia»
+                                              (60.3, 19, 68.48),             # vapore su «evapora»
+                                              (61.8, 20, 69.83)]),           # aria su «l'aria invece entra dal basso»
+  ('b11', 64.5, 71.0, [22, 23, 24, 25], [(68.9, 25, 83.77)]),                # l'omino su «come il tuo fiato d'inverno»
+  ('b12', 71.5, 75.5, [26, 27], [(72.0, 26, 87.97)]),                        # l'acqua torna fresca su «fresca»
+  ('b14', 76.0, 80.5, [28, 29], []),
+  ('b15', 81.0, 83.4, [30, 31], [(81.9, 31, 98.52)]),                        # la mascotte indica i commenti su «fammela nei commenti»
 ]
 COMPRIMI = {'b1'}    # la B1 segue la voce (gancio): niente pausa lunga dopo «Questo non è fumo!»
 INTRA = 0.7          # pausa massima fra frasi della stessa battuta
-PB = 1.0             # pausa fra una battuta e l'altra, circa 1 s (richiesta dell'autore del 26/11/2026)
+PB = 0.7             # pausa fra una battuta e l'altra: 0,7 s (l'autore il 29/11/2026: video un po' più veloce; prima circa 1 s)
 DOPO_ANCORA = 0.5
+CODA = 0.7           # dopo l'ultima ancora l'animazione può andare fino a 1/0,7 volte più veloce (29/11/2026: video un po' più veloce)
 EXIT_DOPO, TAIL = 1.0, 1.5
 EXIT_S, END_S = 83.9, 85.4
 
@@ -71,11 +73,11 @@ for bi, (bid, ss, se, idx, anc) in enumerate(BLK):
     if bid in COMPRIMI:
         W.append([se, round(vend + 0.2, 3)]); r = vend + PB * 0.7
     elif s_a < se:
-        v_se = max(vend, v_a + (se - s_a)); W.append([se, round(v_se, 3)])
-        r = max(vend + PB, v_se + 0.3)
+        v_se = max(vend, v_a + (se - s_a) * CODA); W.append([se, round(v_se, 3)])
+        r = max(vend + PB, v_se + 0.2)
     else:
-        r = max(vend + PB, v_a + max(DOPO_ANCORA, ns - s_a))
-last = starts[30] + PH[30][1] - PH[30][0]
+        r = max(vend + PB, v_a + max(DOPO_ANCORA, (ns - s_a) * CODA))
+last = starts[-1] + PH[-1][1] - PH[-1][0]
 W.append([EXIT_S, round(last + EXIT_DOPO, 3)]); W.append([END_S, round(last + EXIT_DOPO + TAIL, 3)])
 for p, q in zip(W, W[1:]): assert q[0] > p[0] and q[1] > p[1], (p, q)
 TOTAL = W[-1][1]
