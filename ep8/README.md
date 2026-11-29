@@ -2,7 +2,8 @@
 
 **Scaletta di riferimento: nell'app di produzione** (https://claude.ai/artifact/LKLS4NqcETV4Hw6c2gwk4S, `scalette/p8`; versioni in `versioni/p8-v<k>`). Come si lavora: `piano app/app.md` nel progetto. Note su dati e fonti: `nuclearechiaro video 8/scaletta.md` nel progetto.
 
-**Stato:** v6 (29/11/2026), 85,4 s, 540×960, senza audio (labiale simulato).
+**Stato:** v7 (29/11/2026), 85,4 s, 540×960, senza audio (labiale simulato).
+- **v7:** nota della v6: nella B1 la mascotte indica la nuvola con la mano sinistra (`handL`, posa `NUVOLA`, con piccolo movimento 1,0–3,0) e guarda in alto a sinistra; occhi spalancati (`wide`) spostati sulla B1. `comune/mascotte.js` accetta ora `handL` facoltativo (le altre puntate non cambiano).
 - **v6:** nuove B1 («Questo NON È FUMO!», 2,5 s) e B2 (6,5 s) dell'autore. `B.b1` = 0,5–3,0, `B.b2` = 3,5–10,0; camera B1a→B1b entro 3,0, poi sale fino a CAM_B2 a 9,6; `PENTOLA` = 6,8–10,4; mascotte: sopracciglia e dito 0,6–3,5, sorriso pieno da 6,5. Il resto del video non si sposta.
 - **v5:** note della v4:
   - B6: le sferette del terzo circuito (`terHot`, `terCold`) sono visibili solo con `ct > 0,02` (prima spuntavano dalle curve come un segno giallo per tutto il video); scala 1 + 0,55·ct.
