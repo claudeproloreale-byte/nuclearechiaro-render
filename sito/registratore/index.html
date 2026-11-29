@@ -47,8 +47,17 @@ main{max-width:980px;margin:0 auto;padding:clamp(14px,3vw,32px) max(3vw,14px) 60
 .ctrl{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px;margin-top:16px}
 #rec{background:var(--coral);border-color:var(--coral);color:#fff;font-size:18px;min-height:64px}
 #rec.stop{background:var(--ink);border-color:var(--ink);color:var(--night)}
-.ctrl2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.ctrl2{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
 .info{min-height:24px;margin-top:10px}
+.takes{display:grid;gap:6px;margin-top:12px}
+.takes .hd{font:600 14px Inter;color:var(--soft)}
+.tk{display:grid;grid-template-columns:48px minmax(0,1fr) auto 48px;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px}
+.tk.sel{border-color:var(--green);box-shadow:inset 4px 0 0 var(--green)}
+.tk button{min-height:44px;padding:0 12px;border-radius:10px}
+.tk .tp{padding:0}.tk .td{padding:0;color:var(--soft)}.tk .td.arm{background:var(--coral);border-color:var(--coral);color:#fff}
+.tk .tl{display:grid;line-height:1.25}.tk .tl b{font:600 16px Poppins}.tk .tl span{font-size:13px;color:var(--soft)}
+.tk .ts.on{background:var(--green);border-color:var(--green);color:var(--night)}
+.strip button .c{font:600 11px Inter;color:var(--soft);margin-left:4px}.strip button.on .c{color:var(--night)}
 .warn{color:var(--yellow)}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:12px;margin-top:28px}
 .opts{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
@@ -81,7 +90,7 @@ kbd{font:600 13px Inter;border:1px solid var(--line);border-radius:6px;padding:1
     <div><button class="main" id="demo">Prova con una battuta</button></div>
   </section>
   <section id="rec-ui" hidden>
-    <div class="row" style="justify-content:space-between"><span class="muted small" id="count"></span><span class="muted small keys">Tasti: <kbd>Spazio</kbd> registra/stop · <kbd>R</kbd> riascolta · <kbd>←</kbd> <kbd>→</kbd></span></div>
+    <div class="row" style="justify-content:space-between"><span class="muted small" id="count"></span><span class="muted small keys">Tasti: <kbd>Spazio</kbd> registra/stop · <kbd>R</kbd> riascolta · <kbd>1</kbd>–<kbd>9</kbd> scegli la take · <kbd>←</kbd> <kbd>→</kbd></span></div>
     <nav class="strip" id="strip" aria-label="Battute"></nav>
     <div class="prompter" id="prompter">
       <span class="onair"><i></i>REC <span id="rt">0,0 s</span></span>
@@ -95,10 +104,10 @@ kbd{font:600 13px Inter;border:1px solid var(--line);border-radius:6px;padding:1
       <button id="next">Avanti →</button>
     </div>
     <div class="ctrl2">
-      <button id="play" disabled>▶ Riascolta</button>
-      <button id="redo" disabled>↺ Rifai</button>
+      <button id="play" disabled>▶ Riascolta la take scelta</button>
     </div>
     <div class="info small" id="info"></div>
+    <div class="takes" id="takes"></div>
 
     <section class="box" id="exp">
       <div class="row" style="justify-content:space-between"><h2>Unisci ed esporta</h2><span class="muted small" id="have"></span></div>
@@ -106,13 +115,13 @@ kbd{font:600 13px Inter;border:1px solid var(--line);border-radius:6px;padding:1
         <label>Pausa fra le battute <input type="text" id="gap" value="1,0" inputmode="decimal"> s</label>
         <label><input type="checkbox" id="trim" checked> Togli il silenzio prima e dopo ogni battuta</label>
       </div>
-      <p class="muted small" style="margin:0">Le pause dentro una battuta restano come registrate. Si esporta un MP3 mono a 192 kbps (per Adobe Podcast) e il file dei tempi delle frasi, da caricare entrambi nell'app.</p>
+      <p class="muted small" style="margin:0">Per ogni battuta si usa la take scelta (bordo verde). Le pause dentro una battuta restano come registrate. Si esporta un MP3 mono a 192 kbps (per Adobe Podcast) e il file dei tempi delle frasi, da caricare entrambi nell'app.</p>
       <div><button class="main" id="join" disabled>Unisci ed esporta</button></div>
       <div class="prog" id="prog" hidden><i></i></div>
       <div id="out" hidden>
         <audio id="aout" controls></audio>
         <div class="dl" style="margin-top:10px"><a id="dmp3" download>Scarica MP3</a><a id="djson" class="sec" download>Scarica i tempi</a><button id="copyT">Copia i tempi</button></div>
-        <table style="margin-top:12px"><thead><tr><th>Battuta</th><th style="text-align:right">Inizio</th><th style="text-align:right">Fine</th></tr></thead><tbody id="tt"></tbody></table>
+        <table style="margin-top:12px"><thead><tr><th>Battuta</th><th>Take</th><th style="text-align:right">Inizio</th><th style="text-align:right">Fine</th></tr></thead><tbody id="tt"></tbody></table>
       </div>
     </section>
   </section>
@@ -148,9 +157,13 @@ function idb() {
 }
 async function tx(mode, fn) { const db = await idb(); return new Promise((res, rej) => { const t = db.transaction('prese', mode); const st = t.objectStore('prese'); const r = fn(st); t.oncomplete = () => res(r && r.result); t.onerror = () => rej(t.error); }); }
 const keyOf = b => E.p + ':' + b.id;
-const getTake = b => tx('readonly', s => s.get(keyOf(b))).catch(() => null);
-const putTake = (b, v) => tx('readwrite', s => s.put(v, keyOf(b)));
-const delTake = b => tx('readwrite', s => s.delete(keyOf(b)));
+/* per ogni battuta: { takes: [presa, ...], sel: indice della take scelta }; le prese salvate prima (una sola) diventano la take 1 */
+const norm = v => !v ? null : v.pcm ? { takes: [v], sel: 0 } : Array.isArray(v.takes) && v.takes.length ? { takes: v.takes, sel: Math.min(Math.max(0, v.sel | 0), v.takes.length - 1) } : null;
+const getSlot = b => tx('readonly', s => s.get(keyOf(b))).then(norm).catch(() => null);
+const putSlot = (b, v) => tx('readwrite', s => s.put(v, keyOf(b)));
+const delSlot = b => tx('readwrite', s => s.delete(keyOf(b)));
+const chosen = b => { const sl = E.takes[b.id]; return sl ? sl.takes[sl.sel] : null; };
+async function saveSlot(b) { const sl = E.takes[b.id]; try { sl && sl.takes.length ? await putSlot(b, sl) : await delSlot(b); } catch { toast('Prese tenute in memoria, ma il browser non le ha salvate: non ricaricate la pagina'); } }
 
 /* ---------- stato ---------- */
 const E = { p: null, t: '', b: [], i: 0, takes: {}, sr: 48000 };
@@ -162,28 +175,42 @@ async function start(data) {
   document.title = `Registratore · Puntata ${E.p}`;
   $('#empty').hidden = true; $('#rec-ui').hidden = false;
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch {}
-  for (const b of E.b) { const t = await getTake(b); if (t) E.takes[b.id] = t; }
+  for (const b of E.b) { const t = await getSlot(b); if (t) E.takes[b.id] = t; }
   const first = E.b.findIndex(b => !E.takes[b.id]); E.i = first < 0 ? 0 : first;
   show(); devices();
 }
 function show() {
-  const b = E.b[E.i]; if (!b) return; const t = E.takes[b.id];
+  const b = E.b[E.i]; if (!b) return; const sl = E.takes[b.id], t = chosen(b), nt = sl ? sl.takes.length : 0;
   $('#count').textContent = `Battuta ${E.i + 1} di ${E.b.length}`;
-  $('#nm').innerHTML = `${esc(b.nome)}${t ? ` <span class="muted small" style="font:500 14px Inter">· registrata (${f1(t.pcm.length / t.sr)} s)</span>` : ''}`;
+  $('#nm').innerHTML = `${esc(b.nome)}${t ? ` <span class="muted small" style="font:500 14px Inter">· ${nt > 1 ? `take ${sl.sel + 1} di ${nt} scelta` : 'registrata'} (${f1(t.pcm.length / t.sr)} s)</span>` : ''}`;
   $('#txt').textContent = b.voce;
-  $('#strip').innerHTML = E.b.map((x, k) => { const tk = E.takes[x.id]; const cls = tk ? (tk.voce !== x.voce ? 'warn' : 'ok') : ''; return `<button data-k="${k}" class="${cls} ${k === E.i ? 'on' : ''}" title="${esc(x.voce.slice(0, 60))}">${esc(x.nome)}</button>`; }).join('');
+  $('#strip').innerHTML = E.b.map((x, k) => { const tk = chosen(x), n = E.takes[x.id] ? E.takes[x.id].takes.length : 0; const cls = tk ? (tk.voce !== x.voce ? 'warn' : 'ok') : ''; return `<button data-k="${k}" class="${cls} ${k === E.i ? 'on' : ''}" title="${esc(x.voce.slice(0, 60))}">${esc(x.nome)}${n > 1 ? `<span class="c">×${n}</span>` : ''}</button>`; }).join('');
   $('#strip').querySelectorAll('[data-k]').forEach(el => el.onclick = () => { if (recording) return; stopPlay(); E.i = +el.dataset.k; show(); });
   const on = $('#strip .on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
-  $('#play').disabled = !t || recording; $('#redo').disabled = !t || recording;
+  $('#play').disabled = !t || recording;
   $('#prev').disabled = recording || E.i === 0; $('#next').disabled = recording || E.i === E.b.length - 1;
-  $('#rec').textContent = recording ? '■ Stop' : t ? '● Registra di nuovo' : '● Registra'; $('#rec').classList.toggle('stop', recording);
+  $('#rec').textContent = recording ? '■ Stop' : nt ? `● Take ${nt + 1}` : '● Registra'; $('#rec').classList.toggle('stop', recording);
+  $('#takes').innerHTML = nt ? `<div class="hd">${nt > 1 ? 'Take di questa battuta: scegliete quella definitiva' : 'Take di questa battuta'}</div>` + sl.takes.map((x, k) => {
+    const on = k === sl.sel, pl = playing && playing.k === k && playing.id === b.id;
+    const w = x.voce !== b.voce ? ' · testo vecchio' : x.peak >= 0.99 ? ' · satura' : x.peak < 0.06 ? ' · bassa' : '';
+    return `<div class="tk ${on ? 'sel' : ''}"><button class="tp" data-tp="${k}" aria-label="Ascolta take ${k + 1}" ${recording ? 'disabled' : ''}>${pl ? '■' : '▶'}</button>
+      <span class="tl"><b>Take ${k + 1}</b><span>${f1(x.pcm.length / x.sr)} s · ${esc(new Date(x.data).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }))}${w}</span></span>
+      <button class="ts ${on ? 'on' : ''}" data-ts="${k}" ${recording ? 'disabled' : ''}>${on ? '✓ Scelta' : 'Scegli'}</button>
+      <button class="td" data-td="${k}" aria-label="Elimina take ${k + 1}" ${recording ? 'disabled' : ''}>✕</button></div>`;
+  }).join('') : '';
+  $('#takes').querySelectorAll('[data-tp]').forEach(el => el.onclick = () => playTake(+el.dataset.tp));
+  $('#takes').querySelectorAll('[data-ts]').forEach(el => el.onclick = () => pick(+el.dataset.ts));
+  $('#takes').querySelectorAll('[data-td]').forEach(el => el.onclick = () => {
+    if (!el.classList.contains('arm')) { el.classList.add('arm'); el.textContent = '?'; el.setAttribute('aria-label', 'Toccate di nuovo per eliminare'); setTimeout(() => { if (el.isConnected) { el.classList.remove('arm'); el.textContent = '✕'; } }, 3000); return; }
+    dropTake(+el.dataset.td);
+  });
   $('#prompter').classList.toggle('rec', recording);
   let info = '';
   if (t && t.voce !== b.voce) info = '<span class="warn">Il testo è cambiato dopo questa presa: conviene rifarla.</span>';
   else if (t && t.peak >= 0.99) info = '<span class="warn">La presa satura (picco al massimo): rifatela un po\' più lontano dal microfono.</span>';
   else if (t && t.peak < 0.06) info = '<span class="warn">La presa è molto bassa: avvicinatevi al microfono.</span>';
   $('#info').innerHTML = info;
-  const n = E.b.filter(x => E.takes[x.id]).length;
+  const n = E.b.filter(x => chosen(x)).length;
   $('#have').textContent = `${n} di ${E.b.length} battute registrate`;
   $('#join').disabled = !n || recording;
 }
@@ -232,23 +259,29 @@ async function stopRec() {
   if (n < E.sr * 0.3) { toast('Presa troppo corta: non salvata'); show(); return; }
   let peak = 0; for (let k = 0; k < n; k++) { const a = Math.abs(pcm[k]); if (a > peak) peak = a; }
   const take = { pcm, sr: E.sr, voce: b.voce, nome: b.nome, peak, data: new Date().toISOString() };
-  E.takes[b.id] = take;
-  try { await putTake(b, take); } catch { toast('Presa tenuta in memoria, ma il browser non l\'ha salvata: non ricaricate la pagina'); }
+  const sl = E.takes[b.id] || (E.takes[b.id] = { takes: [], sel: 0 });
+  sl.takes.push(take); sl.sel = sl.takes.length - 1;
+  await saveSlot(b);
+  if (sl.takes.length > 1) toast(`Take ${sl.takes.length} salvata e scelta: potete sceglierne un'altra qui sotto`);
   show();
 }
-function stopPlay() { if (playing) { try { playing.stop(); } catch {} playing = null; $('#play').textContent = '▶ Riascolta'; } }
-async function playTake() {
-  if (playing) { stopPlay(); return; }
-  const t = E.takes[E.b[E.i].id]; if (!t) return;
+function stopPlay() { if (playing) { const p = playing; playing = null; try { p.stop(); } catch {} $('#play').textContent = '▶ Riascolta la take scelta'; if (p.k !== undefined) show(); } }
+async function playTake(k) {
+  const b = E.b[E.i], sl = E.takes[b.id]; if (!sl) return;
+  if (k === undefined) k = sl.sel;
+  const same = playing && playing.k === k && playing.id === b.id; stopPlay(); if (same) return;
+  const t = sl.takes[k]; if (!t) return;
   if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
   if (ctx.state === 'suspended') await ctx.resume();
   const buf = ctx.createBuffer(1, t.pcm.length, t.sr); buf.copyToChannel(t.pcm, 0);
   const s = ctx.createBufferSource(); s.buffer = buf; s.connect(ctx.destination); s.onended = () => { if (playing === s) stopPlay(); };
-  s.start(); playing = s; $('#play').textContent = '■ Ferma';
+  s.start(); playing = s; s.k = k; s.id = b.id; if (k === sl.sel) $('#play').textContent = '■ Ferma'; show();
 }
-async function redo() {
-  const b = E.b[E.i]; if (!E.takes[b.id]) return;
-  delete E.takes[b.id]; try { await delTake(b); } catch {} show(); toggleRec();
+async function pick(k) { const b = E.b[E.i], sl = E.takes[b.id]; if (!sl || !sl.takes[k] || recording) return; sl.sel = k; await saveSlot(b); show(); }
+async function dropTake(k) {
+  const b = E.b[E.i], sl = E.takes[b.id]; if (!sl || recording) return; stopPlay();
+  sl.takes.splice(k, 1); if (sl.sel >= k && sl.sel > 0) sl.sel--; if (!sl.takes.length) delete E.takes[b.id];
+  await saveSlot(b); toast(`Take ${k + 1} eliminata`); show();
 }
 function move(k) { if (recording) return; stopPlay(); E.i = Math.max(0, Math.min(E.b.length - 1, E.i + k)); show(); }
 
@@ -268,16 +301,16 @@ function resample(pcm, from, to) {
 }
 async function join() {
   const gap = Math.max(0, Math.min(5, +$('#gap').value.replace(',', '.') || 0)), doTrim = $('#trim').checked;
-  const list = E.b.filter(b => E.takes[b.id]); if (!list.length) return;
+  const list = E.b.filter(b => chosen(b)); if (!list.length) return;
   const missing = E.b.length - list.length;
   $('#join').disabled = true; $('#prog').hidden = false; const bar = $('#prog i'); bar.style.width = '2%';
   const SR = 48000, fade = Math.round(SR * 0.01), parts = [], tempi = []; let t = 0;
   for (const b of list) {
-    const tk = E.takes[b.id]; let pcm = resample(tk.pcm, tk.sr, SR);
+    const tk = chosen(b), take = E.takes[b.id].sel + 1; let pcm = resample(tk.pcm, tk.sr, SR);
     if (doTrim) { const [a, z] = trimRange(pcm, SR); pcm = pcm.slice(a, z); }
     for (let k = 0; k < fade && k < pcm.length; k++) { const g = k / fade; pcm[k] *= g; pcm[pcm.length - 1 - k] *= g; }
     if (parts.length && gap) { parts.push(new Float32Array(Math.round(SR * gap))); t += gap; }
-    tempi.push({ id: b.id, nome: b.nome, inizio: +t.toFixed(3), fine: +(t + pcm.length / SR).toFixed(3), voce: b.voce });
+    tempi.push({ id: b.id, nome: b.nome, take, inizio: +t.toFixed(3), fine: +(t + pcm.length / SR).toFixed(3), voce: b.voce });
     parts.push(pcm); t += pcm.length / SR;
   }
   const total = parts.reduce((a, p) => a + p.length, 0), all = new Float32Array(total); let o = 0; for (const p of parts) { all.set(p, o); o += p.length; }
@@ -297,14 +330,14 @@ async function join() {
   const set = (el, blob, name) => { if (el.dataset.u) URL.revokeObjectURL(el.dataset.u); const u = URL.createObjectURL(blob); el.dataset.u = u; el.href = u; el.download = name; };
   set($('#dmp3'), mp3, `p${E.p}-voce.mp3`); set($('#djson'), json, `p${E.p}-tempi.json`);
   const au = $('#aout'); if (au.dataset.u) URL.revokeObjectURL(au.dataset.u); au.dataset.u = URL.createObjectURL(mp3); au.src = au.dataset.u;
-  $('#tt').innerHTML = tempi.map(x => `<tr><td>${esc(x.nome)}</td><td class="n">${f2(x.inizio)} s</td><td class="n">${f2(x.fine)} s</td></tr>`).join('');
+  $('#tt').innerHTML = tempi.map(x => `<tr><td>${esc(x.nome)}</td><td>${esc(x.take)}</td><td class="n">${f2(x.inizio)} s</td><td class="n">${f2(x.fine)} s</td></tr>`).join('');
   $('#copyT').onclick = () => navigator.clipboard.writeText(JSON.stringify(meta)).then(() => toast('Tempi copiati'), () => toast('Copia non riuscita'));
   $('#out').hidden = false; $('#prog').hidden = true; $('#join').disabled = false;
   toast(`Pronto: ${f1(total / SR)} s, ${(mp3.size / 1048576).toFixed(1).replace('.', ',')} MB` + (missing ? ` · mancano ${missing} battute` : ''));
 }
 
 /* ---------- comandi ---------- */
-$('#rec').onclick = toggleRec; $('#play').onclick = playTake; $('#redo').onclick = redo;
+$('#rec').onclick = toggleRec; $('#play').onclick = () => playTake();
 $('#prev').onclick = () => move(-1); $('#next').onclick = () => move(1); $('#join').onclick = () => join().catch(e => { toast('Unione non riuscita: ' + (e.message || e)); $('#join').disabled = false; $('#prog').hidden = true; });
 $('#demo').onclick = () => start({ p: 'prova', t: 'prova', b: [{ id: 'prova1', nome: 'B1', voce: 'Una centrale nucleare non può esplodere come una bomba atomica. Vediamo perché.' }] });
 addEventListener('keydown', e => {
@@ -312,6 +345,7 @@ addEventListener('keydown', e => {
   if (e.key === ' ') { e.preventDefault(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); toggleRec(); }
   else if (e.key === 'ArrowRight') move(1); else if (e.key === 'ArrowLeft') move(-1);
   else if (e.key === 'r' || e.key === 'R') playTake();
+  else if (/^[1-9]$/.test(e.key) && !recording) pick(+e.key - 1);
 });
 addEventListener('hashchange', () => location.reload());
 addEventListener('beforeunload', e => { if (recording) { e.preventDefault(); e.returnValue = ''; } });
