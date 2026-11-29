@@ -138,12 +138,12 @@ export function creaCentrale8(world, o = {}) {
     const capoFreddoT = [V(CDX - 0.45, HG + 0.14, -37.6), V(CDX - 0.42, CDY - 0.2, -38.0), hl(CDX - 0.42, CDY - 0.2, TZ + 0.55).add(hallG.position)];
     hotC = pipeCurve([...capoCaldoT, g0(CDX + 0.3, -36.5, 0.22), g0(-1.6, -36.35, 0.22), g0(-4.6, -36.3, 0.22), g0(-6.75, -37.2, 0.22), g0(-7.05, -39.6, 0.22), V(tx - 0.05, ty + 0.3, -41.6), V(tx, ty + 0.45, tz + 1.2), V(tx, ty + 1.1, tz), V(tx, ty + 2.5, tz)]);
     coldC = pipeCurve([V(tx + 0.45, ty + 0.2, -41.3), g0(-6.4, -39.5, 0.14), g0(-6.15, -37.6, 0.14), g0(-4.6, -36.85, 0.14), g0(-1.3, -36.95, 0.14), ...capoFreddoT]);
-    tube(hotC, 0.085, hotPipeM, world, 240); tube(coldC, 0.085, terPipeM, world, 240);
+    tube(hotC, 0.11, hotPipeM, world, 240); tube(coldC, 0.11, terPipeM, world, 240);   // nota v4: tubi più grossi
   } else if (uscita === 'mare') {
     // presa e scarico: tubi che scendono verso l'acqua (mareA = presa, mareB = scarico, punti del sito)
     coldC = pipeCurve([...mareA, ...capoFreddo]);
     hotC = pipeCurve([...capoCaldo, ...mareB]);
-    tube(hotC, 0.085, hotPipeM, world, 240); tube(coldC, 0.085, terPipeM, world, 240);
+    tube(hotC, 0.11, hotPipeM, world, 240); tube(coldC, 0.11, terPipeM, world, 240);   // nota v4: tubi più grossi
   }
   const terHot = Array.from({ length: 22 }, () => mesh(new THREE.SphereGeometry(0.075, 12, 10), new THREE.MeshStandardMaterial({ color: 0xffb070, emissive: 0xff8040, emissiveIntensity: 1.0 }), world));
   const terCold = Array.from({ length: 22 }, () => mesh(new THREE.SphereGeometry(0.075, 12, 10), new THREE.MeshStandardMaterial({ color: 0x5fb0ff, emissive: 0x2f80f0, emissiveIntensity: 1.0 }), world));
@@ -212,8 +212,9 @@ export function creaCentrale8(world, o = {}) {
     terM.emissiveIntensity = 0.25 + 1.0 * ct * puls; terPipeM.emissiveIntensity = 0.15 + 0.9 * ct * puls; hotPipeM.emissiveIntensity = 0.02 + 0.75 * ct * puls;
     wallGlowM.opacity = 0.35 * s.pareti * (0.6 + 0.4 * Math.sin(tn * 4));
     if (hotC) {
-      terHot.forEach((m, i) => { hotC.getPointAt((i / terHot.length + tn * 0.07) % 1, m.position); m.scale.setScalar(1 + 0.3 * ct); });
-      terCold.forEach((m, i) => { coldC.getPointAt((i / terCold.length + tn * 0.07) % 1, m.position); m.scale.setScalar(1 + 0.3 * ct); });
+      // nota v4: le sferette si vedono solo quando il terzo circuito è acceso (prima spuntavano dalle curve dei tubi, come un segno giallo)
+      terHot.forEach((m, i) => { hotC.getPointAt((i / terHot.length + tn * 0.07) % 1, m.position); m.scale.setScalar(1 + 0.55 * ct); m.visible = ct > 0.02; });
+      terCold.forEach((m, i) => { coldC.getPointAt((i / terCold.length + tn * 0.07) % 1, m.position); m.scale.setScalar(1 + 0.55 * ct); m.visible = ct > 0.02; });
     } else { terHot.concat(terCold).forEach(m => { m.visible = false; }); }
     waveFlag(tn);
     if (torre) torre.aggiorna(tn, s.torre);

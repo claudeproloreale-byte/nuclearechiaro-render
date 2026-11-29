@@ -2,7 +2,10 @@
 
 **Scaletta di riferimento: nell'app di produzione** (https://claude.ai/artifact/LKLS4NqcETV4Hw6c2gwk4S, `scalette/p8`; versioni in `versioni/p8-v<k>`). Come si lavora: `piano app/app.md` nel progetto. Note su dati e fonti: `nuclearechiaro video 8/scaletta.md` nel progetto.
 
-**Stato:** v4 (29/11/2026), 85,4 s, 540×960, senza audio (labiale simulato).
+**Stato:** v5 (29/11/2026), 85,4 s, 540×960, senza audio (labiale simulato).
+- **v5:** note della v4:
+  - B6: le sferette del terzo circuito (`terHot`, `terCold`) sono visibili solo con `ct > 0,02` (prima spuntavano dalle curve come un segno giallo per tutto il video); scala 1 + 0,55·ct.
+  - B8: tubi del terzo circuito più grossi (raggio 0,11 invece di 0,085, anche verso la torre); `CAM_MARE` = [0,9, 6,0, −3,5 → 0,9, 2,2, −37,5].
 - **v4:** note della v3:
   - B2: pentola con maniglie a linguetta (`CapsuleGeometry`), acqua a y 0,1 e vapore che nasce sopra il bordo (niente zona bianca dentro).
   - B5: pavimento sotto le icone carbone e gas (`pavimento`); nella centrale a gas una fiammella blu al posto della sfera.
