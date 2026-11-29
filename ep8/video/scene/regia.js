@@ -27,7 +27,7 @@ const CAM_ESTATE = [-0.3, 5.8, -13.5, -0.3, 0.7, -37];   // sito del grande fium
 const CAM_FINE = [-2.6, 1.9, -22.5, -4.4, 9.5, -46];
 
 export const CAM = track(rt([
-  [0, CAM_B1a], [5.0, CAM_B1b], [5.6, CAM_B1b], [9.6, CAM_B2], [10.6, CAM_B2], [14.2, CAM_W], [15.6, CAM_W], [17.4, CAM_IMPIANTO],
+  [0, CAM_B1a], [3.0, CAM_B1b], [3.6, CAM_B1b], [9.6, CAM_B2], [10.6, CAM_B2], [14.2, CAM_W], [15.6, CAM_W], [17.4, CAM_IMPIANTO],
   [29.6, CAM_IMPIANTO], [31.4, CAM_COND], [36.2, CAM_COND], [38.4, CAM_TRE], [42.6, CAM_TRE], [44.4, CAM_MARE], [48.8, CAM_MARE],
   [50.8, CAM_FIUME], [56.4, CAM_FIUME], [58.2, CAM_TORRE], [64.6, CAM_TORRE], [67.2, CAM_BOCCA], [71.4, CAM_BOCCA], [73.2, CAM_RITORNO],
   [75.6, CAM_RITORNO], [77.6, CAM_FINE], [85.4, CAM_FINE],

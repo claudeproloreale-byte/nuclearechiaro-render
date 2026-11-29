@@ -2,7 +2,8 @@
 
 **Scaletta di riferimento: nell'app di produzione** (https://claude.ai/artifact/LKLS4NqcETV4Hw6c2gwk4S, `scalette/p8`; versioni in `versioni/p8-v<k>`). Come si lavora: `piano app/app.md` nel progetto. Note su dati e fonti: `nuclearechiaro video 8/scaletta.md` nel progetto.
 
-**Stato:** v5 (29/11/2026), 85,4 s, 540×960, senza audio (labiale simulato).
+**Stato:** v6 (29/11/2026), 85,4 s, 540×960, senza audio (labiale simulato).
+- **v6:** nuove B1 («Questo NON È FUMO!», 2,5 s) e B2 (6,5 s) dell'autore. `B.b1` = 0,5–3,0, `B.b2` = 3,5–10,0; camera B1a→B1b entro 3,0, poi sale fino a CAM_B2 a 9,6; `PENTOLA` = 6,8–10,4; mascotte: sopracciglia e dito 0,6–3,5, sorriso pieno da 6,5. Il resto del video non si sposta.
 - **v5:** note della v4:
   - B6: le sferette del terzo circuito (`terHot`, `terCold`) sono visibili solo con `ct > 0,02` (prima spuntavano dalle curve come un segno giallo per tutto il video); scala 1 + 0,55·ct.
   - B8: tubi del terzo circuito più grossi (raggio 0,11 invece di 0,085, anche verso la torre); `CAM_MARE` = [0,9, 6,0, −3,5 → 0,9, 2,2, −37,5].

@@ -9,7 +9,8 @@
 import { THREE, V, ramp, smooth, pop, clamp01, lerp, hash, std, basic, mesh, win, setSeed, rnd } from '/comune/base.js';
 import { TRAME } from './fumo.js';
 
-export const PENTOLA = [5.7, 10.4], TORTA = [18.6, 26.6], TERZO = 19.7, STACCO = 22.9, TERMO = [23.3, 26.6], CARBONE = [27.0, 29.4], GAS = [28.1, 29.4];
+export const PENTOLA = [6.8, 10.4];   // v6: su «la stessa che esce dalla pentola»
+export const TORTA = [18.6, 26.6], TERZO = 19.7, STACCO = 22.9, TERMO = [23.3, 26.6], CARBONE = [27.0, 29.4], GAS = [28.1, 29.4];
 export const OMINO = [68.9, 71.4], TERMO_FIUME = [-9, -8]   // B13 tolta;
 
 // sbuffi di vapore dentro un'icona (sprite del primo piano)
