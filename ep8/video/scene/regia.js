@@ -18,7 +18,7 @@ const CAM_W = [-1.8, 4.4, 14, -1.8, 4.8, -40];
 const CAM_IMPIANTO = [0.9, 3.6, -8.5, 0.9, 2.6, -40];
 const CAM_COND = [-0.6, 2.6, -31.2, -0.6, 2.35, -39.3];
 const CAM_TRE = [-1.4, 4.0, 2, -1.4, 2.8, -40];
-const CAM_MARE = [-0.4, 6.2, -12, -0.4, 0.5, -37.5];
+const CAM_MARE = [-0.4, 7.6, -6.0, -0.4, 1.1, -37.5];   // nota v3: più indietro, si vede tutta la centrale
 const CAM_FIUME = [-1.8, 4.2, 6, -1.8, 3.4, -40];
 const CAM_TORRE = [-6.9, 2.3, -33.0, -7.2, 2.5, -44.2];
 const CAM_BOCCA = [-6.3, 8.4, -29.0, -7.0, 10.8, -44.2];
@@ -39,7 +39,7 @@ const CUPOLA = track(rt([[15.4, 1], [16.6, 0.1], [41.6, 0.1], [42.6, 1]]));
 const SALA = track(rt([[15.8, 1], [17.0, 0.1], [41.6, 0.1], [42.6, 1]]));
 const TORRE_APRE = track(rt([[57.2, 1], [58.3, 0.08], [74.4, 0.08], [75.6, 1]]));
 // circuiti (B6: si accendono uno dopo l'altro sulle parole; B7 restano accesi)
-export const CIRC = { primario: 31.9, secondario: 33.1, terzo: 34.9, spenti: [41.4, 42.4] };
+export const CIRC = { primario: 31.5, secondario: 32.3, terzo: 33.1, spenti: [41.4, 42.4] };   // nota v3: il terzo si accende appena la camera è sul condensatore
 
 export function stato(tn, t) {
   const off = 1 - smooth(ramp(t, ...CIRC.spenti));

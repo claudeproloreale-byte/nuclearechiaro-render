@@ -2,6 +2,13 @@
 
 **Scaletta di riferimento: nell'app di produzione** (https://claude.ai/artifact/LKLS4NqcETV4Hw6c2gwk4S, `scalette/p8`; versioni in `versioni/p8-v<k>`). Come si lavora: `piano app/app.md` nel progetto. Note su dati e fonti: `nuclearechiaro video 8/scaletta.md` nel progetto.
 
+**Stato:** v4 (29/11/2026), 85,4 s, 540×960, senza audio (labiale simulato).
+- **v4:** note della v3:
+  - B2: pentola con maniglie a linguetta (`CapsuleGeometry`), acqua a y 0,1 e vapore che nasce sopra il bordo (niente zona bianca dentro).
+  - B5: pavimento sotto le icone carbone e gas (`pavimento`); nella centrale a gas una fiammella blu al posto della sfera.
+  - B6: `CIRC` = primario 31,5 · secondario 32,3 · terzo 33,1 (prima 31,9 / 33,1 / 34,9): il «lampeggio» (sferette arancioni e blu che si gonfiano fuori dai tubi) si vede appena la camera è sul condensatore. Il tubo caldo verso la torre ha l'emissivo arancione.
+  - B8: `CAM_MARE` più indietro e più in alto.
+  - B9: icona del fiume semplificata (niente prato né canne).
 **Stato:** v3 (28/11/2026), 85,4 s, 540×960, senza audio (labiale simulato).
 - **v3:** tolta la B13 (estate sul grande fiume) per accorciare il video; B14 e B15 anticipate di 8,5 s. Corrette le 3 note della v2:
   - B2: disco della pentola più grande (raggio 0,66) e più al centro (x 0,36, y 1,58).

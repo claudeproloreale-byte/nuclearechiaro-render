@@ -121,7 +121,8 @@ export function creaCentrale8(world, o = {}) {
 
   // ---------------- terzo circuito: dal condensatore all'esterno (torre o mare) e ritorno
   const terPipeM = new THREE.MeshStandardMaterial({ color: 0x4f9fe8, roughness: 0.45, metalness: 0.15, emissive: 0x1f6fe0, emissiveIntensity: 0.15 });
-  const hotPipeM = new THREE.MeshStandardMaterial({ color: 0x6faee8, roughness: 0.45, metalness: 0.15, emissive: 0x1f6fe0, emissiveIntensity: 0.15 });
+  // nota v3: il tubo caldo lampeggia arancione, il freddo blu, così si capisce quale va e quale torna
+  const hotPipeM = new THREE.MeshStandardMaterial({ color: 0x6faee8, roughness: 0.45, metalness: 0.15, emissive: 0xff7a30, emissiveIntensity: 0.15 });
   let hotC, coldC, torre = null, torre2 = null;
   const g0 = (x, z, dy = 0.18) => V(x, hillY(x, z) + dy, z);
   // i due capi della serpentina escono dalla parete davanti della sala turbine e scendono a terra
@@ -208,7 +209,7 @@ export function creaCentrale8(world, o = {}) {
     rotor.rotation.x = -tn * 7.5;
     genM.emissiveIntensity = 0.7 + 0.2 * Math.sin(tn * 11); genGlow.material.opacity = 0.45 * (1 - s.sala);
     cableDots.forEach((d, i) => { cableCurve.getPointAt((tn * 0.3 + i / cableDots.length) % 1, d.position); });
-    terM.emissiveIntensity = 0.25 + 1.0 * ct * puls; terPipeM.emissiveIntensity = hotPipeM.emissiveIntensity = 0.15 + 0.9 * ct * puls;
+    terM.emissiveIntensity = 0.25 + 1.0 * ct * puls; terPipeM.emissiveIntensity = 0.15 + 0.9 * ct * puls; hotPipeM.emissiveIntensity = 0.02 + 0.75 * ct * puls;
     wallGlowM.opacity = 0.35 * s.pareti * (0.6 + 0.4 * Math.sin(tn * 4));
     if (hotC) {
       terHot.forEach((m, i) => { hotC.getPointAt((i / terHot.length + tn * 0.07) % 1, m.position); m.scale.setScalar(1 + 0.3 * ct); });

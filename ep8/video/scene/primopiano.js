@@ -35,12 +35,13 @@ export function creaPrimoPiano8(I, hud) {
     mesh(new THREE.CylinderGeometry(0.25, 0.22, 0.24, 40, 1, true), std(0xb9c6d8, { metalness: 0.5, roughness: 0.35, side: THREE.DoubleSide }), g, V(0, 0, 0));
     mesh(new THREE.CircleGeometry(0.22, 40), steelD, g, V(0, -0.12, 0)).rotation.x = -Math.PI / 2;
     mesh(new THREE.TorusGeometry(0.25, 0.018, 8, 40), steel, g, V(0, 0.12, 0)).rotation.x = Math.PI / 2;
-    const w = mesh(new THREE.CircleGeometry(0.235, 40), new THREE.MeshStandardMaterial({ color: 0x6fb4ee, emissive: 0x2f80e0, emissiveIntensity: 0.4 }), g, V(0, 0.07, 0)); w.rotation.x = -Math.PI / 2;
-    [-1, 1].forEach(sd => { const h = mesh(new THREE.TorusGeometry(0.05, 0.016, 8, 16, Math.PI), edgeM, g, V(sd * 0.27, 0.06, 0)); h.rotation.z = -sd * Math.PI / 2; });
+    const w = mesh(new THREE.CircleGeometry(0.235, 40), new THREE.MeshStandardMaterial({ color: 0x6fb4ee, emissive: 0x2f80e0, emissiveIntensity: 0.4 }), g, V(0, 0.1, 0)); w.rotation.x = -Math.PI / 2;
+    // nota v3: maniglie a linguetta, dello stesso acciaio della pentola
+    [-1, 1].forEach(sd => { const h = mesh(new THREE.CapsuleGeometry(0.02, 0.03, 6, 12), steelD, g, V(sd * 0.275, 0.085, 0)); h.rotation.z = Math.PI / 2; });
     // bollicine
-    icP.bolle = Array.from({ length: 6 }, (_, i) => { const b = mesh(new THREE.SphereGeometry(0.018, 8, 6), basic(0xffffff), g, V(0, 0.075, 0)); b.userData = { a: hash(i) * 6.28, r: 0.05 + hash(i + 9) * 0.13 }; return b; });
+    icP.bolle = Array.from({ length: 6 }, (_, i) => { const b = mesh(new THREE.SphereGeometry(0.018, 8, 6), basic(0xffffff), g, V(0, 0.105, 0)); b.userData = { a: hash(i) * 6.28, r: 0.05 + hash(i + 9) * 0.13 }; return b; });
   }
-  const vapP = vapore(icP.c, 12, { y: 0.0, sale: 0.42, larg: 0.18, s0: 0.13, vita: 2.0, seme: 1 });
+  const vapP = vapore(icP.c, 12, { y: 0.1, sale: 0.36, larg: 0.18, s0: 0.13, vita: 2.0, seme: 1 });
 
   // ---------------- B4 torta e B5 termometro
   const icT = I.icon(-0.42, 1.72, 0.5); icone.push(icT);
@@ -67,20 +68,28 @@ export function creaPrimoPiano8(I, hud) {
   // ---------------- B5 icone carbone e gas
   const icC = I.icon(-0.48, 1.72, 0.44), icG = I.icon(0.55, 1.72, 0.44); icone.push(icC, icG);
   const grey = std(0x7d8594, { roughness: 0.85 }), redM = std(0xe8604a), white = std(0xf2f4f8), towerM = std(0xeef1f6, { roughness: 0.9 });
+  // nota v3: un pavimento sotto le centrali delle icone (prato con il bordo di cemento)
+  const pavimento = p => { mesh(new THREE.BoxGeometry(0.52, 0.035, 0.24), std(0x9aa3ae, { roughness: 0.9 }), p, V(0, -0.218, 0)); mesh(new THREE.BoxGeometry(0.48, 0.012, 0.21), std(0x79b86a, { roughness: 0.9 }), p, V(0, -0.196, 0.005)); };
   const miniTorre = (p, x, s) => { const prof = []; for (let i = 0; i <= 12; i++) { const y = i / 12 * 0.42; prof.push(new THREE.Vector2(0.07 * Math.sqrt(1 + ((y - 0.29) / 0.17) ** 2), y)); } const m = mesh(new THREE.LatheGeometry(prof, 24), towerM, p, V(x, -0.2, 0)); m.scale.setScalar(s); return m; };
   { const g = new THREE.Group(); g.position.y = -0.03; icC.c.add(g);
     mesh(new THREE.BoxGeometry(0.26, 0.2, 0.16), grey, g, V(-0.08, -0.1, 0));
     for (let i = 0; i < 4; i++) mesh(new THREE.CylinderGeometry(0.035, 0.037, 0.1, 12), i % 2 ? redM : white, g, V(0.04, -0.15 + i * 0.1, -0.05));
     miniTorre(g, 0.18, 1);
-    mesh(new THREE.ConeGeometry(0.08, 0.07, 8), std(0x2a2d33, { flatShading: true }), g, V(-0.18, -0.165, 0.06)); }
+    mesh(new THREE.ConeGeometry(0.08, 0.07, 8), std(0x2a2d33, { flatShading: true }), g, V(-0.2, -0.165, 0.06));
+    pavimento(g); }
   const fumoC = vapore(icC.c, 8, { x: 0.05, y: 0.18, sale: 0.22, larg: 0.05, s0: 0.07, vita: 1.8, col: 0x6d7380, op: 0.9, vento: 0.08, seme: 2 });
   const vapC = vapore(icC.c, 8, { x: 0.15, y: 0.2, sale: 0.2, larg: 0.06, s0: 0.08, vita: 2.0, seme: 3, vento: 0.06 });
   { const g = new THREE.Group(); g.position.y = -0.03; icG.c.add(g);
     mesh(new THREE.BoxGeometry(0.24, 0.16, 0.16), std(0xd8dee8, { roughness: 0.8 }), g, V(-0.1, -0.12, 0));
     mesh(new THREE.BoxGeometry(0.25, 0.03, 0.17), std(0x4a6fa8), g, V(-0.1, -0.03, 0));
     mesh(new THREE.CylinderGeometry(0.025, 0.028, 0.32, 12), std(0xb9c6d8, { metalness: 0.4 }), g, V(-0.02, -0.04, -0.06));
-    mesh(new THREE.SphereGeometry(0.08, 20, 14), std(0x9fd0ff, { roughness: 0.4 }), g, V(-0.22, -0.13, 0.08));
-    miniTorre(g, 0.17, 0.95); }
+    // nota v3: al posto della sfera una fiammella blu sulla facciata (è una centrale a gas)
+    const fl = new THREE.Shape(); fl.moveTo(0, -0.045); fl.bezierCurveTo(0.045, -0.045, 0.05, 0.0, 0.02, 0.03); fl.quadraticCurveTo(0.015, 0.05, 0.008, 0.065); fl.quadraticCurveTo(-0.005, 0.03, -0.02, 0.025); fl.quadraticCurveTo(-0.03, 0.035, -0.028, 0.045); fl.bezierCurveTo(-0.05, 0.02, -0.045, -0.045, 0, -0.045);
+    mesh(new THREE.ShapeGeometry(fl, 16), basic(0x2f7fe8), g, V(-0.1, -0.12, 0.082));
+    const fl2 = new THREE.Shape(); fl2.moveTo(0, -0.03); fl2.bezierCurveTo(0.022, -0.03, 0.024, -0.005, 0.0, 0.025); fl2.bezierCurveTo(-0.024, -0.005, -0.022, -0.03, 0, -0.03);
+    mesh(new THREE.ShapeGeometry(fl2, 16), basic(0x9fd4ff), g, V(-0.1, -0.125, 0.084));
+    miniTorre(g, 0.17, 0.95);
+    pavimento(g); }
   const vapG = vapore(icG.c, 8, { x: 0.14, y: 0.19, sale: 0.2, larg: 0.06, s0: 0.08, vita: 2.0, seme: 4, vento: 0.06 });
 
   // ---------------- B11 omino con il fiato
@@ -133,9 +142,7 @@ export function creaPrimoPiano8(I, hud) {
     mesh(new THREE.CylinderGeometry(0.052, 0.052, 0.02, 24, 1, true), std(0xe8604a), torre9, V(0, 0.075, 0)); }
   const vap9 = vapore(torre9, 6, { y: 0.1, sale: 0.09, larg: 0.03, s0: 0.035, vita: 1.8, seme: 9, vento: 0.02 });
   const fiume9 = new THREE.Group(); fiume9.position.copy(dir((P26 + 1) * PI, R9 * 0.47)); fiume9.scale.setScalar(1.3); ic9.c.add(fiume9);
-  { // nota v2: icona del fiume più bella — prato ovale, fiume che serpeggia e si allarga verso chi guarda, increspature, canne
-    const prato = mesh(new THREE.CircleGeometry(0.15, 40), basic(0x7cc96a), fiume9, V(0, 0, -0.004)); prato.scale.set(1.05, 0.8, 1);
-    mesh(new THREE.CircleGeometry(0.15, 40), basic(0x5fb257), fiume9, V(0, -0.035, -0.006)).scale.set(1.08, 0.72, 1);
+  { // nota v3: via di mezzo fra le onde della v2 e l'icona della v3: solo il fiume che serpeggia, con le increspature
     const cl = u => [Math.sin(u * PI * 1.6 + 0.4) * 0.05 - 0.02 + u * 0.03, 0.11 - u * 0.22, 0.008 + u * 0.03];   // x, y, mezza larghezza
     const sx = [], dx = []; for (let i = 0; i <= 24; i++) { const u = i / 24, [x, y, w] = cl(u); sx.push(new THREE.Vector2(x - w, y)); dx.push(new THREE.Vector2(x + w, y)); }
     const sh = new THREE.Shape([...sx, ...dx.reverse()]);
@@ -144,11 +151,6 @@ export function creaPrimoPiano8(I, hud) {
     mesh(new THREE.ShapeGeometry(sh2, 24), basic(0x6fc0f5), fiume9, V(0, 0, 0.001)).scale.set(1, 1, 1);
     // increspature bianche sull'acqua
     [[0.3, 0.5], [0.55, 0.6], [0.8, 0.7]].forEach(([u, l]) => { const [x, y, w] = cl(u); const pts = []; for (let i = 0; i <= 8; i++) { const v = i / 8; pts.push(V(x - w * l + v * 2 * w * l, y + Math.sin(v * PI * 2) * 0.006, 0.003)); } mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 12, 0.0055, 5), basic(0xffffff), fiume9); });
-    // canne sulle rive
-    const cannaM = basic(0x3f8f3a), testaM = basic(0x8a5a2b);
-    [[-0.1, -0.03, 0.07], [-0.085, -0.04, 0.055], [0.1, 0.02, 0.06], [0.115, 0.01, 0.045]].forEach(([x, y, h]) => {
-      mesh(new THREE.PlaneGeometry(0.007, h), cannaM, fiume9, V(x, y + h / 2, 0.004));
-      mesh(new THREE.CircleGeometry(0.009, 10), testaM, fiume9, V(x, y + h, 0.005)).scale.set(0.8, 1.8, 1); });
   }
   const TORTA9 = [51.7, 56.4];
 
@@ -161,7 +163,7 @@ export function creaPrimoPiano8(I, hud) {
     icO.fiocchi.forEach(f => { const d = f.userData, u = (tn * 0.25 + d.ph) % 1; f.position.set(d.x + Math.sin(tn * 2 + d.ph * 9) * 0.03, 0.45 - u * 0.9, -0.27); f.visible = Math.hypot(f.position.x, f.position.y) < 0.52; });
     // pentola
     I.showIcon(icP, pop(t, ...PENTOLA, 0.4, 0.35)); vapP(tn, 1);
-    icP.bolle.forEach((b, i) => { const u = (tn * 1.3 + i / 6) % 1, d = b.userData; b.position.set(Math.cos(d.a + tn) * d.r, 0.075 + u * 0.02, Math.sin(d.a + tn) * d.r * 0.6); b.scale.setScalar(0.5 + u); });
+    icP.bolle.forEach((b, i) => { const u = (tn * 1.3 + i / 6) % 1, d = b.userData; b.position.set(Math.cos(d.a + tn) * d.r, 0.105 + u * 0.015, Math.sin(d.a + tn) * d.r * 0.6); b.scale.setScalar(0.5 + u); });
     // torta: compare, poi il giallo si disegna; alla fine lo spicchio arancione si stacca e se ne va a destra
     I.showIcon(icT, pop(t, ...TORTA, 0.4, 0.35));
     const y = smooth(ramp(t, TERZO, TERZO + 0.8));
