@@ -50,9 +50,9 @@ BLK = [
 ]
 COMPRIMI = {'b1'}    # la B1 segue la voce (gancio): niente pausa lunga dopo «Questo non è fumo!»
 INTRA = 0.7          # pausa massima fra frasi della stessa battuta
-PB = 0.7             # pausa fra una battuta e l'altra: 0,7 s (l'autore il 29/11/2026: video un po' più veloce; prima circa 1 s)
+PB = 0.85            # pausa fra una battuta e l'altra: 0,85 s (29/11/2026: via di mezzo fra 1 s della v9 e 0,7 s della v10)
 DOPO_ANCORA = 0.5
-CODA = 0.7           # dopo l'ultima ancora l'animazione può andare fino a 1/0,7 volte più veloce (29/11/2026: video un po' più veloce)
+CODA = 0.85          # dopo l'ultima ancora l'animazione può andare fino a 1/0,85 volte più veloce (via di mezzo, v11)
 EXIT_DOPO, TAIL = 1.0, 1.5
 EXIT_S, END_S = 83.9, 85.4
 
