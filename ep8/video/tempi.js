@@ -1,6 +1,7 @@
 // Puntata 8 — tempi comuni a tutto il video (secondi "di scaletta", bozza 1 dalla scaletta dell'app di produzione, 28/11/2026).
 // I tempi dei singoli eventi stanno nel file della scena che li usa (scene/*.js).
 import { creaWarp } from '/comune/base.js';
+import LIP8 from './lip8.js';
 
 // battute, mezzo secondo di pausa fra una e l'altra (durate della scaletta scalette/p8)
 export const B = {
@@ -13,8 +14,8 @@ export const NOMI = Object.keys(B);
 export const EXIT = 83.9, END = 85.4;
 // labiale simulato finché non c'è la voce
 export const SPEECH = Object.values(B);
-export const LIP = null;
-// senza voce la WARP non sposta nulla
-export const WARP = [[0, 0], [END, END]];
-export const VIDEO_END = END;
+export const LIP = LIP8;   // labiale dalla voce vera (audio/voice_ep8.py), a 30 fps, letto con il tempo del video
+// tabella WARP [[t scaletta, t video], ...] dalla voce dell'autore (29/11/2026, audio/voice_ep8.py -> audio/warp8.json)
+export const WARP = [[0.0, 0.0], [0.5, 0.5], [3.0, 2.02], [3.5, 2.52], [6.8, 8.2], [10.0, 11.4], [10.5, 11.7], [14.5, 15.7], [15.0, 16.0], [18.6, 20.53], [19.7, 21.42], [22.0, 23.72], [22.5, 24.24], [22.9, 24.74], [27.0, 30.63], [28.1, 31.17], [29.0, 32.07], [29.5, 32.42], [33.1, 36.91], [36.0, 39.81], [36.5, 40.56], [38.3, 42.75], [42.0, 46.45], [42.5, 46.75], [45.0, 49.9], [48.5, 53.4], [49.0, 53.82], [51.7, 57.31], [56.0, 61.61], [56.5, 61.91], [58.4, 63.3], [60.3, 66.25], [61.8, 67.44], [64.0, 71.76], [64.5, 72.76], [68.9, 80.99], [71.0, 83.09], [71.5, 83.39], [72.0, 85.14], [75.5, 88.64], [76.0, 88.94], [80.5, 93.45], [81.0, 94.45], [81.9, 96.06], [83.9, 98.02], [85.4, 99.52]];
+export const VIDEO_END = WARP[WARP.length - 1][1];   // durata del video con la voce
 export const { unwarp, fwarp, rt } = creaWarp(WARP, END);

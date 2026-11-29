@@ -56,7 +56,8 @@ export function stato(tn, t) {
       cupola: CUPOLA(tn), sala: SALA(tn), circ: [on(CIRC.primario), on(CIRC.secondario), Math.max(on(CIRC.terzo), win(t, 71.8, 75.6, 0.5))], pareti: win(t, 38.3, 41.8, 0.5),
       torre: {
         apre: TORRE_APRE(tn),
-        pioggia: smooth(ramp(t, 58.4, 60.0)), aria: win(t, 60.3, 64.4, 0.4), vapore: smooth(ramp(t, 61.8, 62.8)) * (1 - smooth(ramp(t, 74, 75))),
+        // con la voce (29/11/2026) l'ordine è: pioggia, «evapora», poi «l'aria invece entra dal basso»
+        pioggia: smooth(ramp(t, 58.4, 60.0)), vapore: smooth(ramp(t, 60.3, 61.3)) * (1 - smooth(ramp(t, 74, 75))), aria: win(t, 61.8, 64.4, 0.4),
         pennacchio, fresca: smooth(ramp(t, 72.0, 73.2)),
       },
       torre2: { pennacchio },
