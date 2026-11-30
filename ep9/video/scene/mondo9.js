@@ -16,7 +16,7 @@
 //   B13/b15 (76,0–): le piscine spariscono, lampo, torna la centrale accesa · B14: inquadratura larga, poi paesaggio pulito
 import { THREE, V, clamp01, smooth, ramp, lerp, hash, track, backOut, std, basic, mesh, glow, setSeed, rnd } from '/comune/base.js';
 import { creaCentrale, CAM_WIDE, CAM_CORE, CAM_PUSH } from '/comune/centrale.js';
-import { creaFusto, creaColata, creaOmino, guanto, tuta, filtro, rottame } from './oggetti.js';
+import { creaFusto, creaColata, creaOmino, guanto, tuta, filtro, rottame, zoomUnico } from './oggetti.js';
 import { traliccio, palo, creaCasa, CASA, creaBilancia, creaCartello } from './casa.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
@@ -38,8 +38,11 @@ const camQ = new URLSearchParams(location.search).get('cam');
 // B2: dai fusti si va dritti verso il nocciolo, senza allargare prima l'inquadratura (nota sulla v2)
 // v5: dopo il nocciolo la camera entra ancora un po' (verso CAM_PUSH) prima del lampo
 const CAM_DENTRO = CAM_CORE.map((v, i) => v + 0.6 * (CAM_PUSH[i] - v));
-const CAM0 = track([[0, CAM_B1], [2.9, CAM_B1], [5.0, CAM_CORE], [5.75, CAM_DENTRO],
+const CAM_T = track([[0, CAM_B1], [2.9, CAM_B1], [5.8, CAM_DENTRO],
   [46.0, CAM_B17], [54.2, CAM_B17], [55.4, CAM_CASA], [62.7, CAM_CASA], [64.2, CAM_CHIUSO], [70.3, CAM_CHIUSO], [71.7, CAM_PISCINE], [76.3, CAM_PISCINE], [77.7, CAM_WIDE], [86, CAM_WIDE]]);
+// v6: dai fusti al nocciolo un solo zoom continuo (passa sopra la cupola aperta e continua a entrare fino al lampo)
+const ZOOM_B2 = zoomUnico(2.9, 5.8, [CAM_B1, [3.9, 2.3, -27.0, 3.3, 2.1, -39.75], CAM_CORE, CAM_DENTRO]);   // passa a destra della sala macchine
+const CAM0 = t => (t > 2.9 && t < 6.5) ? ZOOM_B2(t) : CAM_T(t);
 const CAM = camQ ? () => camQ.split(',').map(Number) : CAM0;
 const CUPOLA = track([[0, 1], [CUPOLA_T[0], 1], [CUPOLA_T[1], 0.1], [6.0, 0.1], [6.1, 1]]);
 
@@ -68,7 +71,7 @@ export function creaMondo9() {
 
   // ---------------- B9 (b17): fusti gialli che si riempiono di rifiuti, fusto piccolo grigio dell'alto livello
   // v3: un solo fusto grande, i rifiuti ci cadono dentro uno dopo l'altro (nota sulla v2)
-  const FXZ = [[-0.38, -28.9]], FS = 1.4;   // v5: a sinistra e in primo piano
+  const FXZ = [[-0.15, -28.9]], FS = 1.4;   // v6: un po' meno a sinistra (v5: in primo piano)
   const fusti = FXZ.map(([x, z], i) => { const f = creaFusto({ simbolo: true, aperto: true }); f.g.scale.setScalar(FS); suPrato(f.g, x, z); f.g.rotateY(0.25 * Math.sin(i * 2.3)); const h = glow(0x7dff4a, scene, 2.8); return { ...f, h, x, base: f.g.scale.x }; });
   const tipi = [k => guanto(k), k => guanto(k), k => tuta(k), filtro, () => rottame(0), () => rottame(1), () => rottame(2), filtro, k => tuta(k), k => guanto(k), () => rottame(1), () => rottame(0)];
   const quando = [CADONO[0][0], CADONO[0][1], CADONO[1][0], CADONO[2][0], CADONO[3][0], CADONO[3][1], CADONO[3][2], CADONO[2][1], CADONO[1][1], CADONO[0][0] + 0.15, CADONO[3][1] + 0.1, CADONO[3][2] + 0.1];
@@ -87,18 +90,27 @@ export function creaMondo9() {
   // ---------------- B10 (b11): casa, linea elettrica dalla centrale, omino sulla porta, bilancia, mattone
   // v3: casa a due piani, più grande e molto più a destra; il pavimento sta sopra il punto più alto del prato sotto la casa
   //     (lo zoccolo di pietra scende nel terreno), così non si interseca con la collina
-  const casa = creaCasa(); casa.g.scale.setScalar(CS);
+  // v6: prato in piano davanti alla casa (nota sulla v5): una toppa di prato fitta che segue la collina ai bordi e diventa piatta
+  //     intorno alla casa e davanti alla porta, alla quota del punto più alto sotto la casa
   const hy = Math.max(...[[-1, -1], [1, -1], [-1, 1], [1, 1], [0, 0]].map(([a, b]) => hillY(HX + a * CASA.W * CS / 2, HZ + b * CASA.D * CS / 2)));
+  const PX0 = HX - 4.6, PX1 = HX + 4.6, PZ0 = HZ - 2.2, PZ1 = HZ + 3.6, FALL = 3.2;
+  const piano = (x, z) => { const dx = Math.max(PX0 - x, 0, x - PX1), dz = Math.max(PZ0 - z, 0, z - PZ1), d = Math.hypot(dx, dz); return 1 - smooth(Math.min(1, d / FALL)); };
+  const suolo = (x, z) => { const h = hillY(x, z); return Math.max(h + 0.02, lerp(h, hy, piano(x, z))); };
+  { const SX = PX1 - PX0 + 2 * FALL + 1, SZ = PZ1 - PZ0 + 2 * FALL + 1, geo = new THREE.PlaneGeometry(SX, SZ, 90, 70); geo.rotateX(-Math.PI / 2);
+    const cx = (PX0 + PX1) / 2, cz = (PZ0 + PZ1) / 2, P = geo.attributes.position;
+    for (let i = 0; i < P.count; i++) { const x = P.getX(i) + cx, z = P.getZ(i) + cz; P.setY(i, suolo(x, z)); P.setX(i, x); P.setZ(i, z); }
+    geo.computeVertexNormals(); mesh(geo, std(0x6cc070, { roughness: 0.95 }), scene); }
+  const casa = creaCasa(); casa.g.scale.setScalar(CS);
   casa.g.position.set(HX, hy - casa.Y0 * CS + 0.12, HZ); scene.add(casa.g);
   // vialetto di lastre dalla porta
-  for (let k = 0; k < 5; k++) { const x = HX + casa.PORTA.x * CS + 0.05 * Math.sin(k), z = HZ + (CASA.D / 2 + 1.95) * CS + k * 0.42; const l = mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.03, 16), std(0xc8c0b4, { roughness: 0.9 }), scene); l.scale.set(1.2, 1, 0.8); l.position.set(x, hillY(x, z) + 0.01, z); }
+  for (let k = 0; k < 5; k++) { const x = HX + casa.PORTA.x * CS + 0.05 * Math.sin(k), z = HZ + (CASA.D / 2 + 0.75) * CS + k * 0.42; const l = mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.03, 16), std(0xc8c0b4, { roughness: 0.9 }), scene); l.scale.set(1.2, 1, 0.8); l.position.set(x, suolo(x, z) + 0.01, z); }
   // linea: cupola → traliccio → palo con il trasformatore → casa
-  const T1 = traliccio(1.25); T1.position.set(8.4, hillY(8.4, -33.6) - 0.05, -33.6); T1.rotation.y = 0.75; scene.add(T1);
-  const PL = palo(); PL.position.set(HX - 2.35, hillY(HX - 2.35, HZ - 0.4) - 0.02, HZ - 0.4); PL.rotation.y = 0.6; scene.add(PL);
+  const T1 = traliccio(1.25); T1.position.set(8.4, suolo(8.4, -33.6) - 0.05, -33.6); T1.rotation.y = 0.75; scene.add(T1);
+  const PL = palo(); PL.position.set(HX - 2.35, suolo(HX - 2.35, HZ - 0.4) - 0.02, HZ - 0.4); PL.rotation.y = 0.6; scene.add(PL);
   scene.updateMatrixWorld(true);
   const gT = T1.userData.ganci.map(p => p.clone().applyMatrix4(T1.matrixWorld)), gP = PL.userData.ganci.map(p => p.clone().applyMatrix4(PL.matrixWorld));
   const gCasa = casa.isolatore.clone().add(V(-0.02, 0.07, 0)).applyMatrix4(casa.g.matrixWorld);
-  const attacco = V(5.75, hillY(3.7, -40) + 1.6, -38.9);   // fianco della cupola
+  const attacco = V(3.7 + 2.45 * Math.cos(0.35), hillY(3.7, -40) + 1.6, -40 - 2.45 * Math.sin(0.35));   // v6: dietro la cupola (lato a destra), così i cavi non entrano nel muro
   const cavoM = std(0x3b4558, { roughness: 0.6 });
   const catenaria = (a, b, sag = 0.35) => { const pts = []; for (let i = 0; i <= 24; i++) { const u = i / 24, p = a.clone().lerp(b, u); p.y -= sag * 4 * u * (1 - u); pts.push(p); } return new THREE.CatmullRomCurve3(pts); };
   const linee = [];
@@ -112,11 +124,11 @@ export function creaMondo9() {
   // omino sul gradino davanti alla porta (la porta si apre verso dentro: non lo copre)
   const om = creaOmino(); om.g.scale.setScalar(0.5); scene.add(om.g);
   const OMX = HX + casa.PORTA.x * CS, OMZ = HZ + (CASA.D / 2 + 0.15) * CS;   // sul primo scalino, davanti alla porta
-  om.g.position.set(OMX, casa.g.position.y + casa.Y0 * CS, OMZ); om.g.rotation.y = -0.1;
+  om.g.position.set(OMX, casa.g.position.y + (casa.Y0 - 0.04) * CS, OMZ); om.g.rotation.y = -0.1;
   // bilancia grande sul prato, in primo piano a sinistra
   const BS = 1.75, bil = creaBilancia(); bil.g.scale.setScalar(BS); const BX = HX - 1.35, BZ = -28.3;
   // v5: dritta (non segue la pendenza); appoggiata al punto più basso sotto la base, così non fluttua (il lato a monte entra appena nel prato)
-  { const hb = Math.min(...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => hillY(BX + a * 0.39 * BS, BZ + b * 0.28 * BS))); bil.g.position.set(BX, hb, BZ); bil.g.rotation.y = 0.12; scene.add(bil.g); }
+  bil.g.position.set(BX, suolo(BX, BZ), BZ); bil.g.rotation.y = 0.12; scene.add(bil.g);   // v6: dritta sul prato in piano
   scene.updateMatrixWorld(true);
   const piattoW = bil.fondo.clone().applyMatrix4(bil.g.matrixWorld);
   const brickM = std(0xc8553a, { roughness: 0.85 });

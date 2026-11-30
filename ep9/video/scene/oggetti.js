@@ -134,12 +134,12 @@ export function creaColata(fusto, seed = 1) {
   const col = [[-0.62, 0.62], [0.5, 0.48], [1.05, 0.34], [-1.25, 0.4], [2.2, 0.55], [-2.3, 0.3]].map(([a, L], i) => {
     const h = new THREE.Group(); h.rotation.y = a; g.add(h);
     // colata che trabocca dal bordo: goccia schiacciata sul labbro del coperchio
-    const lip = mesh(new THREE.SphereGeometry(0.075, 20, 12), M, h, V(0, 0.995, R - 0.03)); lip.scale.set(1.1, 0.35, 0.8);
+    const lip = mesh(new THREE.SphereGeometry(0.045, 20, 12), M, h, V(0, 0.995, R - 0.02)); lip.scale.set(1.1, 0.35, 0.8);   // v6: gocce più piccole
     // filo affusolato (profilo tornito: largo in alto, sottile in mezzo), schiacciato contro il fianco
     const prof = [[0.001, 0], [0.032, -0.01], [0.026, -0.3], [0.02, -0.7], [0.017, -1], [0.001, -1.0]].map(([r, y]) => new THREE.Vector2(r, y));
-    const filo = mesh(new THREE.LatheGeometry(prof, 16), M, h, V(0, 0.99, R)); filo.scale.set(1.25, L, 0.6);
-    const goccia = mesh(new THREE.SphereGeometry(0.03, 16, 12), M, h); goccia.scale.set(1, 1.25, 0.85);
-    const cade = mesh(new THREE.SphereGeometry(0.022, 12, 10), M, h); cade.scale.set(1, 1.4, 1);
+    const filo = mesh(new THREE.LatheGeometry(prof, 16), M, h, V(0, 0.99, R)); filo.scale.set(0.8, L, 0.55);
+    const goccia = mesh(new THREE.SphereGeometry(0.016, 16, 12), M, h); goccia.scale.set(1, 1.25, 0.85);
+    const cade = mesh(new THREE.SphereGeometry(0.011, 12, 10), M, h); cade.scale.set(1, 1.4, 1);
     return { h, filo, goccia, cade, L, ph: rnd(), per: 4.2 + rnd() * 2.2, a };
   });
   const glowG = glow(0x6cff40, g, 1.4); glowG.position.set(0, 0.25, 0.5);
@@ -148,8 +148,8 @@ export function creaColata(fusto, seed = 1) {
       const u = ((tn / c.per) + c.ph) % 1, grow = 0.6 + 0.4 * smooth(clamp01(u / 0.7));
       const L = c.L * grow; c.filo.scale.y = L;
       // la goccia in fondo si gonfia, poi si stacca (u > 0,78) e cade fino a terra
-      const sw = 1 + 0.5 * smooth(clamp01((u - 0.4) / 0.38));
-      c.goccia.position.set(0, 0.99 - L - 0.015, R); c.goccia.scale.set(sw, sw * (1.2 + 0.4 * smooth(clamp01((u - 0.6) / 0.18))), sw * 0.85);
+      const sw = 1 + 0.35 * smooth(clamp01((u - 0.4) / 0.38));
+      c.goccia.position.set(0, 0.99 - L - 0.008, R); c.goccia.scale.set(sw, sw * (1.2 + 0.4 * smooth(clamp01((u - 0.6) / 0.18))), sw * 0.85);
       c.goccia.visible = u < 0.78 || u > 0.9;
       const f = clamp01((u - 0.78) / 0.14);
       c.cade.visible = u > 0.78 && u < 0.92; c.cade.position.set(0, (0.99 - L - 0.03) * (1 - f * f), R + 0.04 + f * 0.08);
@@ -327,4 +327,12 @@ export function rottame(k = 0) {
     [0, 1].forEach(i => { const sp = mesh(new THREE.BoxGeometry(0.12, 0.01, 0.01), std(0xd8403a), g, V(0, 0.18, 0)); sp.rotation.y = i * Math.PI / 2; });
   }
   return g;
+}
+
+// v6: zoom unico e continuo (nota sulla v5): un solo movimento lungo una curva morbida che passa per i punti dati, con velocità costante
+//     (lunghezza d'arco) e solo la partenza addolcita; arriva al lampo ancora in movimento
+export function zoomUnico(t0, t1, keys) {
+  const P = new THREE.CatmullRomCurve3(keys.map(k => V(k[0], k[1], k[2]))), G = new THREE.CatmullRomCurve3(keys.map(k => V(k[3], k[4], k[5]))), a = 0.35;
+  const e = u => u < a ? u * u / (2 * a * (1 - a / 2)) : (u - a / 2) / (1 - a / 2);
+  return t => { const u = e(Math.min(1, Math.max(0, (t - t0) / (t1 - t0)))), p = P.getPointAt(u), g = G.getPointAt(u); return [p.x, p.y, p.z, g.x, g.y, g.z]; };
 }

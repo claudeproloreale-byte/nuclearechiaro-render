@@ -5,7 +5,7 @@
 //   B3 (10,0–11,2): la pastiglia ruota piano e la camera si avvicina; lampo → atomi
 //   B8 (28,6–35,5): di nuovo qui, la pastiglia usata al centro più in basso (sopra c'è la torta del primo piano)
 import { THREE, W, H, V, clamp01, smooth, ramp, lerp, hash, track, std, basic, mesh, glow, gradientBg, lights, addFade } from '/comune/base.js';
-import { pastigliaGeo } from './oggetti.js';
+import { pastigliaGeo, zoomUnico } from './oggetti.js';
 
 export const APRE = [6.6, 7.5], ESCE = [7.6, 9.4], DENTRO = [10.0, 11.2], B8_IN = 28.6;
 const RODS = [[-2.6, 0], [-1.3, 0], [0, 0], [1.3, 0], [2.6, 0], [-1.95, -2.2], [-0.65, -2.2], [0.65, -2.2], [1.95, -2.2]];
@@ -51,8 +51,11 @@ export function creaBarrette() {
   const pel = mesh(pelGeo, pelM.clone(), scene); pel.visible = false;
   const pelGlow = glow(0xff9a50, scene, 1.2);
 
-  const CAM = track([[5.7, [0, 1.6, 21, 0, 0.4, 0]], [7.4, [0.3, 0.9, 14.5, 0, 0.3, 0]], [9.4, [0.35, 0.7, 12.6, 0, 0.6, 0]], [10.1, [0.35, 0.7, 12.6, 0, 0.6, 0]], [10.7, [0.12, 0.66, 8.6, 0, 0.62, 5.6]], [11.25, [0.0, 0.63, 6.78, 0, 0.62, 5.0]],   // v5: la camera entra quasi nella pastiglia prima del lampo
+  const CAM_T = track([[5.7, [0, 1.6, 21, 0, 0.4, 0]], [7.4, [0.3, 0.9, 14.5, 0, 0.3, 0]], [9.4, [0.35, 0.7, 12.6, 0, 0.6, 0]], [10.1, [0.35, 0.7, 12.6, 0, 0.6, 0]], [11.25, [0.0, 0.63, 6.72, 0, 0.62, 5.0]],
     [28.6, [0.15, 0.9, 12.6, 0, 0.95, 0]], [35.5, [0.05, 0.9, 12.0, 0, 0.95, 0]]]);
+  // v6: da 10,1 al lampo un solo zoom continuo dentro la pastiglia
+  const ZOOM = zoomUnico(10.1, 11.25, [[0.35, 0.7, 12.6, 0, 0.6, 0], [0.14, 0.66, 8.9, 0, 0.62, 4.0], [0.0, 0.63, 6.72, 0, 0.62, 5.0]]);
+  const CAM = t => (t > 10.1 && t < 12) ? ZOOM(t) : CAM_T(t);
   function aggiorna(tn, t) {
     const c = CAM(t); cam.position.set(c[0] + Math.sin(tn * 0.3) * 0.03, c[1] + Math.sin(tn * 0.23) * 0.02, c[2]); cam.lookAt(c[3], c[4], c[5]);
     const op = smooth(ramp(t, ...APRE));

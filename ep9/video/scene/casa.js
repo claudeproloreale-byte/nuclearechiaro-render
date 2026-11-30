@@ -164,8 +164,8 @@ export function creaCasa() {
   mesh(new THREE.SphereGeometry(0.025, 10, 8), std(0xe0c060, { metalness: 0.7, roughness: 0.3 }), anta, V(-PORTA.w + 0.12, 0.6, -0.035));
   anta.rotation.y = 1.35;
   // tre scalini di pietra fino alla porta (scendono nel terreno)
-  // v5: quattro scalini più profondi (gradinata più lunga)
-  for (let k = 0; k < 4; k++) { const top = Y0 - k * 0.15; mesh(new THREE.BoxGeometry(PORTA.w + 0.42 + k * 0.1, 1.0, 0.44), pietra, g, V(PORTA.x, top - 0.5, D / 2 + 0.22 + k * 0.42)); }
+  // v6: davanti alla casa il prato è in piano (mondo9.js): basta una soglia bassa di pietra davanti alla porta
+  mesh(new THREE.BoxGeometry(PORTA.w + 0.5, 0.4, 0.5), pietra, g, V(PORTA.x, Y0 - 0.04 - 0.2, D / 2 + 0.25));
   const pens = new THREE.Group(); pens.position.set(PORTA.x, Y0 + PORTA.h + 0.12, D / 2 + 0.22); g.add(pens);
   mesh(new THREE.BoxGeometry(PORTA.w + 0.5, 0.05, 0.5), tegM, pens).rotation.x = 0.18;
   [-1, 1].forEach(sd => mesh(new THREE.CylinderGeometry(0.035, 0.04, PORTA.h + 0.12, 12), telaioM, g, V(PORTA.x + sd * (PORTA.w / 2 + 0.18), Y0 + (PORTA.h + 0.12) / 2, D / 2 + 0.42)));
