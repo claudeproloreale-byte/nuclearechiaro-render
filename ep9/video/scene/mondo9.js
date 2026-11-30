@@ -22,7 +22,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 
 // v7: la B1 ora dice «Scommetto che le scorie nucleari te le immagini così!!» e la B2 comincia con «E invece no»:
 //     i fusti si sgonfiano su «no» (inizio B2), poi lo zoom va al nocciolo (come nella v5, senza la curva della v6) e più vicino alle barre
-export const T_NON = 3.85, CIELO = [4.0, 4.8], CUPOLA_T = [5.0, 5.8];
+export const T_NON = 3.85, CIELO = [4.0, 4.8], CUPOLA_T = [4.6, 5.4];
 export const FUSTI_IN = [46.3, 47.6], CADONO = [[48.0, 48.35], [48.45, 48.8], [48.85, 49.2], [49.35, 49.7, 50.05]], ALONI = 50.2, GRIGIO = 50.4, SPENTI = [52.2, 52.9];
 export const FACCIATA = [55.6, 57.4], ACCESO = [56.0, 56.3, 56.6], MATTONE = [59.0, 59.6], PEZZO = [60.6, 61.4], VIA_MATTONE = [62.2, 62.7];
 // v4: niente lampi: la centrale sprofonda nel prato (SPARISCE) e poi risale accesa (RITORNA), mentre la camera si sposta piano
@@ -40,13 +40,16 @@ const camQ = new URLSearchParams(location.search).get('cam');
 // B2: dai fusti si va dritti verso il nocciolo, senza allargare prima l'inquadratura (nota sulla v2)
 // v5: dopo il nocciolo la camera entra ancora un po' (verso CAM_PUSH) prima del lampo
 const CAM_DENTRO = CAM_CORE.map((v, i) => v + 0.85 * (CAM_PUSH[i] - v));   // v7: più vicino alle barre
-const CAM_T = track([[0, CAM_B1], [4.25, CAM_B1], [6.4, CAM_DENTRO],
+const CAM_T = track([[0, CAM_B1], [7.05, [2.95, 2.62, -37.0, 2.95, 2.58, -39.75]],
   [46.0, CAM_B17], [54.2, CAM_B17], [55.4, CAM_CASA], [62.7, CAM_CASA], [64.2, CAM_CHIUSO], [70.3, CAM_CHIUSO], [71.7, CAM_PISCINE], [76.3, CAM_PISCINE], [77.7, CAM_WIDE], [86, CAM_WIDE]]);
 // v6: dai fusti al nocciolo un solo zoom continuo (passa sopra la cupola aperta e continua a entrare fino al lampo)
-const ZOOM_B2 = zoomUnico(4.25, 6.4, [CAM_B1, CAM_CORE, CAM_DENTRO]);
-const CAM0 = t => (t > 4.25 && t < 7) ? ZOOM_B2(t) : CAM_T(t);
+// v8: la camera sale davanti alla cupola e inquadra il vessel con le barre rosse (4,2–5,4), poi uno zoom dritto e pulito
+//     verso le barre (5,4–7,05); il lampo verso le barrette grigie è a 7,0
+const CAM_BARRE = [2.95, 3.3, -29.5, 2.95, 2.45, -39.75], CAM_VICINO = [2.95, 2.62, -37.0, 2.95, 2.58, -39.75];
+const SALE = track([[0, CAM_B1], [4.2, CAM_B1], [5.4, CAM_BARRE]]), ZOOM_B2 = zoomUnico(5.4, 7.05, [CAM_BARRE, CAM_VICINO]);
+const CAM0 = t => t <= 5.4 ? SALE(t) : t < 7.5 ? ZOOM_B2(t) : CAM_T(t);
 const CAM = camQ ? () => camQ.split(',').map(Number) : CAM0;
-const CUPOLA = track([[0, 1], [CUPOLA_T[0], 1], [CUPOLA_T[1], 0.1], [6.6, 0.1], [6.7, 1]]);
+const CUPOLA = track([[0, 1], [CUPOLA_T[0], 1], [CUPOLA_T[1], 0.1], [7.2, 0.1], [7.3, 1]]);
 
 export function creaMondo9() {
   const C = creaCentrale(), scene = C.scene, hillY = C.hillY;

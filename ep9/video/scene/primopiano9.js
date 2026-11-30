@@ -23,7 +23,7 @@ export function creaPrimoPiano9(I, hud) {
     k.font = '700 200px Poppins'; k.textAlign = 'center'; k.textBaseline = 'middle';
     k.fillStyle = 'rgba(20,50,110,0.35)'; k.fillText('U', 134, 146); k.fillStyle = '#ffffff'; k.fillText('U', 128, 140);
     const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
-    const u = mesh(new THREE.PlaneGeometry(0.2, 0.2), new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false }), torta, V(0.02, -0.08, 0.037)); u.renderOrder = 2; }
+    const u = mesh(new THREE.PlaneGeometry(0.24, 0.24), new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false }), torta, V(0.0, -0.015, 0.037)); u.renderOrder = 2; }
   const frGlow = glow(0xff5fd2, torta, 0.2), plGlow = glow(0x3fd46a, torta, 0.14);
   // ---------------- B13: ospedale, fabbrichetta, provette
   const icO = I.icon(-0.95, 1.75, 0.42), icF = I.icon(0, 1.75, 0.42), icP = I.icon(0.95, 1.75, 0.42); icone.push(icO, icF, icP);
