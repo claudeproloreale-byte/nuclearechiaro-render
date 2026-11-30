@@ -4,7 +4,8 @@
 // (alone rosa della puntata 7, nucleoni che tremano), che poi decadono (beta: un neutrone diventa protone ed esce un elettrone;
 // gamma: un lampo di energia con l'anello che si allarga).
 //   B3 (11,2–13,8): zoom da lontano (scala logaritmica) fino al campo di nuclei
-//   B4 (14,5–21,5): un neutrone spacca l'U-235 A su «spacca» (T_HIT); il frammento piccolo urta di striscio l'U-238 N1 (che si scalda)
+//   B4 (14,5–21,5): un neutrone spacca l'U-235 A su «spacca» (T_HIT); il frammento piccolo va a destra (dalla v3 senza rimbalzo:
+//                   l'autore ha fatto togliere i due nuclei N1 e N3 in alto)
 //                   e rimbalza; i due frammenti si fermano e restano lì
 //   B5 (22,0–28,0): i frammenti prendono l'alone rosa e tremano; F1 lancia un elettrone (beta), F2 un lampo gamma;
 //                   zoom indietro: altre fissioni intorno (neutroni che arrivano dal resto della pastiglia), altri frammenti rosa
@@ -102,18 +103,19 @@ export function creaAtomi9() {
     if (INQ.some(([cx, cy, d]) => dietroMascotte(p, cx, cy, d))) continue;
     p.z = (rnd() - 0.5) * 0.4; add(p, rnd() < 0.1);
   }
+  // v3: l'autore ha fatto togliere N1 e N3 (nota sulla v2). Si tolgono dopo aver generato il campo, così gli altri nuclei restano dove erano.
+  [N1, N3].forEach(n => NUCS.splice(NUCS.indexOf(n), 1));
   // nucleoni
   let NI = 0;
   NUCS.forEach((n, k) => { n.parts = rotated(k * 13 + 7).map(pt => ({ ...pt, idx: NI++ })); n.ph = hash(k) * 6.28; if (n.u) n.halo = glow(0xffd23a, scene, 1.25); if (n.heat !== undefined) n.hotG = glow(0xffa040, scene, 1.1); });
   // fissione di A: F1 rimbalza su N1, F2 va dritto; poi decadimenti
-  fission(A, T_HIT, d1, [[[V(0, 0, 0), T_HIT], [P1.clone().sub(A.c), T_URTO], [Q1.clone().sub(A.c), T_URTO + 1.1]], [[V(0, 0, 0), T_HIT], [Q2.clone().sub(A.c), T_HIT + 1.3]]], [T_ROSA, [T_ROSA[0] + 0.15, T_ROSA[1] + 0.15]]);
+  fission(A, T_HIT, Q1.clone().sub(A.c), [[[V(0, 0, 0), T_HIT], [Q1.clone().sub(A.c), T_HIT + 1.3]], [[V(0, 0, 0), T_HIT], [Q2.clone().sub(A.c), T_HIT + 1.3]]], [T_ROSA, [T_ROSA[0] + 0.15, T_ROSA[1] + 0.15]]);
   decay(A.frags[0], T_BETA, 'beta', V(0.7, 1));
   decay(A.frags[1], T_GAMMA, 'gamma', V(-1, -0.25));
   // neutroni nuovi di A: uno esce in alto a sinistra, uno è assorbito da N3, uno esce in basso a destra
   { const s = A.c.clone().setZ(0.15);
     neutron(seg(s, s.clone().add(V(-0.35, 1, 0).normalize().multiplyScalar(16)), T_HIT + 0.05), 'exit');
-    const e3 = N3.c.clone().add(A.c.clone().sub(N3.c).normalize().multiplyScalar(0.3)).setZ(0.15);
-    N3.absT = T_HIT + 0.05 + s.distanceTo(e3) / VN; neutron(seg(s, e3, T_HIT + 0.05), 'abs', N3);
+    neutron(seg(s, s.clone().add(N3.c.clone().sub(A.c).setZ(0).normalize().multiplyScalar(16)), T_HIT + 0.05), 'exit');   // prima lo assorbiva N3
     neutron(seg(s, s.clone().add(V(0.25, -1, 0).normalize().multiplyScalar(16)), T_HIT + 0.05), 'exit'); }
   // altre fissioni
   ALTRE.forEach((o, i) => {

@@ -26,14 +26,15 @@ export const FACCIATA = [55.8, 56.5], ACCESO = [56.0, 56.3, 56.6], MATTONE = [59
 export const SPENTE = 64.6, CARTELLO = 64.9, LAMPO_PISCINE = 70.6, PISCINE = [71.6, 74.9], PISCINE_VIA = [76.0, 76.45], LAMPO_ACCESA = 76.6;
 
 const CAM_B1 = [-1.0, 1.3, -21.0, -0.5, 1.6, -31];
-const CAM_B17 = [-0.4, 1.5, -23.2, -0.4, 0.95, -29.4];
-const HX = 6.3, HZ = -30.8, CS = 1.2;                            // casa: posizione e scala
-const CAM_CASA = [6.55, 2.2, -17.2, 6.45, 1.85, -30.6];
+const CAM_B17 = [0.0, 1.9, -22.4, 0.0, 1.05, -29.4];
+const HX = 11.6, HZ = -30.6, CS = 1.0;                            // casa: posizione e scala
+const CAM_CASA = [11.95, 3.8, -14.6, 11.75, 0.95, -30.6];
 const CAM_CHIUSO = [1.2, 3.2, -16.5, 1.2, 2.0, -40];
-const CAM_PISCINE = [0.15, 2.7, -18.6, 0.15, 0.55, -36];
+const CAM_PISCINE = [0.0, 5.2, -13.0, 0.0, 0.2, -34.5];
 // prova delle inquadrature: ?cam=x,y,z,gx,gy,gz sostituisce la camera della collina
 const camQ = new URLSearchParams(location.search).get('cam');
-const CAM0 = track([[0, CAM_B1], [2.9, CAM_B1], [4.3, CAM_WIDE], [4.6, CAM_WIDE], [5.7, CAM_CORE],
+// B2: dai fusti si va dritti verso il nocciolo, senza allargare prima l'inquadratura (nota sulla v2)
+const CAM0 = track([[0, CAM_B1], [2.9, CAM_B1], [5.7, CAM_CORE],
   [46.0, CAM_B17], [54.2, CAM_B17], [55.4, CAM_CASA], [62.7, CAM_CASA], [64.2, CAM_CHIUSO], [70.5, CAM_CHIUSO], [70.6, CAM_PISCINE], [76.5, CAM_PISCINE], [76.6, CAM_WIDE], [86, CAM_WIDE]]);
 const CAM = camQ ? () => camQ.split(',').map(Number) : CAM0;
 const CUPOLA = track([[0, 1], [CUPOLA_T[0], 1], [CUPOLA_T[1], 0.1], [6.0, 0.1], [6.1, 1]]);
@@ -62,14 +63,16 @@ export function creaMondo9() {
   const paura = [F1, ...dietro];
 
   // ---------------- B9 (b17): fusti gialli che si riempiono di rifiuti, fusto piccolo grigio dell'alto livello
-  const FXZ = [[-1.25, -29.75], [-0.45, -29.85], [0.35, -29.7], [-1.65, -28.85], [-0.85, -28.8], [-0.05, -28.9]];
-  const fusti = FXZ.map(([x, z], i) => { const f = creaFusto({ simbolo: true, aperto: true }); f.g.scale.setScalar(0.62); suPrato(f.g, x, z); f.g.rotateY(0.25 * Math.sin(i * 2.3)); const h = glow(0x7dff4a, scene, 1.6); return { ...f, h, x, base: f.g.scale.x }; });
+  // v3: un solo fusto grande, i rifiuti ci cadono dentro uno dopo l'altro (nota sulla v2)
+  const FXZ = [[-0.35, -29.5]], FS = 1.15;
+  const fusti = FXZ.map(([x, z], i) => { const f = creaFusto({ simbolo: true, aperto: true }); f.g.scale.setScalar(FS); suPrato(f.g, x, z); f.g.rotateY(0.25 * Math.sin(i * 2.3)); const h = glow(0x7dff4a, scene, 2.8); return { ...f, h, x, base: f.g.scale.x }; });
   const tipi = [k => guanto(k), k => guanto(k), k => tuta(k), filtro, () => rottame(0), () => rottame(1), () => rottame(2), filtro, k => tuta(k), k => guanto(k), () => rottame(1), () => rottame(0)];
   const quando = [CADONO[0][0], CADONO[0][1], CADONO[1][0], CADONO[2][0], CADONO[3][0], CADONO[3][1], CADONO[3][2], CADONO[2][1], CADONO[1][1], CADONO[0][0] + 0.15, CADONO[3][1] + 0.1, CADONO[3][2] + 0.1];
-  const dove = [0, 1, 2, 3, 4, 5, 4, 3, 2, 1, 5, 0];
-  const rifiuti = tipi.map((fn, k) => { const o = fn(k + 1); o.scale.setScalar(k === 0 || k === 1 || k === 9 ? 1.6 : 1.3); scene.add(o); return { o, f: fusti[dove[k]], t: quando[k], spin: V(hash(k) - 0.5, hash(k + 3) - 0.5, hash(k + 6) - 0.5).multiplyScalar(5), dx: (hash(k + 9) - 0.5) * 0.12, rot: V(hash(k + 11) * 0.8 - 0.4, hash(k + 12) * 6, hash(k + 13) * 0.8 - 0.4) }; });
-  const grigio = new THREE.Group(); suPrato(grigio, 0.75, -30.3);
-  { const st = std(0x8c96a4, { metalness: 0.55, roughness: 0.35 }), dk = std(0x5a626e, { metalness: 0.5, roughness: 0.4 });
+  const dove = tipi.map(() => 0);
+  const ORDINE_CADUTA = quando.map((t, k) => [t, k]).sort((a, b) => a[0] - b[0]).map(([, k], r) => ({ k, r }));
+  const rifiuti = tipi.map((fn, k) => { const o = fn(k + 1); o.scale.setScalar(k === 0 || k === 1 || k === 9 ? 0.75 : k === 2 || k === 8 ? 1.05 : 1.0); scene.add(o); return { o, f: fusti[dove[k]], t: quando[k], spin: V(hash(k) - 0.5, hash(k + 3) - 0.5, hash(k + 6) - 0.5).multiplyScalar(5), dx: (hash(k + 9) - 0.5) * 0.12, rot: V(hash(k + 11) * 0.8 - 0.4, hash(k + 12) * 6, hash(k + 13) * 0.8 - 0.4) }; });
+  const grigio = new THREE.Group(); suPrato(grigio, 0.75, -29.3);
+  { const st = std(0xb8c2d0, { metalness: 0.3, roughness: 0.4 }), dk = std(0x7a8494, { metalness: 0.3, roughness: 0.45 });
     mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.42, 40), st, grigio, V(0, 0.21, 0));
     [0.06, 0.36].forEach(y => mesh(new THREE.TorusGeometry(0.2, 0.018, 8, 40), dk, grigio, V(0, y, 0)).rotation.x = Math.PI / 2);
     mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.05, 40), dk, grigio, V(0, 0.445, 0));
@@ -78,18 +81,19 @@ export function creaMondo9() {
   const grigioH = glow(0x7dff4a, scene, 1.6);
 
   // ---------------- B10 (b11): casa, linea elettrica dalla centrale, omino sulla porta, bilancia, mattone
+  // v3: casa a due piani, più grande e molto più a destra; il pavimento sta sopra il punto più alto del prato sotto la casa
+  //     (lo zoccolo di pietra scende nel terreno), così non si interseca con la collina
   const casa = creaCasa(); casa.g.scale.setScalar(CS);
-  const hy = Math.min(...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => hillY(HX + a * CASA.W * CS / 2, HZ + b * CASA.D * CS / 2)));
-  casa.g.position.set(HX, hy - 0.04, HZ); scene.add(casa.g);
-  mesh(new THREE.BoxGeometry(CASA.W * CS + 0.3, 0.7, CASA.D * CS + 0.3), std(0xb8b2a8, { roughness: 0.9 }), scene, V(HX, hy - 0.39 + 0.04, HZ));   // basamento nel terreno
+  const hy = Math.max(...[[-1, -1], [1, -1], [-1, 1], [1, 1], [0, 0]].map(([a, b]) => hillY(HX + a * CASA.W * CS / 2, HZ + b * CASA.D * CS / 2)));
+  casa.g.position.set(HX, hy - casa.Y0 * CS + 0.12, HZ); scene.add(casa.g);
   // vialetto di lastre dalla porta
-  for (let k = 0; k < 5; k++) { const x = HX + casa.PORTA.x * CS + 0.05 * Math.sin(k), z = HZ + CASA.D * CS / 2 + 0.55 + k * 0.42; const l = mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.03, 16), std(0xc8c0b4, { roughness: 0.9 }), scene); l.scale.set(1.2, 1, 0.8); l.position.set(x, hillY(x, z) + 0.01, z); }
+  for (let k = 0; k < 5; k++) { const x = HX + casa.PORTA.x * CS + 0.05 * Math.sin(k), z = HZ + CASA.D * CS / 2 + 0.6 + k * 0.42; const l = mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.03, 16), std(0xc8c0b4, { roughness: 0.9 }), scene); l.scale.set(1.2, 1, 0.8); l.position.set(x, hillY(x, z) + 0.01, z); }
   // linea: cupola → traliccio → palo con il trasformatore → casa
-  const T1 = traliccio(1.25); T1.position.set(5.1, hillY(5.1, -35.6) - 0.05, -35.6); T1.rotation.y = 0.5; scene.add(T1);
-  const PL = palo(); PL.position.set(HX + 2.05, hillY(HX + 2.05, HZ - 0.2) - 0.02, HZ - 0.2); PL.rotation.y = 0.35; scene.add(PL);
+  const T1 = traliccio(1.25); T1.position.set(8.4, hillY(8.4, -33.6) - 0.05, -33.6); T1.rotation.y = 0.75; scene.add(T1);
+  const PL = palo(); PL.position.set(HX - 2.35, hillY(HX - 2.35, HZ - 0.4) - 0.02, HZ - 0.4); PL.rotation.y = 0.6; scene.add(PL);
   scene.updateMatrixWorld(true);
   const gT = T1.userData.ganci.map(p => p.clone().applyMatrix4(T1.matrixWorld)), gP = PL.userData.ganci.map(p => p.clone().applyMatrix4(PL.matrixWorld));
-  const gCasa = casa.isolatore.clone().add(V(0.02, 0.07, 0)).applyMatrix4(casa.g.matrixWorld);
+  const gCasa = casa.isolatore.clone().add(V(-0.02, 0.07, 0)).applyMatrix4(casa.g.matrixWorld);
   const attacco = V(5.75, hillY(3.7, -40) + 1.6, -38.9);   // fianco della cupola
   const cavoM = std(0x3b4558, { roughness: 0.6 });
   const catenaria = (a, b, sag = 0.35) => { const pts = []; for (let i = 0; i <= 24; i++) { const u = i / 24, p = a.clone().lerp(b, u); p.y -= sag * 4 * u * (1 - u); pts.push(p); } return new THREE.CatmullRomCurve3(pts); };
@@ -101,12 +105,14 @@ export function creaMondo9() {
   const flussi = Array.from({ length: 12 }, (_, i) => mesh(new THREE.SphereGeometry(0.05, 10, 8), sparkM, scene));
   // percorso unico dalla centrale alla casa (per le scintille): primo cavo, cavo basso traliccio→palo, palo→casa
   const percorso = [linee[0], linee[2], linee[4]];
-  const om = creaOmino(); om.g.scale.setScalar(0.48); scene.add(om.g);
-  const OMX = HX + casa.PORTA.x * CS, OMZ = HZ + CASA.D * CS / 2 + 0.33;
-  om.g.position.set(OMX, hillY(OMX, OMZ) + 0.02, OMZ); om.g.rotation.y = 0.15;
-  const bil = creaBilancia(); bil.g.scale.setScalar(1.3); const BX = OMX + 0.62, BZ = OMZ + 0.18; bil.g.position.set(BX, hillY(BX, BZ) - 0.01, BZ); bil.g.rotation.y = -0.2; scene.add(bil.g);
+  // omino sul gradino davanti alla porta (la porta si apre verso dentro: non lo copre)
+  const om = creaOmino(); om.g.scale.setScalar(0.5); scene.add(om.g);
+  const OMX = HX + casa.PORTA.x * CS, OMZ = HZ + (CASA.D / 2 + 0.2) * CS;
+  om.g.position.set(OMX, casa.g.position.y + casa.Y0 * CS, OMZ); om.g.rotation.y = -0.1;
+  // bilancia grande sul prato, in primo piano a sinistra
+  const BS = 2.4, bil = creaBilancia(); bil.g.scale.setScalar(BS); const BX = HX - 0.5, BZ = -28.1; bil.g.position.set(BX, hillY(BX, BZ) - 0.01, BZ); bil.g.rotation.y = 0.12; scene.add(bil.g);
   scene.updateMatrixWorld(true);
-  const piattoW = new THREE.Vector3(); bil.piatto.getWorldPosition(piattoW); piattoW.y += 0.012 * 1.3;
+  const piattoW = bil.fondo.clone().applyMatrix4(bil.g.matrixWorld);
   const brickM = std(0xc8553a, { roughness: 0.85 });
   const mattone = new THREE.Group(); scene.add(mattone);
   mesh(new RoundedBoxGeometry(0.46, 0.15, 0.22, 4, 0.02), brickM, mattone);
@@ -114,8 +120,8 @@ export function creaMondo9() {
   const pezzo = new THREE.Group(); scene.add(pezzo);
   const pezzoM = new THREE.MeshStandardMaterial({ color: 0xd06a48, emissive: 0x9dff4a, emissiveIntensity: 0.8, roughness: 0.6 });
   mesh(new RoundedBoxGeometry(0.08, 0.06, 0.07, 2, 0.012), pezzoM, pezzo);
-  const pezzoGlow = glow(0xb8ff6a, pezzo, 0.55);
-  const MATT_Y = piattoW.y + 0.85; mattone.scale.setScalar(1.5);
+  const pezzoGlow = glow(0xb8ff6a, pezzo, 0.55); pezzo.scale.setScalar(2.2);
+  const MATT_Y = piattoW.y + 1.5; mattone.scale.setScalar(2.0);
 
   // ---------------- B11 (b13): cartello CHIUSO
   const cartello = creaCartello('CHIUSO'); suPrato(cartello, 0.45, -33.4); cartello.rotateY(0.18);
@@ -187,11 +193,13 @@ export function creaMondo9() {
     const vis17 = t > FUSTI_IN[0] - 0.1 && t < 56;
     fusti.forEach((f, i) => { const a = backOut(ramp(t, FUSTI_IN[0] + i * 0.18, FUSTI_IN[0] + i * 0.18 + 0.4)); f.g.visible = vis17 && a > 0.001; f.g.scale.setScalar(f.base * Math.max(0.001, a));
       const on = smooth(ramp(t, ALONI, ALONI + 0.5)) * (1 - 0.85 * smooth(ramp(t, ...SPENTI)));
-      f.h.position.copy(f.g.position).add(V(0, 0.36, -0.12)); f.h.material.opacity = vis17 ? 0.45 * on * (0.85 + 0.15 * Math.sin(tn * 3 + i)) : 0; });
-    rifiuti.forEach(r => {
-      const f = r.f, top = f.g.position.clone().add(V(r.dx, 0.62 * 0.98, 0)), u = ramp(t, r.t - 0.55, r.t);
-      r.o.visible = vis17 && t > r.t - 0.55; if (!r.o.visible) return;
-      const y = lerp(top.y + 2.2, top.y - 0.06, u * u);
+      f.h.position.copy(f.g.position).add(V(0, 0.6, -0.3)); f.h.material.opacity = vis17 ? 0.45 * on * (0.85 + 0.15 * Math.sin(tn * 3 + i)) : 0; });
+    rifiuti.forEach((r, k) => {
+      // cade dall'alto girando ed entra nel fusto: i primi finiscono più in fondo, gli ultimi restano a filo del bordo
+      const rango = ORDINE_CADUTA.find(o => o.k === k).r, fondo = 0.62 - 0.045 * rango;
+      const f = r.f, top = f.g.position.clone().add(V(r.dx * 2.5, FS * 0.98, 0)), u = ramp(t, r.t - 0.6, r.t + 0.15);
+      r.o.visible = vis17 && t > r.t - 0.6; if (!r.o.visible) return;
+      const y = lerp(top.y + 2.4, top.y - fondo, u * u);
       r.o.position.set(top.x, y, top.z); r.o.rotation.set(r.rot.x + r.spin.x * (1 - u) * 0.6, r.rot.y + r.spin.y * (1 - u) * 0.6, r.rot.z + r.spin.z * (1 - u) * 0.6);
     });
     { const a = backOut(ramp(t, GRIGIO, GRIGIO + 0.4)); grigio.visible = vis17 && a > 0.001; grigio.scale.setScalar(Math.max(0.001, a));
@@ -205,12 +213,12 @@ export function creaMondo9() {
     bil.display(t > PEZZO[1] ? '5g' : '0g', t > 58.6 ? 1 : 0);
     { const a = backOut(ramp(t, ...MATTONE), 1.4), via = smooth(ramp(t, ...VIA_MATTONE));
       mattone.visible = t > MATTONE[0] && t < VIA_MATTONE[1];
-      mattone.position.set(BX - 0.04, lerp(MATT_Y + 4.5, MATT_Y, a) + 0.03 * Math.sin(tn * 2.2) * a + via * 4, BZ + 0.25); mattone.rotation.set(0.12, -0.35 + 0.05 * Math.sin(tn * 1.3), 0.04);
+      mattone.position.set(piattoW.x, lerp(MATT_Y + 4.5, MATT_Y, a) + 0.03 * Math.sin(tn * 2.2) * a + via * 4, piattoW.z); mattone.rotation.set(0.12, -0.35 + 0.05 * Math.sin(tn * 1.3), 0.04);
       // il pezzetto: si stacca da sotto il mattone, brilla, scende piano e si posa sul piatto
       const u = smooth(ramp(t, ...PEZZO));
       pezzo.visible = t > PEZZO[0] && t < 70;
-      const from = mattone.position.clone().add(V(0.07, -0.14, 0.0));
-      if (t < PEZZO[1] + 0.01) pezzo.position.copy(from.clone().lerp(piattoW.clone().add(V(0, 0.03, 0)), u)); else pezzo.position.copy(piattoW).add(V(0, 0.03, 0));
+      const from = mattone.position.clone().add(V(0.1, -0.2, 0.0));
+      if (t < PEZZO[1] + 0.01) pezzo.position.copy(from.clone().lerp(piattoW.clone().add(V(0, 0.08, 0)), u)); else pezzo.position.copy(piattoW).add(V(0, 0.08, 0));
       pezzo.position.x += (1 - u) * u * 0.12 * Math.sin(u * 9);
       pezzo.rotation.set(0.2 * (1 - u), tn * 0.6 * (1 - u) - 0.35, 0);
       pezzoM.emissiveIntensity = 0.8 + 0.3 * Math.sin(tn * 6); pezzoGlow.material.opacity = 0.75 + 0.15 * Math.sin(tn * 5); }

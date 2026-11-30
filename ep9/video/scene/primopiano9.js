@@ -18,7 +18,7 @@ export function creaPrimoPiano9(I, hud) {
     const m = mesh(g, std(col, { roughness: 0.45, ...o }), torta); m.rotation.x = -Math.PI / 2; m.userData.mid = (a0 + a1) / 2; return m; };
   const uranio = fetta(0, 0.95, 0x5aa8f0), frammenti = fetta(0.95, 0.99, 0xff8a30, { emissive: 0xff6a10, emissiveIntensity: 0.5 }), pluto = fetta(0.99, 1.0, 0x3fd46a, { emissive: 0x1fa040, emissiveIntensity: 0.4 });
   const fuori = m => { const a = m.userData.mid * Math.PI * 2; return V(Math.sin(a), Math.cos(a), 0); };
-  const frGlow = glow(0xff5fd2, torta, 0.32), plGlow = glow(0x3fd46a, torta, 0.22);
+  const frGlow = glow(0xff5fd2, torta, 0.2), plGlow = glow(0x3fd46a, torta, 0.14);
   // ---------------- B13: ospedale, fabbrichetta, provette
   const icO = I.icon(-0.95, 1.75, 0.42), icF = I.icon(0, 1.75, 0.42), icP = I.icon(0.95, 1.75, 0.42); icone.push(icO, icF, icP);
   const white = std(0xf4f6fa, { roughness: 0.7 }), winM = std(0x3a6fd0, { roughness: 0.3, emissive: 0x2a5fc0, emissiveIntensity: 0.25 }), red = std(0xe8403a, { roughness: 0.5 }), grey = std(0x9aa6b6, { roughness: 0.6 });
@@ -52,16 +52,33 @@ export function creaPrimoPiano9(I, hud) {
       mesh(new THREE.TorusGeometry(0.037, 0.008, 8, 20), std(0xdfe6f0), g, V(x, 0.135, 0)).rotation.x = Math.PI / 2; });
     icP.mod = g; }
   // ---------------- B15: fusto
-  // cerchio più grande, fusto a sinistra e, a destra, la sagoma del busto di una persona (le conseguenze sulla salute)
-  const icZ = I.icon(0, 1.3, 0.8); icone.push(icZ);
-  { const f = creaFusto({ segni: 64 }); f.g.scale.setScalar(0.56); f.g.position.set(-0.24, -0.3, 0); f.g.rotation.x = 0.22; icZ.c.add(f.g); icZ.mod = f.g;
-    // busto di una persona: testa, collo e spalle arrotondate (mezza capsula schiacciata)
-    const bustM = std(0x4a5f86, { roughness: 0.5 }), busto = new THREE.Group(); busto.position.set(0.28, -0.1, 0); icZ.c.add(busto);
-    mesh(new THREE.SphereGeometry(0.095, 28, 20), bustM, busto, V(0, 0.2, 0));
-    mesh(new THREE.CylinderGeometry(0.045, 0.055, 0.08, 20), bustM, busto, V(0, 0.09, 0));
-    const sp = mesh(new THREE.SphereGeometry(0.2, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), bustM, busto, V(0, -0.15, 0)); sp.scale.set(1, 1.05, 0.55);
-    icZ.busto = busto; }
-
+  // cerchio grande per il fusto (a sinistra) e la sagoma del busto di una persona (a destra), piatta e morbida, con dentro gli organi
+  // semplificati: trachea, polmoni, cuore (le conseguenze sulla salute; nota dell'autore sulla v2)
+  const icZ = I.icon(0, 1.35, 0.98); icone.push(icZ);
+  { const f = creaFusto({ segni: 64 }); f.g.scale.setScalar(0.62); f.g.position.set(-0.34, -0.36, 0); f.g.rotation.x = 0.2; icZ.c.add(f.g); icZ.mod = f.g;
+    const busto = new THREE.Group(); busto.position.set(0.33, -0.05, 0.02); icZ.c.add(busto);
+    const sil = (k = 0) => { const s = new THREE.Shape(), e = k;
+      s.moveTo(-0.3 - e, -0.46 - e);
+      s.bezierCurveTo(-0.31 - e, -0.22, -0.3 - e, -0.02 + e, -0.2 - e * 0.6, 0.04 + e);    // fianco e spalla sinistra
+      s.bezierCurveTo(-0.12, 0.08 + e, -0.07 - e, 0.08 + e, -0.06 - e, 0.13);               // collo
+      s.bezierCurveTo(-0.13 - e, 0.17, -0.13 - e, 0.38 + e, 0, 0.39 + e);                    // testa
+      s.bezierCurveTo(0.13 + e, 0.38 + e, 0.13 + e, 0.17, 0.06 + e, 0.13);
+      s.bezierCurveTo(0.07 + e, 0.08 + e, 0.12, 0.08 + e, 0.2 + e * 0.6, 0.04 + e);
+      s.bezierCurveTo(0.3 + e, -0.02 + e, 0.31 + e, -0.22, 0.3 + e, -0.46 - e);
+      s.closePath(); return s; };
+    const piatto = (shape, col, z, d = 0.012) => mesh(new THREE.ExtrudeGeometry(shape, { depth: d, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 2, curveSegments: 28 }), std(col, { roughness: 0.55 }), busto, V(0, 0, z));
+    piatto(sil(0.018), 0x2b3f6a, 0); piatto(sil(0), 0xcfe0f2, 0.012);
+    // trachea
+    const tr = new THREE.Shape(); tr.moveTo(-0.014, 0.1); tr.lineTo(0.014, 0.1); tr.lineTo(0.014, -0.08); tr.lineTo(-0.014, -0.08); tr.closePath(); piatto(tr, 0xe8b8c0, 0.026, 0.006);
+    // polmoni: due lobi a goccia
+    const polm = sd => { const s = new THREE.Shape(); s.moveTo(sd * 0.03, -0.05);
+      s.bezierCurveTo(sd * 0.06, 0.02, sd * 0.1, 0.04, sd * 0.13, 0.01); s.bezierCurveTo(sd * 0.2, -0.06, sd * 0.22, -0.22, sd * 0.2, -0.3);
+      s.bezierCurveTo(sd * 0.16, -0.34, sd * 0.08, -0.32, sd * 0.04, -0.26); s.bezierCurveTo(sd * 0.03, -0.18, sd * 0.03, -0.1, sd * 0.03, -0.05); return s; };
+    [-1, 1].forEach(sd => piatto(polm(sd), 0xf2939f, 0.026, 0.008));
+    // cuore, un po' a sinistra (di chi guarda: a destra della persona)
+    const h = new THREE.Shape(); h.moveTo(0, -0.07); h.bezierCurveTo(-0.07, -0.02, -0.06, 0.04, -0.03, 0.04); h.bezierCurveTo(-0.01, 0.04, 0, 0.02, 0, 0.01); h.bezierCurveTo(0, 0.02, 0.01, 0.04, 0.03, 0.04); h.bezierCurveTo(0.06, 0.04, 0.07, -0.02, 0, -0.07);
+    const cuore = piatto(h, 0xe0303a, 0.036, 0.008); cuore.position.x = 0.04; cuore.position.y = -0.2;
+    icZ.busto = busto; icZ.cuore = cuore; }
   function aggiorna(t, tn) {
     // torta
     I.showIcon(icT, pop(t, ...TORTA, 0.4, 0.3));
@@ -69,13 +86,13 @@ export function creaPrimoPiano9(I, hud) {
     const out = smooth(ramp(t, TORTA[0] + 1.6, TORTA[0] + 2.3));
     frammenti.position.copy(fuori(frammenti)).multiplyScalar(0.07 * out); frammenti.position.x += 0.004 * Math.sin(tn * 40) * out; frammenti.position.y += 0.004 * Math.cos(tn * 37) * out;
     pluto.position.copy(fuori(pluto)).multiplyScalar(0.11 * out);
-    frGlow.position.copy(fuori(frammenti)).multiplyScalar(0.3).add(frammenti.position).setZ(0.06); frGlow.material.opacity = 0.75 * out * (0.8 + 0.2 * Math.sin(tn * 7));
-    plGlow.position.copy(fuori(pluto)).multiplyScalar(0.32).add(pluto.position).setZ(0.06); plGlow.material.opacity = 0.6 * out;
+    frGlow.position.copy(fuori(frammenti)).multiplyScalar(0.3).add(frammenti.position).setZ(0.06); frGlow.material.opacity = 0.22 * out * (0.8 + 0.2 * Math.sin(tn * 4));
+    plGlow.position.copy(fuori(pluto)).multiplyScalar(0.32).add(pluto.position).setZ(0.06); plGlow.material.opacity = 0.15 * out;
     // B13
     [icO, icF, icP].forEach((ic, i) => { I.showIcon(ic, pop(t, B13[i], B13_FINE)); ic.mod.rotation.y = -0.4 + 0.18 * Math.sin(tn * 0.9 + i); });
     icF.fumo.forEach(s => { const q = (tn * 0.5 + s.userData.k / 3) % 1; s.position.set(0.16 + q * 0.06, 0.45 + q * 0.18, -0.06); s.material.opacity = 0.7 * Math.sin(q * Math.PI); s.scale.setScalar(0.08 + q * 0.1); });
     // B15
-    I.showIcon(icZ, pop(t, ...FUSTO)); icZ.mod.rotation.y = 0.35 * Math.sin(tn * 1.1); icZ.busto.rotation.y = 0.15 * Math.sin(tn * 0.9 + 1);
+    I.showIcon(icZ, pop(t, ...FUSTO)); icZ.mod.rotation.y = 0.35 * Math.sin(tn * 1.1); icZ.busto.rotation.y = 0.1 * Math.sin(tn * 0.9 + 1); icZ.cuore.scale.setScalar(1 + 0.08 * Math.max(0, Math.sin(tn * 7)));
     I.centerIcons(icone);
   }
   return { aggiorna, lampo: () => 0 };

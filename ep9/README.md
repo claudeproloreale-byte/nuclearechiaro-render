@@ -2,8 +2,9 @@
 
 **Scaletta di riferimento: nell'app di produzione** (https://claude.ai/artifact/LKLS4NqcETV4Hw6c2gwk4S, `scalette/p9`; versioni in `versioni/p9-v<k>`). Come si lavora: `piano app/app.md` nel progetto. Note su dati e fonti: `nuclearechiaro video 9/scaletta.md` nel progetto.
 
-**Stato:** v2 (30/11/2026), 85,9 s, 540×960, senza audio (labiale simulato), sui tempi della scaletta (versione 49 di `scalette/p9`, 14 blocchi). In revisione nell'app.
+**Stato:** v3 (30/11/2026), 85,9 s, 540×960, senza audio (labiale simulato), sui tempi della scaletta (versione 49 di `scalette/p9`, 14 blocchi). In revisione nell'app.
 - **v2 (8 note dell'autore sulla v1):** B1 fusto arrugginito con etichetta curva, liquido lucido che cola a gocce, altri due fusti dietro; piscina: mascotte più in alto (36–45,8); B9 inquadratura vicina e quasi orizzontale, guanti di nitrile e tute nuove, aloni dietro i fusti; B10 rifatta: casa collegata alla centrale (traliccio, palo con il trasformatore), facciata trasparente con luci/TV/lavatrice, omino sulla porta, mattone dal cielo e pezzetto sulla bilancia «5g»; B11 su «spente» luci e vapore spenti e cartello «CHIUSO»; B12 lampo, sparisce la centrale, 13 piscine olimpiche lunghe verso il fondo con il bagnante stupito; B13 piscine via, lampo, centrale accesa; icona finale più grande con il busto di una persona.
+- **v3 (9 note dell'autore sulla v2):** colate e bolle della B1 molto più lente; B2 senza zoom indietro (dai fusti dritti al nocciolo); tolto il bagliore dietro la pastiglia (macchia chiara); tolti i nuclei N1 e N3 (il frammento piccolo va dritto); bagliori della torta ridotti; B9 con un solo fusto grande, guanti più piccoli, tute 3D; B10 casa a due piani molto più a destra (x 11,6), porta che si apre verso dentro, zoccolo di pietra che non tocca il prato, bilancia da negozio grande sul prato con il piatto curvo e il display grande, senza sgabello; piscine riprese da più lontano; icona finale più grande con il busto piatto e gli organi (trachea, polmoni, cuore).
 - **Scritte nell'animazione:** «5g» sul display della bilancia e «CHIUSO» sul cartello, chieste dall'autore (eccezioni alla regola dei soli sottotitoli).
 
 ## Idea visiva
@@ -29,3 +30,12 @@ Mondi: collina → barrette 5,7 → atomi 11,2 → barrette 28,6 → piscina 36,
 ## Rendering
 Prova: `PAGE='ep9.html?w=540&h=960' VW=540 VH=960 node render.js still 1,16,40,52`. Per provare un'inquadratura della collina: `&cam=x,y,z,gx,gy,gz`.
 Video a metà risoluzione (due processi): `seg 0 1289 a.mp4` e `seg 1289 2577 b.mp4`.
+
+## Codice: dove si trova (30/11/2026)
+Il ramo `ep9` **non è su GitHub**: la sessione che ha fatto v1 e v2 non aveva l'accesso in scrittura al repository. Il codice completo è nel progetto, in `nuclearechiaro video 9/codice/video/` (stessa struttura del repository: `ep9.html`, `ep9.js`, `tempi.js`, `mascotte9.js`, `render.js`, `package.json`, `scene/*.js`).
+Per rimetterlo in piedi in una chat nuova (con il repository `claudeproloreale-byte/nuclearechiaro-render` aggiunto alle fonti della sessione):
+1. `git checkout ep8 && git checkout -b ep9` (il ramo `ep8` contiene già `comune/`, la libreria condivisa usata dalla puntata 9);
+2. creare `ep9/video/` e `ep9/video/scene/` e copiarci i file del progetto (`project_read` di ciascuno);
+3. copiare i font: `cp -r ep8/video/fonts ep9/video/`; poi `cd ep9/video && npm install`;
+4. copiare anche questo README in `ep9/README.md`; poi commit e push del ramo `ep9`.
+Controllo: `PAGE='ep9.html?w=540&h=960' VW=540 VH=960 node render.js still 1,40,61` deve dare gli stessi fotogrammi della v2 nell'app (`versioni/p9-v2`).

@@ -140,7 +140,7 @@ export function creaColata(fusto, seed = 1) {
     const filo = mesh(new THREE.LatheGeometry(prof, 16), M, h, V(0, 0.99, R)); filo.scale.set(1.25, L, 0.6);
     const goccia = mesh(new THREE.SphereGeometry(0.03, 16, 12), M, h); goccia.scale.set(1, 1.25, 0.85);
     const cade = mesh(new THREE.SphereGeometry(0.022, 12, 10), M, h); cade.scale.set(1, 1.4, 1);
-    return { h, filo, goccia, cade, L, ph: rnd(), per: 1.6 + rnd() * 0.9, a };
+    return { h, filo, goccia, cade, L, ph: rnd(), per: 4.2 + rnd() * 2.2, a };
   });
   const glowG = glow(0x6cff40, g, 1.4); glowG.position.set(0, 0.25, 0.5);
   function aggiorna(tn, s = 1) {
@@ -154,9 +154,9 @@ export function creaColata(fusto, seed = 1) {
       const f = clamp01((u - 0.78) / 0.14);
       c.cade.visible = u > 0.78 && u < 0.92; c.cade.position.set(0, (0.99 - L - 0.03) * (1 - f * f), R + 0.04 + f * 0.08);
     });
-    bolle.forEach(b => { const q = (tn * 0.7 + b.userData.ph) % 1; b.scale.setScalar(Math.max(0.01, Math.sin(q * Math.PI) * (q < 0.92 ? 1 : 0)) * (0.6 + b.userData.ph)); });
-    pozza.scale.set(1 + 0.02 * Math.sin(tn * 0.8), 1 + 0.02 * Math.sin(tn * 0.7 + 1), 0.8);
-    M.emissiveIntensity = 0.55 * (0.92 + 0.08 * Math.sin(tn * 4)); glowG.material.opacity = 0.22 * s;
+    bolle.forEach(b => { const q = (tn * 0.25 + b.userData.ph) % 1; b.scale.setScalar(Math.max(0.01, Math.sin(q * Math.PI) * (q < 0.92 ? 1 : 0)) * (0.6 + b.userData.ph)); });
+    pozza.scale.set(1 + 0.015 * Math.sin(tn * 0.35), 1 + 0.015 * Math.sin(tn * 0.3 + 1), 0.8);
+    M.emissiveIntensity = 0.55 * (0.94 + 0.06 * Math.sin(tn * 1.5)); glowG.material.opacity = 0.22 * s;
   }
   return { g, aggiorna };
 }
@@ -271,26 +271,34 @@ export function guanto(seed = 1) {
   const roll = mesh(new THREE.TorusGeometry(0.086, 0.011, 8, 28), nitrile, g, V(0, -0.16, 0)); roll.rotation.x = Math.PI / 2; roll.scale.set(1, 0.6, 1);
   return g;
 }
-// tuta protettiva bianca (tipo Tyvek) un po' stropicciata: cappuccio con l'elastico, cerniera, polsini e caviglie con l'elastico grigio
-const tyvek = std(0xf4f6fa, { roughness: 0.85 }), elast = std(0x8a96a8, { roughness: 0.7 }), zipM = std(0xb8c0cc, { roughness: 0.4, metalness: 0.4 });
+// tuta protettiva bianca (tipo Tyvek) vuota e afflosciata: busto, cappuccio con l'apertura del viso e l'elastico, braccia e gambe
+// in due pezzi piegati ai gomiti e alle ginocchia, polsini e caviglie con l'elastico grigio, cerniera; tutto stropicciato. Alta circa 0,8
+const tyvek = new THREE.MeshStandardMaterial({ color: 0xf6f8fc, roughness: 0.82 }), elast = std(0x8a96a8, { roughness: 0.7 }), zipM = std(0xb8c0cc, { roughness: 0.4, metalness: 0.4 });
 export function tuta(seed = 1) {
-  const g = new THREE.Group(), s = new THREE.Shape();
-  // sagoma frontale della tuta, braccia un po' aperte, alta circa 0,5
-  s.moveTo(-0.03, -0.25); s.lineTo(-0.075, -0.25); s.lineTo(-0.09, 0.02);   // gamba sinistra
-  s.lineTo(-0.1, 0.12); s.lineTo(-0.2, 0.0); s.lineTo(-0.235, 0.025); s.lineTo(-0.12, 0.2);   // braccio sinistro
-  s.quadraticCurveTo(-0.08, 0.22, -0.05, 0.215); s.quadraticCurveTo(-0.07, 0.3, 0, 0.31); s.quadraticCurveTo(0.07, 0.3, 0.05, 0.215);   // cappuccio
-  s.quadraticCurveTo(0.08, 0.22, 0.12, 0.2); s.lineTo(0.235, 0.025); s.lineTo(0.2, 0.0); s.lineTo(0.1, 0.12);   // braccio destro
-  s.lineTo(0.09, 0.02); s.lineTo(0.075, -0.25); s.lineTo(0.03, -0.25); s.lineTo(0.012, -0.03); s.lineTo(-0.012, -0.03); s.closePath();
-  const geo = new THREE.ExtrudeGeometry(s, { depth: 0.06, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.02, bevelSegments: 4, curveSegments: 12 });
-  geo.translate(0, 0, -0.03);
-  { const P = geo.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i); P.setZ(i, P.getZ(i) - 0.15 * x * x + 0.04 * Math.sin(y * 9)); } }   // un po' piegata
-  stropiccia(geo, 0.005, 45, seed);
-  mesh(geo, tyvek, g);
-  const face = mesh(new THREE.CircleGeometry(0.035, 20), std(0x3a3f4a, { roughness: 0.9 }), g, V(0, 0.255, 0.058)); face.scale.set(1, 1.2, 1);
-  mesh(new THREE.TorusGeometry(0.038, 0.007, 6, 20), elast, g, V(0, 0.255, 0.056)).scale.set(1, 1.2, 1);
-  mesh(new THREE.BoxGeometry(0.008, 0.2, 0.006), zipM, g, V(0, 0.1, 0.064));
-  [[-0.222, 0.012, 0.5], [0.222, 0.012, -0.5]].forEach(([x, y, r]) => { const c = mesh(new THREE.TorusGeometry(0.022, 0.008, 6, 16), elast, g, V(x, y, 0.0)); c.rotation.set(Math.PI / 2, 0, r); });
-  [-0.052, 0.052].forEach(x => { const c = mesh(new THREE.TorusGeometry(0.026, 0.008, 6, 16), elast, g, V(x, -0.25, 0)); c.rotation.x = Math.PI / 2; });
+  const g = new THREE.Group(), cap = (r, l, k = 1) => stropiccia(new THREE.CapsuleGeometry(r, l, 8, 20), 0.006 * k, 38, seed + l * 10);
+  const busto = mesh(cap(0.12, 0.24, 1.2), tyvek, g, V(0, 0.38, 0)); busto.scale.set(1.15, 1, 0.62);
+  // pieghe orizzontali sulla pancia
+  [0.27, 0.33].forEach((y, i) => { const f = mesh(new THREE.TorusGeometry(0.128, 0.008, 6, 24, Math.PI), tyvek, g, V(0, y, 0.0)); f.scale.set(1.12, 0.62, 0.62); f.rotation.set(0, 0, i * 0.08); });
+  // cappuccio afflosciato all'indietro
+  const hood = new THREE.Group(); hood.position.set(0, 0.6, -0.02); hood.rotation.x = -0.35; g.add(hood);
+  mesh(stropiccia(new THREE.SphereGeometry(0.09, 24, 18), 0.006, 40, seed), tyvek, hood).scale.set(1, 1.08, 0.85);
+  const face = mesh(new THREE.CircleGeometry(0.045, 24), std(0x4a505c, { roughness: 0.9 }), hood, V(0, 0.0, 0.074)); face.scale.set(0.9, 1.2, 1);
+  mesh(new THREE.TorusGeometry(0.048, 0.008, 6, 24), elast, hood, V(0, 0.0, 0.072)).scale.set(0.9, 1.2, 1);
+  mesh(new THREE.BoxGeometry(0.012, 0.26, 0.006), zipM, g, V(0, 0.4, 0.078));
+  mesh(new THREE.BoxGeometry(0.02, 0.03, 0.01), zipM, g, V(0, 0.52, 0.08));
+  // arto in due pezzi: [spalla/anca, direzione, piega, lunghezze, raggio, polsino]
+  const arto = (pos, rx, rz, piega, L1, L2, r, polso) => {
+    const a = new THREE.Group(); a.position.copy(pos); a.rotation.set(rx, 0, rz); g.add(a);
+    mesh(cap(r, L1), tyvek, a, V(0, -L1 / 2 - r * 0.6, 0));
+    const b = new THREE.Group(); b.position.set(0, -L1 - r * 0.8, 0); b.rotation.x = piega; a.add(b);
+    mesh(cap(r * 0.92, L2), tyvek, b, V(0, -L2 / 2 - r * 0.4, 0));
+    const c = mesh(new THREE.TorusGeometry(r * 0.85, 0.009, 6, 18), elast, b, V(0, -L2 - r * 0.7, 0)); c.rotation.x = Math.PI / 2;
+    if (polso) mesh(new THREE.CircleGeometry(r * 0.75, 16), std(0x4a505c), b, V(0, -L2 - r * 0.72, 0)).rotation.x = Math.PI / 2;
+  };
+  arto(V(-0.15, 0.5, 0), 0.3, -0.7, -0.9, 0.13, 0.12, 0.042, true);
+  arto(V(0.15, 0.5, 0), -0.2, 0.9, 0.6, 0.13, 0.12, 0.042, true);
+  arto(V(-0.065, 0.2, 0), 0.25, -0.12, 0.5, 0.17, 0.16, 0.055, false);
+  arto(V(0.065, 0.2, 0), -0.4, 0.25, 0.9, 0.17, 0.16, 0.055, false);
   return g;
 }
 export function filtro() {

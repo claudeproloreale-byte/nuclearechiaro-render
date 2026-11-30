@@ -71,7 +71,7 @@ export function creaBarrette() {
       pel.position.set(0, 0.15, 6.0); pel.rotation.set(0.5 + 0.06 * Math.sin(tn * 0.8), tn * 0.25, -0.1);
     }
     pel.material.emissiveIntensity = 0.02;
-    pelGlow.position.copy(pel.position).add(V(0, 0, -0.35)); pelGlow.material.opacity = pel.visible ? 0.1 + 0.03 * Math.sin(tn * 3) : 0;
+    pelGlow.position.copy(pel.position).add(V(0, 0, -0.35)); pelGlow.material.opacity = 0;   // tolto: dietro la pastiglia faceva una macchia chiara (nota sulla v2)
     bubbles.forEach(m => { const d = m.userData, ph = (tn * 0.12 + d.ph) % 1; m.position.set(d.x + 0.05 * Math.sin(tn * 2 + d.ph * 9), -4 + ph * 9, d.z); m.material.opacity = 0.7 * Math.min(1, ph * 5) * (1 - ph); });
     flow.forEach(m => { const d = m.userData, ph = (tn * d.v + d.ph) % 1; m.position.set(d.x, -4.5 + ph * 10, d.z); m.material.opacity = 0.25 * Math.sin(ph * Math.PI); });
     rodGlows.forEach((g, i) => { g.material.opacity = 0.045 + 0.015 * Math.sin(tn * 2 + i); });
