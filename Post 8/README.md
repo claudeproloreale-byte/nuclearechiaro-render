@@ -49,7 +49,7 @@ Codifica dei file pubblicati: due passaggi a 2,15 Mbit/s, quindi i file rifatti 
 ### 4. Copertina
 ```
 cd video
-python3 make_cover8.py copertina_sfondo.jpg copertina_ep8.jpg "NON È" "FUMO"
+python3 make_cover8.py copertina_sfondo.jpg copertina_ep8.jpg "NON È" "FUMO"   # «FUMO» più grande (ULTIMA = 225), richiesta dell'autore
 ```
 Lo sfondo è il fotogramma a 87,5 s del video (inquadratura larga sulle due torri con il pennacchio e la mascotte), a 1080×1920: si ottiene con `PAGE='ep8.html' VW=1080 VH=1920 node render.js still 87.5`. Titolo scelto dall'autore fra tre prove («NON È / FUMO!» su due sfondi e «COS'È / QUELLA / NUVOLA?»), senza punto esclamativo. Con lo sfondo salvato la copertina esce identica.
 
