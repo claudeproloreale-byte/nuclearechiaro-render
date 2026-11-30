@@ -58,7 +58,7 @@ export function creaPrimoPiano9(I, hud) {
   //     del disco (comune/icone.js li scala con il cerchio)
   const icZ = I.icon(-0.6, 1.4, 0.55), icU = I.icon(0.6, 1.4, 0.55); icone.push(icZ, icU);
   { const f = creaFusto({ segni: 64 }); f.g.scale.setScalar(0.5); f.g.position.set(0, -0.26, 0); f.g.rotation.x = 0.2; icZ.c.add(f.g); icZ.mod = f.g;
-    const busto = new THREE.Group(); busto.position.set(0, 0.02, 0.02); busto.scale.setScalar(0.44); icU.c.add(busto);
+    const busto = new THREE.Group(); busto.position.set(0, 0.03, 0.02); busto.scale.setScalar(0.6); /* v5: più grande */ icU.c.add(busto);
     const sil = (k = 0) => { const s = new THREE.Shape(), e = k;
       s.moveTo(-0.3 - e, -0.46 - e);
       s.bezierCurveTo(-0.31 - e, -0.22, -0.3 - e, -0.02 + e, -0.2 - e * 0.6, 0.04 + e);    // fianco e spalla sinistra

@@ -51,7 +51,7 @@ export function creaBarrette() {
   const pel = mesh(pelGeo, pelM.clone(), scene); pel.visible = false;
   const pelGlow = glow(0xff9a50, scene, 1.2);
 
-  const CAM = track([[5.7, [0, 1.6, 21, 0, 0.4, 0]], [7.4, [0.3, 0.9, 14.5, 0, 0.3, 0]], [9.4, [0.35, 0.7, 12.6, 0, 0.6, 0]], [10.1, [0.35, 0.7, 12.6, 0, 0.6, 0]], [11.2, [0.1, 0.62, 8.9, 0, 0.62, 5.6]],
+  const CAM = track([[5.7, [0, 1.6, 21, 0, 0.4, 0]], [7.4, [0.3, 0.9, 14.5, 0, 0.3, 0]], [9.4, [0.35, 0.7, 12.6, 0, 0.6, 0]], [10.1, [0.35, 0.7, 12.6, 0, 0.6, 0]], [10.7, [0.12, 0.66, 8.6, 0, 0.62, 5.6]], [11.25, [0.0, 0.63, 6.78, 0, 0.62, 5.0]],   // v5: la camera entra quasi nella pastiglia prima del lampo
     [28.6, [0.15, 0.9, 12.6, 0, 0.95, 0]], [35.5, [0.05, 0.9, 12.0, 0, 0.95, 0]]]);
   function aggiorna(tn, t) {
     const c = CAM(t); cam.position.set(c[0] + Math.sin(tn * 0.3) * 0.03, c[1] + Math.sin(tn * 0.23) * 0.02, c[2]); cam.lookAt(c[3], c[4], c[5]);

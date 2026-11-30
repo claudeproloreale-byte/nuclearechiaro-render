@@ -15,28 +15,30 @@
 //                    verso il fondo; in lontananza un bagnante con i baffi e la cuffia, stupito
 //   B13/b15 (76,0–): le piscine spariscono, lampo, torna la centrale accesa · B14: inquadratura larga, poi paesaggio pulito
 import { THREE, V, clamp01, smooth, ramp, lerp, hash, track, backOut, std, basic, mesh, glow, setSeed, rnd } from '/comune/base.js';
-import { creaCentrale, CAM_WIDE, CAM_CORE } from '/comune/centrale.js';
+import { creaCentrale, CAM_WIDE, CAM_CORE, CAM_PUSH } from '/comune/centrale.js';
 import { creaFusto, creaColata, creaOmino, guanto, tuta, filtro, rottame } from './oggetti.js';
 import { traliccio, palo, creaCasa, CASA, creaBilancia, creaCartello } from './casa.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
-export const T_NON = 1.75, CIELO = [1.9, 2.7], CUPOLA_T = [4.3, 5.2];
+export const T_NON = 1.75, CIELO = [1.9, 2.7], CUPOLA_T = [3.9, 4.8];
 export const FUSTI_IN = [46.3, 47.6], CADONO = [[48.0, 48.35], [48.45, 48.8], [48.85, 49.2], [49.35, 49.7, 50.05]], ALONI = 50.2, GRIGIO = 50.4, SPENTI = [52.2, 52.9];
-export const FACCIATA = [55.8, 56.5], ACCESO = [56.0, 56.3, 56.6], MATTONE = [59.0, 59.6], PEZZO = [60.6, 61.4], VIA_MATTONE = [62.2, 62.7];
+export const FACCIATA = [55.6, 57.4], ACCESO = [56.0, 56.3, 56.6], MATTONE = [59.0, 59.6], PEZZO = [60.6, 61.4], VIA_MATTONE = [62.2, 62.7];
 // v4: niente lampi: la centrale sprofonda nel prato (SPARISCE) e poi risale accesa (RITORNA), mentre la camera si sposta piano
 export const SPENTE = 64.6, CARTELLO = 64.9, SPARISCE = [70.4, 71.5], PISCINE = [71.6, 74.9], PISCINE_VIA = [76.0, 76.45], RITORNA = [76.5, 77.5];
 const LAMPO_PISCINE = SPARISCE[0], LAMPO_ACCESA = RITORNA[1];
 
 const CAM_B1 = [-1.0, 1.3, -21.0, -0.5, 1.6, -31];
 const CAM_B17 = [0.0, 1.9, -22.4, 0.0, 1.05, -29.4];
-const HX = 11.6, HZ = -30.6, CS = 1.25;                            // casa: posizione e scala
-const CAM_CASA = [11.6, 4.6, -11.2, 11.55, 1.75, -30.6];   // v4: più indietro, la casa è più grande
+const HX = 13.4, HZ = -30.6, CS = 1.25;   // v5: ancora più lontana dalla centrale                            // casa: posizione e scala
+const CAM_CASA = [HX, 4.6, -11.2, HX - 0.05, 1.6, -30.6];   // v4: più indietro, la casa è più grande
 const CAM_CHIUSO = [1.2, 3.2, -16.5, 1.2, 2.0, -40];
 const CAM_PISCINE = [0.0, 5.2, -13.0, 0.0, 0.2, -34.5];
 // prova delle inquadrature: ?cam=x,y,z,gx,gy,gz sostituisce la camera della collina
 const camQ = new URLSearchParams(location.search).get('cam');
 // B2: dai fusti si va dritti verso il nocciolo, senza allargare prima l'inquadratura (nota sulla v2)
-const CAM0 = track([[0, CAM_B1], [2.9, CAM_B1], [5.7, CAM_CORE],
+// v5: dopo il nocciolo la camera entra ancora un po' (verso CAM_PUSH) prima del lampo
+const CAM_DENTRO = CAM_CORE.map((v, i) => v + 0.6 * (CAM_PUSH[i] - v));
+const CAM0 = track([[0, CAM_B1], [2.9, CAM_B1], [5.0, CAM_CORE], [5.75, CAM_DENTRO],
   [46.0, CAM_B17], [54.2, CAM_B17], [55.4, CAM_CASA], [62.7, CAM_CASA], [64.2, CAM_CHIUSO], [70.3, CAM_CHIUSO], [71.7, CAM_PISCINE], [76.3, CAM_PISCINE], [77.7, CAM_WIDE], [86, CAM_WIDE]]);
 const CAM = camQ ? () => camQ.split(',').map(Number) : CAM0;
 const CUPOLA = track([[0, 1], [CUPOLA_T[0], 1], [CUPOLA_T[1], 0.1], [6.0, 0.1], [6.1, 1]]);
@@ -66,21 +68,21 @@ export function creaMondo9() {
 
   // ---------------- B9 (b17): fusti gialli che si riempiono di rifiuti, fusto piccolo grigio dell'alto livello
   // v3: un solo fusto grande, i rifiuti ci cadono dentro uno dopo l'altro (nota sulla v2)
-  const FXZ = [[0.0, -29.7]], FS = 1.4;   // v4: al centro e più grande
+  const FXZ = [[-0.38, -28.9]], FS = 1.4;   // v5: a sinistra e in primo piano
   const fusti = FXZ.map(([x, z], i) => { const f = creaFusto({ simbolo: true, aperto: true }); f.g.scale.setScalar(FS); suPrato(f.g, x, z); f.g.rotateY(0.25 * Math.sin(i * 2.3)); const h = glow(0x7dff4a, scene, 2.8); return { ...f, h, x, base: f.g.scale.x }; });
   const tipi = [k => guanto(k), k => guanto(k), k => tuta(k), filtro, () => rottame(0), () => rottame(1), () => rottame(2), filtro, k => tuta(k), k => guanto(k), () => rottame(1), () => rottame(0)];
   const quando = [CADONO[0][0], CADONO[0][1], CADONO[1][0], CADONO[2][0], CADONO[3][0], CADONO[3][1], CADONO[3][2], CADONO[2][1], CADONO[1][1], CADONO[0][0] + 0.15, CADONO[3][1] + 0.1, CADONO[3][2] + 0.1];
   const dove = tipi.map(() => 0);
   const ORDINE_CADUTA = quando.map((t, k) => [t, k]).sort((a, b) => a[0] - b[0]).map(([, k], r) => ({ k, r }));
   const rifiuti = tipi.map((fn, k) => { const o = fn(k + 1); o.scale.setScalar(k === 0 || k === 1 || k === 9 ? 0.75 : k === 2 || k === 8 ? 1.05 : 1.0); scene.add(o); return { o, f: fusti[dove[k]], t: quando[k], spin: V(hash(k) - 0.5, hash(k + 3) - 0.5, hash(k + 6) - 0.5).multiplyScalar(5), dx: (hash(k + 9) - 0.5) * 0.12, rot: V(hash(k + 11) * 0.8 - 0.4, hash(k + 12) * 6, hash(k + 13) * 0.8 - 0.4) }; });
-  const grigio = new THREE.Group(); suPrato(grigio, -0.32, -28.2);   // v4: davanti al fusto grande (un po' a sinistra, lontano dalla mascotte)
-  { const st = std(0xb8c2d0, { metalness: 0.3, roughness: 0.4 }), dk = std(0x7a8494, { metalness: 0.3, roughness: 0.45 });
+  const grigio = new THREE.Group(); suPrato(grigio, 0.55, -30.5);   // v5: a destra e dietro
+  { const st = std(0xb8c2d0, { metalness: 0.3, roughness: 0.4, emissive: 0x4adf2a, emissiveIntensity: 0.18 }), dk = std(0x7a8494, { metalness: 0.3, roughness: 0.45, emissive: 0x4adf2a, emissiveIntensity: 0.12 });   // v5: bagliore verde uniforme sul metallo
     mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.42, 40), st, grigio, V(0, 0.21, 0));
     [0.06, 0.36].forEach(y => mesh(new THREE.TorusGeometry(0.2, 0.018, 8, 40), dk, grigio, V(0, y, 0)).rotation.x = Math.PI / 2);
     mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.05, 40), dk, grigio, V(0, 0.445, 0));
     for (let b = 0; b < 8; b++) { const a = b / 8 * Math.PI * 2; mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.03, 6), st, grigio, V(Math.cos(a) * 0.17, 0.48, Math.sin(a) * 0.17)); }
     [-1, 1].forEach(s => { const m = mesh(new THREE.TorusGeometry(0.05, 0.012, 6, 16, Math.PI), dk, grigio, V(s * 0.21, 0.3, 0)); m.rotation.y = Math.PI / 2; }); }
-  const grigioH = glow(0x7dff4a, scene, 1.6);
+  const grigioH = glow(0x7dff4a, scene, 1.9);
 
   // ---------------- B10 (b11): casa, linea elettrica dalla centrale, omino sulla porta, bilancia, mattone
   // v3: casa a due piani, più grande e molto più a destra; il pavimento sta sopra il punto più alto del prato sotto la casa
@@ -89,7 +91,7 @@ export function creaMondo9() {
   const hy = Math.max(...[[-1, -1], [1, -1], [-1, 1], [1, 1], [0, 0]].map(([a, b]) => hillY(HX + a * CASA.W * CS / 2, HZ + b * CASA.D * CS / 2)));
   casa.g.position.set(HX, hy - casa.Y0 * CS + 0.12, HZ); scene.add(casa.g);
   // vialetto di lastre dalla porta
-  for (let k = 0; k < 5; k++) { const x = HX + casa.PORTA.x * CS + 0.05 * Math.sin(k), z = HZ + (CASA.D / 2 + 1.2) * CS + k * 0.42; const l = mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.03, 16), std(0xc8c0b4, { roughness: 0.9 }), scene); l.scale.set(1.2, 1, 0.8); l.position.set(x, hillY(x, z) + 0.01, z); }
+  for (let k = 0; k < 5; k++) { const x = HX + casa.PORTA.x * CS + 0.05 * Math.sin(k), z = HZ + (CASA.D / 2 + 1.95) * CS + k * 0.42; const l = mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.03, 16), std(0xc8c0b4, { roughness: 0.9 }), scene); l.scale.set(1.2, 1, 0.8); l.position.set(x, hillY(x, z) + 0.01, z); }
   // linea: cupola → traliccio → palo con il trasformatore → casa
   const T1 = traliccio(1.25); T1.position.set(8.4, hillY(8.4, -33.6) - 0.05, -33.6); T1.rotation.y = 0.75; scene.add(T1);
   const PL = palo(); PL.position.set(HX - 2.35, hillY(HX - 2.35, HZ - 0.4) - 0.02, HZ - 0.4); PL.rotation.y = 0.6; scene.add(PL);
@@ -113,7 +115,8 @@ export function creaMondo9() {
   om.g.position.set(OMX, casa.g.position.y + casa.Y0 * CS, OMZ); om.g.rotation.y = -0.1;
   // bilancia grande sul prato, in primo piano a sinistra
   const BS = 1.75, bil = creaBilancia(); bil.g.scale.setScalar(BS); const BX = HX - 1.35, BZ = -28.3;
-  suPrato(bil.g, BX, BZ, -0.02); bil.g.rotateY(0.12);   // v4: più piccola e appoggiata al prato (segue la pendenza)
+  // v5: dritta (non segue la pendenza); appoggiata al punto più basso sotto la base, così non fluttua (il lato a monte entra appena nel prato)
+  { const hb = Math.min(...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => hillY(BX + a * 0.39 * BS, BZ + b * 0.28 * BS))); bil.g.position.set(BX, hb, BZ); bil.g.rotation.y = 0.12; scene.add(bil.g); }
   scene.updateMatrixWorld(true);
   const piattoW = bil.fondo.clone().applyMatrix4(bil.g.matrixWorld);
   const brickM = std(0xc8553a, { roughness: 0.85 });
@@ -206,9 +209,9 @@ export function creaMondo9() {
       r.o.position.set(top.x, y, top.z); r.o.rotation.set(r.rot.x + r.spin.x * (1 - u) * 0.6, r.rot.y + r.spin.y * (1 - u) * 0.6, r.rot.z + r.spin.z * (1 - u) * 0.6);
     });
     { const a = backOut(ramp(t, GRIGIO, GRIGIO + 0.4)); grigio.visible = vis17 && a > 0.001; grigio.scale.setScalar(Math.max(0.001, a));
-      grigioH.position.copy(grigio.position).add(V(0, 0.25, -0.15)); grigioH.material.opacity = grigio.visible ? 0.8 * smooth(ramp(t, GRIGIO + 0.2, GRIGIO + 0.6)) * (0.85 + 0.15 * Math.sin(tn * 5)) : 0; grigioH.scale.setScalar(1.5 * (1 + 0.08 * Math.sin(tn * 4))); }
+      grigioH.position.copy(grigio.position).add(V(0, 0.25, -0.45)); /* alone tutto dietro: niente macchie sul fusto */ grigioH.material.opacity = grigio.visible ? 0.8 * smooth(ramp(t, GRIGIO + 0.2, GRIGIO + 0.6)) * (0.85 + 0.15 * Math.sin(tn * 5)) : 0; grigioH.scale.setScalar(1.5 * (1 + 0.08 * Math.sin(tn * 4))); }
     // B10 (b11): casa trasparente con le luci accese, elettricità lungo i cavi, mattone e pezzetto sulla bilancia
-    casa.facciata(1 - 0.88 * smooth(ramp(t, ...FACCIATA)));
+    casa.facciata(1 - 0.88 * smooth(ramp(t, ...FACCIATA)));   // v5: più lenta (FACCIATA più lunga)
     const on = smooth(ramp(t, ACCESO[0], ACCESO[0] + 0.3)) * (t < 70 ? 1 : 0);
     casa.accendi(on, tn);
     flussi.forEach((s, i) => { const c = percorso[Math.floor(i / 4)], q = ((tn * 0.35 + (i % 4) / 4) % 1); c.getPointAt(q, s.position); s.visible = on > 0.5 && t < 63 && t > 55.5; });

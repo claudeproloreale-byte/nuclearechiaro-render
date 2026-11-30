@@ -162,13 +162,14 @@ export function creaColata(fusto, seed = 1) {
 }
 
 // ---------------- pastiglia di combustibile: cilindro con gli spigoli smussati e un incavo leggero sulle due facce
-export function pastigliaGeo(r = 0.5, h = 0.6, seg = 48) {
-  const c = r * 0.09, dish = r * 0.06, p = [], push = (x, y) => p.push(new THREE.Vector2(x, y));
-  push(0.0005, h / 2 - dish); push(r * 0.5, h / 2 - dish * 0.75); push(r * 0.78, h / 2 - dish * 0.1); push(r * 0.8, h / 2); push(r - c, h / 2);
+export function pastigliaGeo(r = 0.5, h = 0.6, seg = 64) {
+  // v5: profilo più semplice (incavo morbido + smusso), senza il gradino fra incavo e bordo che faceva una riga scura sulla faccia
+  const c = r * 0.09, dish = r * 0.05, p = [], push = (x, y) => p.push(new THREE.Vector2(x, y));
+  push(0.0005, h / 2 - dish); push(r * 0.4, h / 2 - dish * 0.75); push(r * 0.7, h / 2 - dish * 0.2); push(r - c, h / 2);
   push(r - c * 0.3, h / 2 - c * 0.3); push(r, h / 2 - c);
   push(r, -h / 2 + c); push(r - c * 0.3, -h / 2 + c * 0.3); push(r - c, -h / 2);
-  push(r * 0.8, -h / 2); push(r * 0.78, -h / 2 + dish * 0.1); push(r * 0.5, -h / 2 + dish * 0.75); push(0.0005, -h / 2 + dish);
-  const g = new THREE.LatheGeometry(p, seg); g.computeVertexNormals(); return g;
+  push(r * 0.7, -h / 2 + dish * 0.2); push(r * 0.4, -h / 2 + dish * 0.75); push(0.0005, -h / 2 + dish);
+  return new THREE.LatheGeometry(p, seg);
 }
 
 // ---------------- omino della puntata 7 (adulto giocattolo), con il casco giallo facoltativo

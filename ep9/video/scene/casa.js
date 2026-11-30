@@ -164,7 +164,8 @@ export function creaCasa() {
   mesh(new THREE.SphereGeometry(0.025, 10, 8), std(0xe0c060, { metalness: 0.7, roughness: 0.3 }), anta, V(-PORTA.w + 0.12, 0.6, -0.035));
   anta.rotation.y = 1.35;
   // tre scalini di pietra fino alla porta (scendono nel terreno)
-  for (let k = 0; k < 3; k++) { const top = Y0 - k * 0.18; mesh(new THREE.BoxGeometry(PORTA.w + 0.42 + k * 0.12, 1.0, 0.32), pietra, g, V(PORTA.x, top - 0.5, D / 2 + 0.16 + k * 0.3)); }
+  // v5: quattro scalini più profondi (gradinata più lunga)
+  for (let k = 0; k < 4; k++) { const top = Y0 - k * 0.15; mesh(new THREE.BoxGeometry(PORTA.w + 0.42 + k * 0.1, 1.0, 0.44), pietra, g, V(PORTA.x, top - 0.5, D / 2 + 0.22 + k * 0.42)); }
   const pens = new THREE.Group(); pens.position.set(PORTA.x, Y0 + PORTA.h + 0.12, D / 2 + 0.22); g.add(pens);
   mesh(new THREE.BoxGeometry(PORTA.w + 0.5, 0.05, 0.5), tegM, pens).rotation.x = 0.18;
   [-1, 1].forEach(sd => mesh(new THREE.CylinderGeometry(0.035, 0.04, PORTA.h + 0.12, 12), telaioM, g, V(PORTA.x + sd * (PORTA.w / 2 + 0.18), Y0 + (PORTA.h + 0.12) / 2, D / 2 + 0.42)));
@@ -176,7 +177,7 @@ export function creaCasa() {
   mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.06, 10), isoM, g, isolatore.clone().add(V(-0.02, 0.04, 0)));
   const pezziM = new Set(); facPezzi.forEach(o => { o.material = o.material.clone(); o.material.transparent = true; pezziM.add(o.material); });
   function facciata(op) {   // op: 1 = muro pieno, ~0,12 = quasi trasparente (si vedono le stanze)
-    facM.opacity = op; pezziM.forEach(m => { m.opacity = 0.25 + 0.75 * op; m.depthWrite = op > 0.99; }); portaM.opacity = 0.3 + 0.7 * op; vetroM.opacity = 0.45 * op;
+    facM.opacity = op; pezziM.forEach(m => { m.opacity = 0.25 + 0.75 * op; m.depthWrite = true; m.visible = true; }); /* v5: i pezzi scrivono sempre la profondità (niente sfarfallii) */ portaM.opacity = 0.3 + 0.7 * op; vetroM.opacity = 0.45 * op;
     facM.depthWrite = op > 0.99; facMesh.renderOrder = op < 0.99 ? 5 : 0;
   }
   function accendi(on, tn) {   // luci, TV, computer, lavatrice
