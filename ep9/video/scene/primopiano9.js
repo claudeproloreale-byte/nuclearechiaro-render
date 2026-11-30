@@ -54,9 +54,11 @@ export function creaPrimoPiano9(I, hud) {
   // ---------------- B15: fusto
   // cerchio grande per il fusto (a sinistra) e la sagoma del busto di una persona (a destra), piatta e morbida, con dentro gli organi
   // semplificati: trachea, polmoni, cuore (le conseguenze sulla salute; nota dell'autore sulla v2)
-  const icZ = I.icon(0, 1.35, 0.98); icone.push(icZ);
-  { const f = creaFusto({ segni: 64 }); f.g.scale.setScalar(0.62); f.g.position.set(-0.34, -0.36, 0); f.g.rotation.x = 0.2; icZ.c.add(f.g); icZ.mod = f.g;
-    const busto = new THREE.Group(); busto.position.set(0.33, -0.05, 0.02); icZ.c.add(busto);
+  // v4: due cerchi separati (nota sulla v3: nel cerchio unico i modellini uscivano dal bordo). I modellini stanno entro il raggio 0,42
+  //     del disco (comune/icone.js li scala con il cerchio)
+  const icZ = I.icon(-0.6, 1.4, 0.55), icU = I.icon(0.6, 1.4, 0.55); icone.push(icZ, icU);
+  { const f = creaFusto({ segni: 64 }); f.g.scale.setScalar(0.5); f.g.position.set(0, -0.26, 0); f.g.rotation.x = 0.2; icZ.c.add(f.g); icZ.mod = f.g;
+    const busto = new THREE.Group(); busto.position.set(0, 0.02, 0.02); busto.scale.setScalar(0.44); icU.c.add(busto);
     const sil = (k = 0) => { const s = new THREE.Shape(), e = k;
       s.moveTo(-0.3 - e, -0.46 - e);
       s.bezierCurveTo(-0.31 - e, -0.22, -0.3 - e, -0.02 + e, -0.2 - e * 0.6, 0.04 + e);    // fianco e spalla sinistra
@@ -78,13 +80,13 @@ export function creaPrimoPiano9(I, hud) {
     // cuore, un po' a sinistra (di chi guarda: a destra della persona)
     const h = new THREE.Shape(); h.moveTo(0, -0.07); h.bezierCurveTo(-0.07, -0.02, -0.06, 0.04, -0.03, 0.04); h.bezierCurveTo(-0.01, 0.04, 0, 0.02, 0, 0.01); h.bezierCurveTo(0, 0.02, 0.01, 0.04, 0.03, 0.04); h.bezierCurveTo(0.06, 0.04, 0.07, -0.02, 0, -0.07);
     const cuore = piatto(h, 0xe0303a, 0.036, 0.008); cuore.position.x = 0.04; cuore.position.y = -0.2;
-    icZ.busto = busto; icZ.cuore = cuore; }
+    icU.busto = busto; icU.cuore = cuore; }
   function aggiorna(t, tn) {
     // torta
     I.showIcon(icT, pop(t, ...TORTA, 0.4, 0.3));
     torta.rotation.set(0.35, -0.25 + 0.06 * Math.sin(tn * 0.9), 0);
     const out = smooth(ramp(t, TORTA[0] + 1.6, TORTA[0] + 2.3));
-    frammenti.position.copy(fuori(frammenti)).multiplyScalar(0.07 * out); frammenti.position.x += 0.004 * Math.sin(tn * 40) * out; frammenti.position.y += 0.004 * Math.cos(tn * 37) * out;
+    frammenti.position.copy(fuori(frammenti)).multiplyScalar(0.07 * out);   // v4: niente più vibrazione (nota sulla v3)
     pluto.position.copy(fuori(pluto)).multiplyScalar(0.11 * out);
     frGlow.position.copy(fuori(frammenti)).multiplyScalar(0.3).add(frammenti.position).setZ(0.06); frGlow.material.opacity = 0.22 * out * (0.8 + 0.2 * Math.sin(tn * 4));
     plGlow.position.copy(fuori(pluto)).multiplyScalar(0.32).add(pluto.position).setZ(0.06); plGlow.material.opacity = 0.15 * out;
@@ -92,7 +94,7 @@ export function creaPrimoPiano9(I, hud) {
     [icO, icF, icP].forEach((ic, i) => { I.showIcon(ic, pop(t, B13[i], B13_FINE)); ic.mod.rotation.y = -0.4 + 0.18 * Math.sin(tn * 0.9 + i); });
     icF.fumo.forEach(s => { const q = (tn * 0.5 + s.userData.k / 3) % 1; s.position.set(0.16 + q * 0.06, 0.45 + q * 0.18, -0.06); s.material.opacity = 0.7 * Math.sin(q * Math.PI); s.scale.setScalar(0.08 + q * 0.1); });
     // B15
-    I.showIcon(icZ, pop(t, ...FUSTO)); icZ.mod.rotation.y = 0.35 * Math.sin(tn * 1.1); icZ.busto.rotation.y = 0.1 * Math.sin(tn * 0.9 + 1); icZ.cuore.scale.setScalar(1 + 0.08 * Math.max(0, Math.sin(tn * 7)));
+    I.showIcon(icZ, pop(t, ...FUSTO)); I.showIcon(icU, pop(t, FUSTO[0] + 0.3, FUSTO[1])); icZ.mod.rotation.y = 0.35 * Math.sin(tn * 1.1); icU.busto.rotation.y = 0.1 * Math.sin(tn * 0.9 + 1); icU.cuore.scale.setScalar(1 + 0.08 * Math.max(0, Math.sin(tn * 7)));
     I.centerIcons(icone);
   }
   return { aggiorna, lampo: () => 0 };

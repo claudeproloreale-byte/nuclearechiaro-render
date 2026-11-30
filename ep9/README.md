@@ -2,9 +2,10 @@
 
 **Scaletta di riferimento: nell'app di produzione** (https://claude.ai/artifact/LKLS4NqcETV4Hw6c2gwk4S, `scalette/p9`; versioni in `versioni/p9-v<k>`). Come si lavora: `piano app/app.md` nel progetto. Note su dati e fonti: `nuclearechiaro video 9/scaletta.md` nel progetto.
 
-**Stato:** v3 (30/11/2026), 85,9 s, 540×960, senza audio (labiale simulato), sui tempi della scaletta (versione 49 di `scalette/p9`, 14 blocchi). In revisione nell'app.
+**Stato:** v4 (30/11/2026), 85,9 s, 540×960, senza audio (labiale simulato), sui tempi della scaletta (versione 49 di `scalette/p9`, 14 blocchi). In revisione nell'app.
 - **v2 (8 note dell'autore sulla v1):** B1 fusto arrugginito con etichetta curva, liquido lucido che cola a gocce, altri due fusti dietro; piscina: mascotte più in alto (36–45,8); B9 inquadratura vicina e quasi orizzontale, guanti di nitrile e tute nuove, aloni dietro i fusti; B10 rifatta: casa collegata alla centrale (traliccio, palo con il trasformatore), facciata trasparente con luci/TV/lavatrice, omino sulla porta, mattone dal cielo e pezzetto sulla bilancia «5g»; B11 su «spente» luci e vapore spenti e cartello «CHIUSO»; B12 lampo, sparisce la centrale, 13 piscine olimpiche lunghe verso il fondo con il bagnante stupito; B13 piscine via, lampo, centrale accesa; icona finale più grande con il busto di una persona.
 - **v3 (9 note dell'autore sulla v2):** colate e bolle della B1 molto più lente; B2 senza zoom indietro (dai fusti dritti al nocciolo); tolto il bagliore dietro la pastiglia (macchia chiara); tolti i nuclei N1 e N3 (il frammento piccolo va dritto); bagliori della torta ridotti; B9 con un solo fusto grande, guanti più piccoli, tute 3D; B10 casa a due piani molto più a destra (x 11,6), porta che si apre verso dentro, zoccolo di pietra che non tocca il prato, bilancia da negozio grande sul prato con il piatto curvo e il display grande, senza sgabello; piscine riprese da più lontano; icona finale più grande con il busto piatto e gli organi (trachea, polmoni, cuore).
+- **v4 (5 note dell'autore sulla v3):** torta senza vibrazione dello spicchio arancione; B9 fusto grande al centro (scala 1,4) e fusto piccolo davanti, un po' a sinistra; casa più grande (scala 1,25) e più larga (3,8), porta al centro con tre scalini, bilancia più piccola appoggiata al prato con la pendenza; niente lampi per le piscine: la centrale sprofonda nel prato (70,4–71,5) e risale accesa (76,5–77,5), camera che si sposta piano; fusto e busto in due cerchi separati.
 - **Scritte nell'animazione:** «5g» sul display della bilancia e «CHIUSO» sul cartello, chieste dall'autore (eccezioni alla regola dei soli sottotitoli).
 
 ## Idea visiva
@@ -15,11 +16,11 @@ Si parte e si torna sulla collina con la centrale della libreria comune; in mezz
 |---|---|
 | Tempi delle battute, passaggi fra i mondi (`SWITCH`), WARP | `video/tempi.js` |
 | Collina: fusti «paura» (B1), cielo rosso, camera verso la cupola (B2), fusti e rifiuti (B9), casa con la linea elettrica, mattone e bilancia (B10), centrale spenta e cartello (B11), piscine olimpiche e bagnante (B12), centrale che torna (B13), camere | `video/scene/mondo9.js` |
-| Casa, traliccio, palo con il trasformatore, bilancia digitale, cartello | `video/scene/casa.js` |
+| Casa a due piani, traliccio, palo con il trasformatore, bilancia da negozio, cartello | `video/scene/casa.js` |
 | Barrette, sportelli della guaina, pastiglia che esce (B2–B3), pastiglia della B8 | `video/scene/barrette.js` |
-| Atomi: fissione di A su «spacca», rimbalzo su N1, frammenti che restano, alone rosa, beta e gamma, altre fissioni nello zoom indietro | `video/scene/atomi9.js` |
+| Atomi: fissione di A su «spacca» (dalla v3 senza N1 e N3), frammenti che restano, alone rosa, beta e gamma, altre fissioni nello zoom indietro | `video/scene/atomi9.js` |
 | Piscina in sezione: vasca, acqua, rastrelliera, Čerenkov, elemento caldo calato dal carroponte, onde di radiazione, omino con il casco | `video/scene/piscina.js` |
-| Primo piano: torta 95/4/1, mattone, bilancia con il foglio, ospedale, fabbrica, provette, fusto | `video/scene/primopiano9.js` |
+| Primo piano: torta 95/4/1, ospedale, fabbrica, provette, fusto con il busto e gli organi | `video/scene/primopiano9.js` |
 | Modellini: fusto (ruggine, etichetta), liquido che cola, pastiglia, omino (casco, costume, cuffia, baffi, stupito), guanti, tute, filtri, rottami | `video/scene/oggetti.js` |
 | Mascotte | `video/mascotte9.js` |
 
@@ -32,10 +33,10 @@ Prova: `PAGE='ep9.html?w=540&h=960' VW=540 VH=960 node render.js still 1,16,40,5
 Video a metà risoluzione (due processi): `seg 0 1289 a.mp4` e `seg 1289 2577 b.mp4`.
 
 ## Codice: dove si trova (30/11/2026)
-Il ramo `ep9` **non è su GitHub**: la sessione che ha fatto v1 e v2 non aveva l'accesso in scrittura al repository. Il codice completo è nel progetto, in `nuclearechiaro video 9/codice/video/` (stessa struttura del repository: `ep9.html`, `ep9.js`, `tempi.js`, `mascotte9.js`, `render.js`, `package.json`, `scene/*.js`).
+Il ramo `ep9` **non è su GitHub**: le sessioni che hanno fatto v1, v2 e v3 non avevano l'accesso in scrittura al repository. Il codice completo è nel progetto, in `nuclearechiaro video 9/codice/video/` (stessa struttura del repository: `ep9.html`, `ep9.js`, `tempi.js`, `mascotte9.js`, `render.js`, `package.json`, `scene/*.js`), aggiornato alla v4.
 Per rimetterlo in piedi in una chat nuova (con il repository `claudeproloreale-byte/nuclearechiaro-render` aggiunto alle fonti della sessione):
 1. `git checkout ep8 && git checkout -b ep9` (il ramo `ep8` contiene già `comune/`, la libreria condivisa usata dalla puntata 9);
 2. creare `ep9/video/` e `ep9/video/scene/` e copiarci i file del progetto (`project_read` di ciascuno);
 3. copiare i font: `cp -r ep8/video/fonts ep9/video/`; poi `cd ep9/video && npm install`;
 4. copiare anche questo README in `ep9/README.md`; poi commit e push del ramo `ep9`.
-Controllo: `PAGE='ep9.html?w=540&h=960' VW=540 VH=960 node render.js still 1,40,61` deve dare gli stessi fotogrammi della v2 nell'app (`versioni/p9-v2`).
+Controllo: `PAGE='ep9.html?w=540&h=960' VW=540 VH=960 node render.js still 1,40,61` deve dare gli stessi fotogrammi della v4 nell'app (`versioni/p9-v4`).

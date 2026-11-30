@@ -38,7 +38,7 @@ export function palo() {
 //   piano terra: soggiorno (divano, TV) a sinistra, lavanderia (lavatrice) a destra; primo piano: camera (letto) e studio (computer).
 //   Facciata: porta a destra con la pensilina su due colonnine, finestre con le persiane verdi e le fioriere, balcone al centro sopra,
 //   cantonali di pietra, fascia marcapiano, tetto di tegole con le grondaie e il comignolo.
-export const CASA = { W: 3.2, D: 2.3, H: 3.0, PIANO: 1.5 };
+export const CASA = { W: 3.8, D: 2.3, H: 3.0, PIANO: 1.5 };   // v4: più larga (e in scena più grande), porta al centro
 export function creaCasa() {
   const { W, D, H, PIANO } = CASA, g = new THREE.Group(), T = 0.09, Y0 = 0.2;   // Y0: altezza del pavimento sopra lo zoccolo
   const muroM = std(0xf5e6c8, { roughness: 0.85 }), pietra = std(0xc9bba4, { roughness: 0.9 }), interno = std(0xfaf4ea, { roughness: 0.9, side: THREE.DoubleSide });
@@ -52,7 +52,7 @@ export function creaCasa() {
   mesh(new THREE.BoxGeometry(W, H, T), muroM, g, V(0, Y0 + H / 2, -D / 2 + T / 2));
   [[-W / 4 - 0.1, 0, cartaS], [W / 4 - 0.1, 0, interno], [-W / 4 - 0.1, 1, cartaC], [W / 4 - 0.1, 1, cartaB]].forEach(([x, p, m]) => mesh(new THREE.PlaneGeometry(W / 2 - T, PIANO - 0.08), m, g, V(x + 0.1, Y0 + p * PIANO + PIANO / 2, -D / 2 + T + 0.003)));
   [-1, 1].forEach(sd => mesh(new THREE.BoxGeometry(T, H, D), muroM, g, V(sd * (W / 2 - T / 2), Y0 + H / 2, 0)));
-  [0, 1].forEach(p => mesh(new THREE.BoxGeometry(0.06, PIANO - 0.06, D - 2 * T), interno, g, V(0.15, Y0 + p * PIANO + PIANO / 2, 0)));
+  [0, 1].forEach(p => mesh(new THREE.BoxGeometry(0.06, PIANO - 0.06, D - 2 * T), interno, g, V(0.45, Y0 + p * PIANO + PIANO / 2, 0)));
   mesh(new THREE.BoxGeometry(W, 0.08, D), interno, g, V(0, Y0 + PIANO, 0)); mesh(new THREE.BoxGeometry(W, 0.08, D), interno, g, V(0, Y0 + H, 0));
   // cantonali di pietra sugli spigoli davanti
   [-1, 1].forEach(sd => { for (let k = 0; k < 8; k++) mesh(new THREE.BoxGeometry(k % 2 ? 0.2 : 0.3, 0.2, 0.04), pietra, g, V(sd * (W / 2 - (k % 2 ? 0.1 : 0.15)), Y0 + 0.17 + k * 0.37, D / 2 + 0.02)); });
@@ -69,18 +69,18 @@ export function creaCasa() {
   mesh(new THREE.BoxGeometry(0.3, 1.0, 0.3), std(0xb0563f, { roughness: 0.85 }), chim); mesh(new THREE.BoxGeometry(0.38, 0.07, 0.38), std(0x8a8a90), chim, V(0, 0.52, 0));
   // ---- piano terra, soggiorno: divano, tappeto, mobile con la TV
   const sofaM = std(0x3a7a6a, { roughness: 0.85 });
-  const sofa = new THREE.Group(); sofa.position.set(-0.85, Y0, -0.65); g.add(sofa);
+  const sofa = new THREE.Group(); sofa.position.set(-1.15, Y0, -0.65); g.add(sofa);
   mesh(new RoundedBoxGeometry(0.9, 0.2, 0.38, 3, 0.04), sofaM, sofa, V(0, 0.16, 0)); mesh(new RoundedBoxGeometry(0.9, 0.32, 0.1, 3, 0.04), sofaM, sofa, V(0, 0.37, -0.15));
   [-1, 1].forEach(sd => mesh(new RoundedBoxGeometry(0.1, 0.27, 0.38, 3, 0.04), sofaM, sofa, V(sd * 0.47, 0.22, 0)));
   [-0.22, 0.22].forEach(x => mesh(new RoundedBoxGeometry(0.38, 0.06, 0.3, 3, 0.025), std(0x4f9a86, { roughness: 0.85 }), sofa, V(x, 0.29, 0.02)));
-  mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.01, 32), std(0xe8b04a, { roughness: 0.9 }), g, V(-0.75, Y0 + 0.035, 0.1)).scale.set(1.2, 1, 0.8);
-  const tvG = new THREE.Group(); tvG.position.set(-1.35, Y0, 0.15); tvG.rotation.y = Math.PI / 2 - 0.3; g.add(tvG);
+  mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.01, 32), std(0xe8b04a, { roughness: 0.9 }), g, V(-1.05, Y0 + 0.035, 0.1)).scale.set(1.2, 1, 0.8);
+  const tvG = new THREE.Group(); tvG.position.set(-1.65, Y0, 0.15); tvG.rotation.y = Math.PI / 2 - 0.3; g.add(tvG);
   mesh(new THREE.BoxGeometry(0.66, 0.28, 0.26), legnoM, tvG, V(0, 0.14, 0));
   mesh(new THREE.BoxGeometry(0.66, 0.4, 0.03), std(0x1a1d24, { roughness: 0.3 }), tvG, V(0, 0.52, 0)); mesh(new THREE.BoxGeometry(0.06, 0.08, 0.06), std(0x1a1d24), tvG, V(0, 0.31, 0));
   const tvScreen = mesh(new THREE.PlaneGeometry(0.6, 0.34), new THREE.MeshBasicMaterial({ color: 0x223040 }), tvG, V(0, 0.52, 0.017));
   const tvGlow = glow(0x9fd0ff, tvG, 0.9); tvGlow.position.set(0, 0.52, 0.1);
   // ---- piano terra, lavanderia: lavatrice con l'oblò e il cestello che gira, cesto dei panni, mensola
-  const lav = new THREE.Group(); lav.position.set(0.9, Y0, -0.75); g.add(lav);
+  const lav = new THREE.Group(); lav.position.set(1.25, Y0, -0.75); g.add(lav);
   mesh(new RoundedBoxGeometry(0.52, 0.58, 0.5, 4, 0.03), std(0xf4f6f8, { roughness: 0.35 }), lav, V(0, 0.29, 0));
   mesh(new THREE.BoxGeometry(0.52, 0.07, 0.01), std(0xdfe4ea), lav, V(0, 0.52, 0.252));
   [-0.16, 0.12, 0.19].forEach((x, i) => mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.02, 12), std(i ? 0x8a96a8 : 0x3a64b8), lav, V(x, 0.52, 0.26)).rotation.x = Math.PI / 2);
@@ -89,33 +89,33 @@ export function creaCasa() {
   mesh(new THREE.CircleGeometry(0.14, 32), std(0x2a3a5a, { roughness: 0.4 }), cestello);
   [[0.06, 0.02, 0xe8504a], [-0.05, -0.05, 0xffc928], [-0.02, 0.07, 0x3fd46a], [0.04, -0.07, 0xffffff]].forEach(([x, y, c]) => { const q = mesh(new THREE.SphereGeometry(0.045, 12, 10), std(c, { roughness: 0.9 }), cestello, V(x, y, 0.005)); q.scale.set(1.3, 0.8, 0.3); });
   mesh(new THREE.CircleGeometry(0.135, 32), new THREE.MeshStandardMaterial({ color: 0xcfe8ff, transparent: true, opacity: 0.3, roughness: 0.05 }), lav, V(0, 0.25, 0.265));
-  const cesto = new THREE.Group(); cesto.position.set(1.3, Y0, -0.2); g.add(cesto);
+  const cesto = new THREE.Group(); cesto.position.set(1.6, Y0, -0.2); g.add(cesto);
   mesh(new THREE.CylinderGeometry(0.16, 0.13, 0.26, 20, 1, true), std(0xd9b26a, { roughness: 0.9, side: THREE.DoubleSide }), cesto, V(0, 0.13, 0));
   [[0, 0x6fb4ee], [0.05, 0xf4a0b0]].forEach(([y, c]) => mesh(new THREE.SphereGeometry(0.13, 12, 8), std(c, { roughness: 0.9 }), cesto, V(0.02 - y, 0.24 + y, 0)).scale.set(1, 0.45, 0.9));
-  mesh(new THREE.BoxGeometry(0.75, 0.03, 0.2), legnoM, g, V(0.95, Y0 + 1.05, -D / 2 + T + 0.1));
-  [[0.75, 0x3a64b8], [0.92, 0xe8b04a], [1.12, 0xffffff]].forEach(([x, c]) => mesh(new THREE.CylinderGeometry(0.04, 0.045, 0.16, 16), std(c, { roughness: 0.5 }), g, V(x, Y0 + 1.15, -D / 2 + T + 0.1)));
+  mesh(new THREE.BoxGeometry(0.75, 0.03, 0.2), legnoM, g, V(1.3, Y0 + 1.05, -D / 2 + T + 0.1));
+  [[1.1, 0x3a64b8], [1.27, 0xe8b04a], [1.47, 0xffffff]].forEach(([x, c]) => mesh(new THREE.CylinderGeometry(0.04, 0.045, 0.16, 16), std(c, { roughness: 0.5 }), g, V(x, Y0 + 1.15, -D / 2 + T + 0.1)));
   // ---- primo piano, camera: letto con la coperta e i cuscini, comodino con l'abat-jour
-  const YP = Y0 + PIANO + 0.03, letto = new THREE.Group(); letto.position.set(-0.8, YP, -0.4); g.add(letto);
+  const YP = Y0 + PIANO + 0.03, letto = new THREE.Group(); letto.position.set(-1.1, YP, -0.4); g.add(letto);
   mesh(new THREE.BoxGeometry(1.0, 0.22, 0.75), legnoM, letto, V(0, 0.11, 0)); mesh(new THREE.BoxGeometry(0.06, 0.55, 0.75), legnoM, letto, V(-0.53, 0.27, 0));
   mesh(new RoundedBoxGeometry(0.98, 0.12, 0.73, 3, 0.04), std(0xffffff, { roughness: 0.9 }), letto, V(0, 0.27, 0));
   mesh(new RoundedBoxGeometry(0.66, 0.06, 0.76, 3, 0.03), std(0x6a8fd8, { roughness: 0.85 }), letto, V(0.17, 0.34, 0));
   [-0.18, 0.18].forEach(z => mesh(new RoundedBoxGeometry(0.2, 0.08, 0.28, 3, 0.035), std(0xf6f0e0, { roughness: 0.9 }), letto, V(-0.38, 0.37, z)));
-  const comod = new THREE.Group(); comod.position.set(-0.15, YP, -0.85); g.add(comod);
+  const comod = new THREE.Group(); comod.position.set(-0.45, YP, -0.85); g.add(comod);
   mesh(new THREE.BoxGeometry(0.26, 0.3, 0.24), legnoM, comod, V(0, 0.15, 0));
   mesh(new THREE.CylinderGeometry(0.02, 0.03, 0.18, 10), std(0xd8c8a0), comod, V(0, 0.39, 0));
   const abat = mesh(new THREE.CylinderGeometry(0.06, 0.1, 0.12, 20, 1, true), std(0xf8ecc8, { roughness: 0.7, side: THREE.DoubleSide, emissive: 0xffd890, emissiveIntensity: 0 }), comod, V(0, 0.52, 0));
   // ---- primo piano, studio: scrivania con il computer (schermo acceso), sedia, libreria
-  const studio = new THREE.Group(); studio.position.set(0.95, YP, -0.75); g.add(studio);
+  const studio = new THREE.Group(); studio.position.set(1.25, YP, -0.75); g.add(studio);
   mesh(new THREE.BoxGeometry(0.85, 0.04, 0.42), legnoM, studio, V(0, 0.48, 0)); [-0.38, 0.38].forEach(x => mesh(new THREE.BoxGeometry(0.04, 0.48, 0.4), legnoM, studio, V(x, 0.24, 0)));
   mesh(new THREE.BoxGeometry(0.44, 0.28, 0.025), std(0x1a1d24, { roughness: 0.3 }), studio, V(0, 0.7, -0.08)); mesh(new THREE.BoxGeometry(0.05, 0.12, 0.04), std(0x1a1d24), studio, V(0, 0.54, -0.1));
   const pcScreen = mesh(new THREE.PlaneGeometry(0.4, 0.24), new THREE.MeshBasicMaterial({ color: 0x223040 }), studio, V(0, 0.7, -0.066));
   mesh(new THREE.BoxGeometry(0.3, 0.015, 0.1), std(0xdfe4ea), studio, V(0, 0.505, 0.08));
   const sedia = new THREE.Group(); sedia.position.set(0.0, 0, 0.42); studio.add(sedia);
   mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.05, 20), std(0x3a64b8), sedia, V(0, 0.32, 0)); mesh(new THREE.BoxGeometry(0.3, 0.32, 0.04), std(0x3a64b8), sedia, V(0, 0.52, 0.15)); mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.3, 8), ferro, sedia, V(0, 0.16, 0));
-  for (let r = 0; r < 3; r++) { mesh(new THREE.BoxGeometry(0.5, 0.025, 0.2), legnoM, g, V(1.25, YP + 0.35 + r * 0.33, -0.2 - 0.0)).rotation.y = Math.PI / 2;
-    for (let k = 0; k < 6; k++) mesh(new THREE.BoxGeometry(0.15, 0.22 - 0.03 * (k % 3), 0.05), std([0xe8504a, 0x3a64b8, 0xffc928, 0x3fd46a, 0xffffff, 0x8a6a4a][k]), g, V(1.25, YP + 0.47 + r * 0.33 - 0.015 * (k % 3), -0.42 + k * 0.08)); }
+  for (let r = 0; r < 3; r++) { mesh(new THREE.BoxGeometry(0.5, 0.025, 0.2), legnoM, g, V(1.6, YP + 0.35 + r * 0.33, -0.2 - 0.0)).rotation.y = Math.PI / 2;
+    for (let k = 0; k < 6; k++) mesh(new THREE.BoxGeometry(0.15, 0.22 - 0.03 * (k % 3), 0.05), std([0xe8504a, 0x3a64b8, 0xffc928, 0x3fd46a, 0xffffff, 0x8a6a4a][k]), g, V(1.6, YP + 0.47 + r * 0.33 - 0.015 * (k % 3), -0.42 + k * 0.08)); }
   // lampade al soffitto nelle quattro stanze: filo, paralume, lampadina, bagliore e luce
-  const lampade = [[-0.8, 0], [0.9, 0], [-0.8, 1], [0.9, 1]].map(([x, p]) => { const l = new THREE.Group(); l.position.set(x, Y0 + (p + 1) * PIANO - 0.04, 0.1); g.add(l);
+  const lampade = [[-1.1, 0], [1.25, 0], [-1.1, 1], [1.25, 1]].map(([x, p]) => { const l = new THREE.Group(); l.position.set(x, Y0 + (p + 1) * PIANO - 0.04, 0.1); g.add(l);
     mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.26, 6), std(0x2a2f3a), l, V(0, -0.13, 0));
     mesh(new THREE.ConeGeometry(0.17, 0.13, 24, 1, true), std(p ? 0xf6c8a0 : 0xf4f0e0, { roughness: 0.6, side: THREE.DoubleSide }), l, V(0, -0.31, 0));
     const bulbM = new THREE.MeshStandardMaterial({ color: 0xfff6d0, emissive: 0xffe08a, emissiveIntensity: 0 }); mesh(new THREE.SphereGeometry(0.045, 14, 10), bulbM, l, V(0, -0.38, 0));
@@ -123,8 +123,8 @@ export function creaCasa() {
     const pl = new THREE.PointLight(0xffe0a0, 0, 3, 1.5); pl.position.set(0, -0.45, 0); l.add(pl);
     return { bulbM, gl, pl }; });
   // ---- facciata con i fori: porta (destra), due finestre sotto, due finestre e la portafinestra del balcone sopra
-  const PORTA = { x: 0.75, w: 0.62, h: 1.25 };
-  const FIN = [[-0.95, 0.55, 0.62, 0.62], [0.0 - 0.1, 0.55, 0.4, 0.62], [-0.95, PIANO + 0.45, 0.62, 0.68], [0.95, PIANO + 0.45, 0.62, 0.68]];
+  const PORTA = { x: 0, w: 0.62, h: 1.25 };
+  const FIN = [[-1.25, 0.55, 0.62, 0.62], [1.25, 0.55, 0.62, 0.62], [-1.25, PIANO + 0.45, 0.62, 0.68], [1.25, PIANO + 0.45, 0.62, 0.68]];
   const BALC = { x: 0.0, w: 0.5, h: 1.05, y: PIANO };
   const fs = new THREE.Shape(); fs.moveTo(-W / 2, 0); fs.lineTo(W / 2, 0); fs.lineTo(W / 2, H); fs.lineTo(-W / 2, H); fs.closePath();
   const hole = (x, y, w, h) => { const q = new THREE.Path(); q.moveTo(x - w / 2, y); q.lineTo(x - w / 2, y + h); q.lineTo(x + w / 2, y + h); q.lineTo(x + w / 2, y); q.closePath(); fs.holes.push(q); };
@@ -163,12 +163,13 @@ export function creaCasa() {
   mesh(new THREE.BoxGeometry(PORTA.w - 0.05, PORTA.h - 0.03, 0.045), portaM, anta, V(-(PORTA.w - 0.05) / 2, (PORTA.h - 0.03) / 2, 0));
   mesh(new THREE.SphereGeometry(0.025, 10, 8), std(0xe0c060, { metalness: 0.7, roughness: 0.3 }), anta, V(-PORTA.w + 0.12, 0.6, -0.035));
   anta.rotation.y = 1.35;
-  mesh(new THREE.BoxGeometry(PORTA.w + 0.4, 0.1, 0.36), pietra, g, V(PORTA.x, Y0 - 0.05, D / 2 + 0.18));
+  // tre scalini di pietra fino alla porta (scendono nel terreno)
+  for (let k = 0; k < 3; k++) { const top = Y0 - k * 0.18; mesh(new THREE.BoxGeometry(PORTA.w + 0.42 + k * 0.12, 1.0, 0.32), pietra, g, V(PORTA.x, top - 0.5, D / 2 + 0.16 + k * 0.3)); }
   const pens = new THREE.Group(); pens.position.set(PORTA.x, Y0 + PORTA.h + 0.12, D / 2 + 0.22); g.add(pens);
   mesh(new THREE.BoxGeometry(PORTA.w + 0.5, 0.05, 0.5), tegM, pens).rotation.x = 0.18;
   [-1, 1].forEach(sd => mesh(new THREE.CylinderGeometry(0.035, 0.04, PORTA.h + 0.12, 12), telaioM, g, V(PORTA.x + sd * (PORTA.w / 2 + 0.18), Y0 + (PORTA.h + 0.12) / 2, D / 2 + 0.42)));
   // lampioncino accanto alla porta
-  const lamp = mesh(new THREE.BoxGeometry(0.08, 0.12, 0.08), std(0xfff2c0, { emissive: 0xffd890, emissiveIntensity: 0 }), g, V(PORTA.x + PORTA.w / 2 + 0.12, Y0 + 1.0, D / 2 + 0.06));
+  const lamp = mesh(new THREE.BoxGeometry(0.08, 0.12, 0.08), std(0xfff2c0, { emissive: 0xffd890, emissiveIntensity: 0 }), g, V(PORTA.x + PORTA.w / 2 + 0.3, Y0 + 1.0, D / 2 + 0.06));
   // presa dei cavi sul muro di sinistra, in alto (la linea arriva da sinistra, dalla centrale)
   const isolatore = V(-W / 2 - 0.06, Y0 + H - 0.2, 0.3);
   mesh(new THREE.BoxGeometry(0.06, 0.06, 0.2), std(0x5a6270), g, V(-W / 2 - 0.03, Y0 + H - 0.2, 0.3));
@@ -185,7 +186,7 @@ export function creaCasa() {
     const c = new THREE.Color().setHSL((tn * 0.15) % 1, 0.55, 0.55); tvScreen.material.color.copy(new THREE.Color(0x223040).lerp(c, on));
     pcScreen.material.color.copy(new THREE.Color(0x223040).lerp(new THREE.Color(0x6fb4ee), on));
     tvGlow.material.opacity = 0.3 * on * (0.85 + 0.15 * Math.sin(tn * 5));
-    cestello.rotation.z = -tn * 9 * on; lav.position.x = 0.9 + 0.004 * Math.sin(tn * 60) * on;
+    cestello.rotation.z = -tn * 9 * on; lav.position.x = 1.25 + 0.004 * Math.sin(tn * 60) * on;
   }
   facciata(1); accendi(0, 0);
   return { g, facciata, accendi, PORTA, isolatore, Y0 };

@@ -23,19 +23,21 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 export const T_NON = 1.75, CIELO = [1.9, 2.7], CUPOLA_T = [4.3, 5.2];
 export const FUSTI_IN = [46.3, 47.6], CADONO = [[48.0, 48.35], [48.45, 48.8], [48.85, 49.2], [49.35, 49.7, 50.05]], ALONI = 50.2, GRIGIO = 50.4, SPENTI = [52.2, 52.9];
 export const FACCIATA = [55.8, 56.5], ACCESO = [56.0, 56.3, 56.6], MATTONE = [59.0, 59.6], PEZZO = [60.6, 61.4], VIA_MATTONE = [62.2, 62.7];
-export const SPENTE = 64.6, CARTELLO = 64.9, LAMPO_PISCINE = 70.6, PISCINE = [71.6, 74.9], PISCINE_VIA = [76.0, 76.45], LAMPO_ACCESA = 76.6;
+// v4: niente lampi: la centrale sprofonda nel prato (SPARISCE) e poi risale accesa (RITORNA), mentre la camera si sposta piano
+export const SPENTE = 64.6, CARTELLO = 64.9, SPARISCE = [70.4, 71.5], PISCINE = [71.6, 74.9], PISCINE_VIA = [76.0, 76.45], RITORNA = [76.5, 77.5];
+const LAMPO_PISCINE = SPARISCE[0], LAMPO_ACCESA = RITORNA[1];
 
 const CAM_B1 = [-1.0, 1.3, -21.0, -0.5, 1.6, -31];
 const CAM_B17 = [0.0, 1.9, -22.4, 0.0, 1.05, -29.4];
-const HX = 11.6, HZ = -30.6, CS = 1.0;                            // casa: posizione e scala
-const CAM_CASA = [11.95, 3.8, -14.6, 11.75, 0.95, -30.6];
+const HX = 11.6, HZ = -30.6, CS = 1.25;                            // casa: posizione e scala
+const CAM_CASA = [11.6, 4.6, -11.2, 11.55, 1.75, -30.6];   // v4: più indietro, la casa è più grande
 const CAM_CHIUSO = [1.2, 3.2, -16.5, 1.2, 2.0, -40];
 const CAM_PISCINE = [0.0, 5.2, -13.0, 0.0, 0.2, -34.5];
 // prova delle inquadrature: ?cam=x,y,z,gx,gy,gz sostituisce la camera della collina
 const camQ = new URLSearchParams(location.search).get('cam');
 // B2: dai fusti si va dritti verso il nocciolo, senza allargare prima l'inquadratura (nota sulla v2)
 const CAM0 = track([[0, CAM_B1], [2.9, CAM_B1], [5.7, CAM_CORE],
-  [46.0, CAM_B17], [54.2, CAM_B17], [55.4, CAM_CASA], [62.7, CAM_CASA], [64.2, CAM_CHIUSO], [70.5, CAM_CHIUSO], [70.6, CAM_PISCINE], [76.5, CAM_PISCINE], [76.6, CAM_WIDE], [86, CAM_WIDE]]);
+  [46.0, CAM_B17], [54.2, CAM_B17], [55.4, CAM_CASA], [62.7, CAM_CASA], [64.2, CAM_CHIUSO], [70.3, CAM_CHIUSO], [71.7, CAM_PISCINE], [76.3, CAM_PISCINE], [77.7, CAM_WIDE], [86, CAM_WIDE]]);
 const CAM = camQ ? () => camQ.split(',').map(Number) : CAM0;
 const CUPOLA = track([[0, 1], [CUPOLA_T[0], 1], [CUPOLA_T[1], 0.1], [6.0, 0.1], [6.1, 1]]);
 
@@ -50,7 +52,7 @@ export function creaMondo9() {
   const puffs = []; scene.traverse(o => { if (o.isMesh && o.userData && o.userData.base !== undefined) puffs.push(o); });
   // la centrale (tutto quello che nel gruppo "world" viene dopo colline, alberi e nuvole: 3 + 12 + 5 figli) e le sue luci
   const world = scene.children.find(o => o.isGroup && o.children.length > 30);
-  const pianta = world.children.slice(20);
+  const pianta = world.children.slice(20), piantaY = pianta.map(o => o.position.y);
   const finestre = [], scintille = [];
   scene.traverse(o => { if (!o.isMesh || !o.material || !o.material.emissive) return; const h = o.material.emissive.getHex();
     if (h === 0xffd860) finestre.push({ m: o.material, c: o.material.color.clone() }); if (h === 0xffd040) scintille.push(o); });
@@ -64,14 +66,14 @@ export function creaMondo9() {
 
   // ---------------- B9 (b17): fusti gialli che si riempiono di rifiuti, fusto piccolo grigio dell'alto livello
   // v3: un solo fusto grande, i rifiuti ci cadono dentro uno dopo l'altro (nota sulla v2)
-  const FXZ = [[-0.35, -29.5]], FS = 1.15;
+  const FXZ = [[0.0, -29.7]], FS = 1.4;   // v4: al centro e più grande
   const fusti = FXZ.map(([x, z], i) => { const f = creaFusto({ simbolo: true, aperto: true }); f.g.scale.setScalar(FS); suPrato(f.g, x, z); f.g.rotateY(0.25 * Math.sin(i * 2.3)); const h = glow(0x7dff4a, scene, 2.8); return { ...f, h, x, base: f.g.scale.x }; });
   const tipi = [k => guanto(k), k => guanto(k), k => tuta(k), filtro, () => rottame(0), () => rottame(1), () => rottame(2), filtro, k => tuta(k), k => guanto(k), () => rottame(1), () => rottame(0)];
   const quando = [CADONO[0][0], CADONO[0][1], CADONO[1][0], CADONO[2][0], CADONO[3][0], CADONO[3][1], CADONO[3][2], CADONO[2][1], CADONO[1][1], CADONO[0][0] + 0.15, CADONO[3][1] + 0.1, CADONO[3][2] + 0.1];
   const dove = tipi.map(() => 0);
   const ORDINE_CADUTA = quando.map((t, k) => [t, k]).sort((a, b) => a[0] - b[0]).map(([, k], r) => ({ k, r }));
   const rifiuti = tipi.map((fn, k) => { const o = fn(k + 1); o.scale.setScalar(k === 0 || k === 1 || k === 9 ? 0.75 : k === 2 || k === 8 ? 1.05 : 1.0); scene.add(o); return { o, f: fusti[dove[k]], t: quando[k], spin: V(hash(k) - 0.5, hash(k + 3) - 0.5, hash(k + 6) - 0.5).multiplyScalar(5), dx: (hash(k + 9) - 0.5) * 0.12, rot: V(hash(k + 11) * 0.8 - 0.4, hash(k + 12) * 6, hash(k + 13) * 0.8 - 0.4) }; });
-  const grigio = new THREE.Group(); suPrato(grigio, 0.75, -29.3);
+  const grigio = new THREE.Group(); suPrato(grigio, -0.32, -28.2);   // v4: davanti al fusto grande (un po' a sinistra, lontano dalla mascotte)
   { const st = std(0xb8c2d0, { metalness: 0.3, roughness: 0.4 }), dk = std(0x7a8494, { metalness: 0.3, roughness: 0.45 });
     mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.42, 40), st, grigio, V(0, 0.21, 0));
     [0.06, 0.36].forEach(y => mesh(new THREE.TorusGeometry(0.2, 0.018, 8, 40), dk, grigio, V(0, y, 0)).rotation.x = Math.PI / 2);
@@ -87,7 +89,7 @@ export function creaMondo9() {
   const hy = Math.max(...[[-1, -1], [1, -1], [-1, 1], [1, 1], [0, 0]].map(([a, b]) => hillY(HX + a * CASA.W * CS / 2, HZ + b * CASA.D * CS / 2)));
   casa.g.position.set(HX, hy - casa.Y0 * CS + 0.12, HZ); scene.add(casa.g);
   // vialetto di lastre dalla porta
-  for (let k = 0; k < 5; k++) { const x = HX + casa.PORTA.x * CS + 0.05 * Math.sin(k), z = HZ + CASA.D * CS / 2 + 0.6 + k * 0.42; const l = mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.03, 16), std(0xc8c0b4, { roughness: 0.9 }), scene); l.scale.set(1.2, 1, 0.8); l.position.set(x, hillY(x, z) + 0.01, z); }
+  for (let k = 0; k < 5; k++) { const x = HX + casa.PORTA.x * CS + 0.05 * Math.sin(k), z = HZ + (CASA.D / 2 + 1.2) * CS + k * 0.42; const l = mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.03, 16), std(0xc8c0b4, { roughness: 0.9 }), scene); l.scale.set(1.2, 1, 0.8); l.position.set(x, hillY(x, z) + 0.01, z); }
   // linea: cupola → traliccio → palo con il trasformatore → casa
   const T1 = traliccio(1.25); T1.position.set(8.4, hillY(8.4, -33.6) - 0.05, -33.6); T1.rotation.y = 0.75; scene.add(T1);
   const PL = palo(); PL.position.set(HX - 2.35, hillY(HX - 2.35, HZ - 0.4) - 0.02, HZ - 0.4); PL.rotation.y = 0.6; scene.add(PL);
@@ -107,10 +109,11 @@ export function creaMondo9() {
   const percorso = [linee[0], linee[2], linee[4]];
   // omino sul gradino davanti alla porta (la porta si apre verso dentro: non lo copre)
   const om = creaOmino(); om.g.scale.setScalar(0.5); scene.add(om.g);
-  const OMX = HX + casa.PORTA.x * CS, OMZ = HZ + (CASA.D / 2 + 0.2) * CS;
+  const OMX = HX + casa.PORTA.x * CS, OMZ = HZ + (CASA.D / 2 + 0.15) * CS;   // sul primo scalino, davanti alla porta
   om.g.position.set(OMX, casa.g.position.y + casa.Y0 * CS, OMZ); om.g.rotation.y = -0.1;
   // bilancia grande sul prato, in primo piano a sinistra
-  const BS = 2.4, bil = creaBilancia(); bil.g.scale.setScalar(BS); const BX = HX - 0.5, BZ = -28.1; bil.g.position.set(BX, hillY(BX, BZ) - 0.01, BZ); bil.g.rotation.y = 0.12; scene.add(bil.g);
+  const BS = 1.75, bil = creaBilancia(); bil.g.scale.setScalar(BS); const BX = HX - 1.35, BZ = -28.3;
+  suPrato(bil.g, BX, BZ, -0.02); bil.g.rotateY(0.12);   // v4: più piccola e appoggiata al prato (segue la pendenza)
   scene.updateMatrixWorld(true);
   const piattoW = bil.fondo.clone().applyMatrix4(bil.g.matrixWorld);
   const brickM = std(0xc8553a, { roughness: 0.85 });
@@ -120,11 +123,11 @@ export function creaMondo9() {
   const pezzo = new THREE.Group(); scene.add(pezzo);
   const pezzoM = new THREE.MeshStandardMaterial({ color: 0xd06a48, emissive: 0x9dff4a, emissiveIntensity: 0.8, roughness: 0.6 });
   mesh(new RoundedBoxGeometry(0.08, 0.06, 0.07, 2, 0.012), pezzoM, pezzo);
-  const pezzoGlow = glow(0xb8ff6a, pezzo, 0.55); pezzo.scale.setScalar(2.2);
-  const MATT_Y = piattoW.y + 1.5; mattone.scale.setScalar(2.0);
+  const pezzoGlow = glow(0xb8ff6a, pezzo, 0.55); pezzo.scale.setScalar(1.8);
+  const MATT_Y = piattoW.y + 1.3; mattone.scale.setScalar(1.7);
 
   // ---------------- B11 (b13): cartello CHIUSO
-  const cartello = creaCartello('CHIUSO'); suPrato(cartello, 0.45, -33.4); cartello.rotateY(0.18);
+  const cartello = creaCartello('CHIUSO'); suPrato(cartello, 0.45, -33.4); cartello.rotateY(0.18); const cartelloY = cartello.position.y;
 
   // ---------------- B12 (b14): 13 piscine olimpiche lunghe verso il fondo, piene di fusti; bagnante stupito in lontananza
   const deckM = std(0xf2f4f6, { roughness: 0.7 }), bordoM = std(0xdfe4ea, { roughness: 0.5 }), tileM = std(0x3f9fe6, { roughness: 0.35 }), lineM = std(0x16357a, { roughness: 0.5 });
@@ -179,9 +182,9 @@ export function creaMondo9() {
     luci.forEach(({ l, i }) => { l.intensity = i * (1 - 0.55 * p); });
     // centrale spenta da «spente» al lampo delle piscine; sparita durante le piscine; accesa di nuovo dopo il lampo
     const spenta = t >= LAMPO_ACCESA ? 0 : smooth(ramp(t, SPENTE, SPENTE + 0.5));
-    const sparita = t >= LAMPO_PISCINE && t < LAMPO_ACCESA;
+    const giu = smooth(ramp(t, ...SPARISCE)) * (1 - smooth(ramp(t, ...RITORNA))), sparita = giu > 0.999;
     C.update(tn, CAM(t), CUPOLA(t), 1 - spenta);
-    pianta.forEach(o => { o.visible = !sparita; });
+    pianta.forEach((o, i) => { o.position.y = piantaY[i] - 16 * giu * giu; o.visible = !sparita; });
     puffs.forEach(q => { q.material.opacity *= (1 - spenta); q.visible = !sparita && spenta < 0.999; });
     finestre.forEach(({ m, c }) => { m.emissiveIntensity = 0.7 * (1 - spenta); m.color.copy(c).lerp(new THREE.Color(0x7a8494), spenta); });
     scintille.forEach(s => { s.visible = !sparita && spenta < 0.5; });
@@ -224,7 +227,7 @@ export function creaMondo9() {
       pezzoM.emissiveIntensity = 0.8 + 0.3 * Math.sin(tn * 6); pezzoGlow.material.opacity = 0.75 + 0.15 * Math.sin(tn * 5); }
     om.arms[0].rotation.z = -0.1; om.passo(0, 0);
     // B11 (b13): cartello
-    { const a = backOut(ramp(t, CARTELLO, CARTELLO + 0.4)); cartello.visible = a > 0.001 && t < LAMPO_PISCINE; cartello.scale.setScalar(Math.max(0.001, a)); }
+    { const a = backOut(ramp(t, CARTELLO, CARTELLO + 0.4)); cartello.visible = a > 0.001 && !sparita && t < RITORNA[0]; cartello.scale.setScalar(Math.max(0.001, a)); cartello.position.y = cartelloY - 16 * giu * giu; }   // sprofonda con la centrale
     // B12 (b14): piscine che compaiono una dopo l'altra, dal davanti verso il fondo; poi spariscono tutte insieme
     piscine.forEach((q, i) => { const t0 = PISCINE[0] + i * (PISCINE[1] - PISCINE[0]) / 13, a = backOut(ramp(t, t0, t0 + 0.35)) * (1 - smooth(ramp(t, ...PISCINE_VIA)));
       q.visible = a > 0.001 && t < LAMPO_ACCESA; q.scale.setScalar(Math.max(0.001, a)); });
