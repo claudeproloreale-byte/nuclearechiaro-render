@@ -1,14 +1,12 @@
 // Puntata 9 — PRIMO PIANO: icone nei dischi bianchi con il bordo blu (comune/icone.js).
 //   B8 (29,0–35,3): torta piatta della pastiglia usata, dalle ore 12 in senso orario: 95% uranio (azzurro), 4% frammenti
 //                   (arancione, con l'alone che trema), 1% plutonio (verde); i due spicchi piccoli escono un po' dalla torta
-//   B11: mattone (59,3) e bilancia con il foglio di carta che scende ondeggiando su un piatto (60,4–62,6)
 //   B13: ospedale, fabbrichetta, provette (68,2 · 68,9 · 69,5)
-//   B15 (78,0–80,8): fusto giallo con il simbolo della radioattività «morbido»
+//   B15 (78,0–80,8): fusto giallo con il simbolo della radioattività e la sagoma del busto di una persona (cerchio più grande)
 import { THREE, V, clamp01, smooth, ramp, lerp, pop, std, basic, mesh, glow } from '/comune/base.js';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { creaFusto } from './oggetti.js';
 
-export const TORTA = [29.0, 35.3], MATTONE = [59.3, 62.6], BILANCIA = [60.4, 62.6], FOGLIO = [61.1, 62.1];
+export const TORTA = [29.0, 35.3];
 export const B13 = [68.2, 68.9, 69.5], B13_FINE = 70.6, FUSTO = [78.0, 80.8];
 
 export function creaPrimoPiano9(I, hud) {
@@ -21,21 +19,6 @@ export function creaPrimoPiano9(I, hud) {
   const uranio = fetta(0, 0.95, 0x5aa8f0), frammenti = fetta(0.95, 0.99, 0xff8a30, { emissive: 0xff6a10, emissiveIntensity: 0.5 }), pluto = fetta(0.99, 1.0, 0x3fd46a, { emissive: 0x1fa040, emissiveIntensity: 0.4 });
   const fuori = m => { const a = m.userData.mid * Math.PI * 2; return V(Math.sin(a), Math.cos(a), 0); };
   const frGlow = glow(0xff5fd2, torta, 0.32), plGlow = glow(0x3fd46a, torta, 0.22);
-  // ---------------- mattone
-  const icM = I.icon(0.92, 0.5, 0.42); icone.push(icM);
-  { const g = new THREE.Group(); icM.c.add(g); g.rotation.set(0.42, -0.55, 0.05);
-    const brickM = std(0xc8553a, { roughness: 0.85 }), dark = std(0x9a3a26, { roughness: 0.9 });
-    mesh(new RoundedBoxGeometry(0.5, 0.16, 0.24, 4, 0.02), brickM, g);
-    mesh(new RoundedBoxGeometry(0.26, 0.02, 0.1, 2, 0.008), dark, g, V(0, 0.075, 0));   // incavo sopra
-    icM.mod = g; }
-  // ---------------- bilancia con il foglio di carta
-  const icB = I.icon(0, 1.75, 0.56); icone.push(icB);
-  const bil = I.makeBalance(icB.c); bil.g.scale.setScalar(1.15); bil.g.position.y = -0.03;
-  const foglio = (() => { const geo = new THREE.PlaneGeometry(0.2, 0.26, 10, 12), P = geo.attributes.position;
-    for (let i = 0; i < P.count; i++) { const x = P.getX(i); P.setZ(i, 0.04 * x * x * 6); } geo.computeVertexNormals();
-    const c = document.createElement('canvas'); c.width = 64; c.height = 84; const k = c.getContext('2d'); k.fillStyle = '#fbfcff'; k.fillRect(0, 0, 64, 84); k.fillStyle = '#b8c4d8'; for (let r = 0; r < 8; r++) k.fillRect(8, 12 + r * 8, r === 7 ? 30 : 48, 2);
-    const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
-    const m = mesh(geo, new THREE.MeshStandardMaterial({ map: tx, side: THREE.DoubleSide, roughness: 0.8 }), icB.c); return m; })();
   // ---------------- B13: ospedale, fabbrichetta, provette
   const icO = I.icon(-0.95, 1.75, 0.42), icF = I.icon(0, 1.75, 0.42), icP = I.icon(0.95, 1.75, 0.42); icone.push(icO, icF, icP);
   const white = std(0xf4f6fa, { roughness: 0.7 }), winM = std(0x3a6fd0, { roughness: 0.3, emissive: 0x2a5fc0, emissiveIntensity: 0.25 }), red = std(0xe8403a, { roughness: 0.5 }), grey = std(0x9aa6b6, { roughness: 0.6 });
@@ -69,8 +52,15 @@ export function creaPrimoPiano9(I, hud) {
       mesh(new THREE.TorusGeometry(0.037, 0.008, 8, 20), std(0xdfe6f0), g, V(x, 0.135, 0)).rotation.x = Math.PI / 2; });
     icP.mod = g; }
   // ---------------- B15: fusto
-  const icZ = I.icon(0, 1.3, 0.62); icone.push(icZ);
-  { const f = creaFusto({ segni: 64 }); f.g.scale.setScalar(0.52); f.g.position.y = -0.27; f.g.rotation.x = 0.22; icZ.c.add(f.g); icZ.mod = f.g; }
+  // cerchio più grande, fusto a sinistra e, a destra, la sagoma del busto di una persona (le conseguenze sulla salute)
+  const icZ = I.icon(0, 1.3, 0.8); icone.push(icZ);
+  { const f = creaFusto({ segni: 64 }); f.g.scale.setScalar(0.56); f.g.position.set(-0.24, -0.3, 0); f.g.rotation.x = 0.22; icZ.c.add(f.g); icZ.mod = f.g;
+    // busto di una persona: testa, collo e spalle arrotondate (mezza capsula schiacciata)
+    const bustM = std(0x4a5f86, { roughness: 0.5 }), busto = new THREE.Group(); busto.position.set(0.28, -0.1, 0); icZ.c.add(busto);
+    mesh(new THREE.SphereGeometry(0.095, 28, 20), bustM, busto, V(0, 0.2, 0));
+    mesh(new THREE.CylinderGeometry(0.045, 0.055, 0.08, 20), bustM, busto, V(0, 0.09, 0));
+    const sp = mesh(new THREE.SphereGeometry(0.2, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), bustM, busto, V(0, -0.15, 0)); sp.scale.set(1, 1.05, 0.55);
+    icZ.busto = busto; }
 
   function aggiorna(t, tn) {
     // torta
@@ -81,24 +71,11 @@ export function creaPrimoPiano9(I, hud) {
     pluto.position.copy(fuori(pluto)).multiplyScalar(0.11 * out);
     frGlow.position.copy(fuori(frammenti)).multiplyScalar(0.3).add(frammenti.position).setZ(0.06); frGlow.material.opacity = 0.75 * out * (0.8 + 0.2 * Math.sin(tn * 7));
     plGlow.position.copy(fuori(pluto)).multiplyScalar(0.32).add(pluto.position).setZ(0.06); plGlow.material.opacity = 0.6 * out;
-    // mattone e bilancia
-    I.showIcon(icM, pop(t, ...MATTONE)); icM.mod.rotation.y = -0.55 + 0.25 * Math.sin(tn * 0.9);
-    I.showIcon(icB, pop(t, ...BILANCIA));
-    { const u = ramp(t, ...FOGLIO), arr = u >= 1;
-      // il foglio pesa pochissimo: la bilancia si inclina appena dalla sua parte
-      const a = arr ? 0.07 * smooth(ramp(t, FOGLIO[1], FOGLIO[1] + 0.35)) + 0.025 * Math.sin((t - FOGLIO[1]) * 9) * Math.exp(-(t - FOGLIO[1]) * 3) : 0;
-      bil.set(a);
-      // piatto di sinistra (makeBalance: piatti a ±0,28 dal centro; bilancia ingrandita 1,15 e abbassata 0,03)
-      const pan = V(-0.28 * Math.cos(a) * 1.15, -0.28 * Math.sin(a) * 1.15 - 0.03 + 0.024, 0.03);
-      const y = lerp(0.55, pan.y, u), sway = (1 - u) * 0.09 * Math.sin(u * 9);
-      foglio.visible = t > FOGLIO[0] - 0.05 && t < BILANCIA[1];
-      foglio.position.set(pan.x + sway, y, pan.z); foglio.rotation.set(-Math.PI / 2 + (1 - u) * 0.6 * Math.sin(u * 7), 0, (1 - u) * 0.5 * Math.sin(u * 8 + 1));
-      foglio.scale.setScalar(icB.g.visible ? 0.85 : 0.001); }
     // B13
     [icO, icF, icP].forEach((ic, i) => { I.showIcon(ic, pop(t, B13[i], B13_FINE)); ic.mod.rotation.y = -0.4 + 0.18 * Math.sin(tn * 0.9 + i); });
     icF.fumo.forEach(s => { const q = (tn * 0.5 + s.userData.k / 3) % 1; s.position.set(0.16 + q * 0.06, 0.45 + q * 0.18, -0.06); s.material.opacity = 0.7 * Math.sin(q * Math.PI); s.scale.setScalar(0.08 + q * 0.1); });
     // B15
-    I.showIcon(icZ, pop(t, ...FUSTO)); icZ.mod.rotation.y = 0.35 * Math.sin(tn * 1.1);
+    I.showIcon(icZ, pop(t, ...FUSTO)); icZ.mod.rotation.y = 0.35 * Math.sin(tn * 1.1); icZ.busto.rotation.y = 0.15 * Math.sin(tn * 0.9 + 1);
     I.centerIcons(icone);
   }
   return { aggiorna, lampo: () => 0 };

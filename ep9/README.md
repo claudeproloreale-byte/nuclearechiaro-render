@@ -2,7 +2,9 @@
 
 **Scaletta di riferimento: nell'app di produzione** (https://claude.ai/artifact/LKLS4NqcETV4Hw6c2gwk4S, `scalette/p9`; versioni in `versioni/p9-v<k>`). Come si lavora: `piano app/app.md` nel progetto. Note su dati e fonti: `nuclearechiaro video 9/scaletta.md` nel progetto.
 
-**Stato:** v1 (29/11/2026), 85,9 s, 540×960, senza audio (labiale simulato), sui tempi della scaletta (versione 49 di `scalette/p9`, 14 blocchi).
+**Stato:** v2 (30/11/2026), 85,9 s, 540×960, senza audio (labiale simulato), sui tempi della scaletta (versione 49 di `scalette/p9`, 14 blocchi). In revisione nell'app.
+- **v2 (8 note dell'autore sulla v1):** B1 fusto arrugginito con etichetta curva, liquido lucido che cola a gocce, altri due fusti dietro; piscina: mascotte più in alto (36–45,8); B9 inquadratura vicina e quasi orizzontale, guanti di nitrile e tute nuove, aloni dietro i fusti; B10 rifatta: casa collegata alla centrale (traliccio, palo con il trasformatore), facciata trasparente con luci/TV/lavatrice, omino sulla porta, mattone dal cielo e pezzetto sulla bilancia «5g»; B11 su «spente» luci e vapore spenti e cartello «CHIUSO»; B12 lampo, sparisce la centrale, 13 piscine olimpiche lunghe verso il fondo con il bagnante stupito; B13 piscine via, lampo, centrale accesa; icona finale più grande con il busto di una persona.
+- **Scritte nell'animazione:** «5g» sul display della bilancia e «CHIUSO» sul cartello, chieste dall'autore (eccezioni alla regola dei soli sottotitoli).
 
 ## Idea visiva
 Si parte e si torna sulla collina con la centrale della libreria comune; in mezzo tre mondi raggiunti con il lampo chiaro: le barrette nell'acqua (puntata 4), gli atomi dentro la pastiglia, la piscina del combustibile in sezione. L'autore ha chiesto geometrie non troppo semplici: fusti torniti con bordi e cerchi, ammaccature, pastiglie smussate, elementi di combustibile 6×6 con griglie, rastrelliera, carroponte con l'asta telescopica, ringhiere, rifiuti riconoscibili (guanti, tute, filtri a pieghe, gomiti di tubo, travi, valvole), piscine olimpiche con corsie e blocchi di partenza.
@@ -11,12 +13,13 @@ Si parte e si torna sulla collina con la centrale della libreria comune; in mezz
 | Cosa | File |
 |---|---|
 | Tempi delle battute, passaggi fra i mondi (`SWITCH`), WARP | `video/tempi.js` |
-| Collina: fusto «paura» che cola (B1), cielo rosso, camera verso la cupola (B2), fusti e rifiuti (B17), omino (B11), centrale spenta (B13), piscine olimpiche (B14), camere | `video/scene/mondo9.js` |
+| Collina: fusti «paura» (B1), cielo rosso, camera verso la cupola (B2), fusti e rifiuti (B9), casa con la linea elettrica, mattone e bilancia (B10), centrale spenta e cartello (B11), piscine olimpiche e bagnante (B12), centrale che torna (B13), camere | `video/scene/mondo9.js` |
+| Casa, traliccio, palo con il trasformatore, bilancia digitale, cartello | `video/scene/casa.js` |
 | Barrette, sportelli della guaina, pastiglia che esce (B2–B3), pastiglia della B8 | `video/scene/barrette.js` |
 | Atomi: fissione di A su «spacca», rimbalzo su N1, frammenti che restano, alone rosa, beta e gamma, altre fissioni nello zoom indietro | `video/scene/atomi9.js` |
 | Piscina in sezione: vasca, acqua, rastrelliera, Čerenkov, elemento caldo calato dal carroponte, onde di radiazione, omino con il casco | `video/scene/piscina.js` |
 | Primo piano: torta 95/4/1, mattone, bilancia con il foglio, ospedale, fabbrica, provette, fusto | `video/scene/primopiano9.js` |
-| Modellini: fusto, pastiglia, omino, rifiuti, simbolo «morbido» | `video/scene/oggetti.js` |
+| Modellini: fusto (ruggine, etichetta), liquido che cola, pastiglia, omino (casco, costume, cuffia, baffi, stupito), guanti, tute, filtri, rottami | `video/scene/oggetti.js` |
 | Mascotte | `video/mascotte9.js` |
 
 ## Tempi (scaletta)

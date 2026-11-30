@@ -1,7 +1,7 @@
 // Puntata 9 — espressioni e gesti della mascotte (bozza 1, tempi di scaletta). Senza saluto, come nelle puntate 5–8:
 // compare nell'angolo con un piccolo "pop".
 //   B1 dito alzato e sopracciglia decise (su «NON» annuisce deciso) · B4 occhi grandi sulla fissione · B10 sorride (l'acqua protegge)
-//   B15 pensierosa (guarda in alto a sinistra, sorriso giù) · B16 indica i commenti, saluta, esce
+//   piscina (36–45,8): più in alto · B15 pensierosa (guarda in alto a sinistra, sorriso giù) · B16 indica i commenti, saluta, esce
 import { track, backOut, smooth, ramp, win } from '/comune/base.js';
 import { CORNER, R0, WAVE, POINT, creaLabiale, creaBlink } from '/comune/mascotte.js';
 import { END, EXIT, SPEECH, LIP } from './tempi.js';
@@ -17,6 +17,8 @@ const lip = creaLabiale(SPEECH, LIP), blink = creaBlink(END);
 
 export function posa(tn, t) {
   let [mx, my, ms] = CORNER;
+  // nella piscina (B7–B8) la mascotte sale un po', per non coprire la rastrelliera (nota dell'autore sulla v1)
+  my += 1.05 * win(t, 36.1, 45.8, 0.35);
   ms *= backOut(ramp(t, 0.2, 0.55)) * (1 - smooth(ramp(t, EXIT - 0.25, EXIT)));
   const g = T_.gaze(t), nod = win(t, 1.6, 2.3, 0.15);
   return {
