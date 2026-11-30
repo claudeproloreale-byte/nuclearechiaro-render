@@ -20,12 +20,12 @@ export function posa(tn, t) {
   // nella piscina (B7–B8) la mascotte sale un po', per non coprire la rastrelliera (nota dell'autore sulla v1)
   my += 1.05 * win(t, 36.1, 45.8, 0.35);
   ms *= backOut(ramp(t, 0.2, 0.55)) * (1 - smooth(ramp(t, EXIT - 0.25, EXIT)));
-  const g = T_.gaze(t), nod = win(t, 1.6, 2.3, 0.15);
+  const g = T_.gaze(t), nod = win(t, 3.6, 4.3, 0.15);
   return {
     pos: [mx, my, ms], lift: smooth(ramp(t, EXIT - 0.4, EXIT)) * 0.08, visible: ms > 0.001 && t < EXIT,
     lip: lip(tn, t), gaze: [g[0], g[1] - nod * 0.35 * Math.sin((t - 1.6) * 9)], blink: blink(t), smile: T_.smile(t), browY: T_.browY(t),
-    wide: 1 + 0.12 * win(t, 0.7, 2.9, 0.3) + 0.15 * win(t, 15.6, 17.4, 0.3),
-    handR: (h => [h[0], h[1] + win(t, 1.0, 2.7, 0.2) * Math.abs(Math.sin(t * 6.5)) * 0.06, h[2]])(T_.handR(t)),
+    wide: 1 + 0.12 * win(t, 0.7, 4.3, 0.3) + 0.15 * win(t, 15.6, 17.4, 0.3),
+    handR: (h => [h[0], h[1] + win(t, 3.5, 4.4, 0.2) * Math.abs(Math.sin(t * 6.5)) * 0.06, h[2]])(T_.handR(t)),
     wave: win(t, 83.7, 84.25, 0.15), point: win(t, 82.3, 83.2, 0.25),
   };
 }

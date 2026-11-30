@@ -18,6 +18,12 @@ export function creaPrimoPiano9(I, hud) {
     const m = mesh(g, std(col, { roughness: 0.45, ...o }), torta); m.rotation.x = -Math.PI / 2; m.userData.mid = (a0 + a1) / 2; return m; };
   const uranio = fetta(0, 0.95, 0x5aa8f0), frammenti = fetta(0.95, 0.99, 0xff8a30, { emissive: 0xff6a10, emissiveIntensity: 0.5 }), pluto = fetta(0.99, 1.0, 0x3fd46a, { emissive: 0x1fa040, emissiveIntensity: 0.4 });
   const fuori = m => { const a = m.userData.mid * Math.PI * 2; return V(Math.sin(a), Math.cos(a), 0); };
+  // v7: una «U» bianca sulla fetta grande (uranio), richiesta dall'autore
+  { const c = document.createElement('canvas'); c.width = c.height = 256; const k = c.getContext('2d');
+    k.font = '700 200px Poppins'; k.textAlign = 'center'; k.textBaseline = 'middle';
+    k.fillStyle = 'rgba(20,50,110,0.35)'; k.fillText('U', 134, 146); k.fillStyle = '#ffffff'; k.fillText('U', 128, 140);
+    const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
+    const u = mesh(new THREE.PlaneGeometry(0.2, 0.2), new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false }), torta, V(0.02, -0.08, 0.037)); u.renderOrder = 2; }
   const frGlow = glow(0xff5fd2, torta, 0.2), plGlow = glow(0x3fd46a, torta, 0.14);
   // ---------------- B13: ospedale, fabbrichetta, provette
   const icO = I.icon(-0.95, 1.75, 0.42), icF = I.icon(0, 1.75, 0.42), icP = I.icon(0.95, 1.75, 0.42); icone.push(icO, icF, icP);

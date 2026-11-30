@@ -20,7 +20,9 @@ import { creaFusto, creaColata, creaOmino, guanto, tuta, filtro, rottame, zoomUn
 import { traliccio, palo, creaCasa, CASA, creaBilancia, creaCartello } from './casa.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
-export const T_NON = 1.75, CIELO = [1.9, 2.7], CUPOLA_T = [3.9, 4.8];
+// v7: la B1 ora dice «Scommetto che le scorie nucleari te le immagini così!!» e la B2 comincia con «E invece no»:
+//     i fusti si sgonfiano su «no» (inizio B2), poi lo zoom va al nocciolo (come nella v5, senza la curva della v6) e più vicino alle barre
+export const T_NON = 3.85, CIELO = [4.0, 4.8], CUPOLA_T = [5.0, 5.8];
 export const FUSTI_IN = [46.3, 47.6], CADONO = [[48.0, 48.35], [48.45, 48.8], [48.85, 49.2], [49.35, 49.7, 50.05]], ALONI = 50.2, GRIGIO = 50.4, SPENTI = [52.2, 52.9];
 export const FACCIATA = [55.6, 57.4], ACCESO = [56.0, 56.3, 56.6], MATTONE = [59.0, 59.6], PEZZO = [60.6, 61.4], VIA_MATTONE = [62.2, 62.7];
 // v4: niente lampi: la centrale sprofonda nel prato (SPARISCE) e poi risale accesa (RITORNA), mentre la camera si sposta piano
@@ -37,14 +39,14 @@ const CAM_PISCINE = [0.0, 5.2, -13.0, 0.0, 0.2, -34.5];
 const camQ = new URLSearchParams(location.search).get('cam');
 // B2: dai fusti si va dritti verso il nocciolo, senza allargare prima l'inquadratura (nota sulla v2)
 // v5: dopo il nocciolo la camera entra ancora un po' (verso CAM_PUSH) prima del lampo
-const CAM_DENTRO = CAM_CORE.map((v, i) => v + 0.6 * (CAM_PUSH[i] - v));
-const CAM_T = track([[0, CAM_B1], [2.9, CAM_B1], [5.8, CAM_DENTRO],
+const CAM_DENTRO = CAM_CORE.map((v, i) => v + 0.85 * (CAM_PUSH[i] - v));   // v7: più vicino alle barre
+const CAM_T = track([[0, CAM_B1], [4.25, CAM_B1], [6.4, CAM_DENTRO],
   [46.0, CAM_B17], [54.2, CAM_B17], [55.4, CAM_CASA], [62.7, CAM_CASA], [64.2, CAM_CHIUSO], [70.3, CAM_CHIUSO], [71.7, CAM_PISCINE], [76.3, CAM_PISCINE], [77.7, CAM_WIDE], [86, CAM_WIDE]]);
 // v6: dai fusti al nocciolo un solo zoom continuo (passa sopra la cupola aperta e continua a entrare fino al lampo)
-const ZOOM_B2 = zoomUnico(2.9, 5.8, [CAM_B1, [3.9, 2.3, -27.0, 3.3, 2.1, -39.75], CAM_CORE, CAM_DENTRO]);   // passa a destra della sala macchine
-const CAM0 = t => (t > 2.9 && t < 6.5) ? ZOOM_B2(t) : CAM_T(t);
+const ZOOM_B2 = zoomUnico(4.25, 6.4, [CAM_B1, CAM_CORE, CAM_DENTRO]);
+const CAM0 = t => (t > 4.25 && t < 7) ? ZOOM_B2(t) : CAM_T(t);
 const CAM = camQ ? () => camQ.split(',').map(Number) : CAM0;
-const CUPOLA = track([[0, 1], [CUPOLA_T[0], 1], [CUPOLA_T[1], 0.1], [6.0, 0.1], [6.1, 1]]);
+const CUPOLA = track([[0, 1], [CUPOLA_T[0], 1], [CUPOLA_T[1], 0.1], [6.6, 0.1], [6.7, 1]]);
 
 export function creaMondo9() {
   const C = creaCentrale(), scene = C.scene, hillY = C.hillY;
@@ -126,12 +128,12 @@ export function creaMondo9() {
   const OMX = HX + casa.PORTA.x * CS, OMZ = HZ + (CASA.D / 2 + 0.15) * CS;   // sul primo scalino, davanti alla porta
   om.g.position.set(OMX, casa.g.position.y + (casa.Y0 - 0.04) * CS, OMZ); om.g.rotation.y = -0.1;
   // bilancia grande sul prato, in primo piano a sinistra
-  const BS = 1.75, bil = creaBilancia(); bil.g.scale.setScalar(BS); const BX = HX - 1.35, BZ = -28.3;
+  const BS = 1.75, bil = creaBilancia(); bil.g.scale.setScalar(BS); const BX = HX - 1.35, BZ = -27.55;   // v7: più avanti (più in basso nell'inquadratura)
   // v5: dritta (non segue la pendenza); appoggiata al punto più basso sotto la base, così non fluttua (il lato a monte entra appena nel prato)
   bil.g.position.set(BX, suolo(BX, BZ), BZ); bil.g.rotation.y = 0.12; scene.add(bil.g);   // v6: dritta sul prato in piano
   scene.updateMatrixWorld(true);
   const piattoW = bil.fondo.clone().applyMatrix4(bil.g.matrixWorld);
-  const brickM = std(0xc8553a, { roughness: 0.85 });
+  const brickM = std(0xc8553a, { roughness: 0.85, emissive: 0xffb070, emissiveIntensity: 0.18 });   // v7: appena luminoso
   const mattone = new THREE.Group(); scene.add(mattone);
   mesh(new RoundedBoxGeometry(0.46, 0.15, 0.22, 4, 0.02), brickM, mattone);
   mesh(new RoundedBoxGeometry(0.22, 0.02, 0.09, 2, 0.008), std(0x9a3a26, { roughness: 0.9 }), mattone, V(0, 0.07, 0));
@@ -140,6 +142,8 @@ export function creaMondo9() {
   mesh(new RoundedBoxGeometry(0.08, 0.06, 0.07, 2, 0.012), pezzoM, pezzo);
   const pezzoGlow = glow(0xb8ff6a, pezzo, 0.55); pezzo.scale.setScalar(1.8);
   const MATT_Y = piattoW.y + 1.3; mattone.scale.setScalar(1.7);
+  // v7: aura chiara e leggera intorno al mattone (tutta dietro, così non fa macchie sul mattone)
+  const mattH = glow(0xffe890, mattone, 1.9); mattH.position.set(0, -0.08, -0.3);
 
   // ---------------- B11 (b13): cartello CHIUSO
   const cartello = creaCartello('CHIUSO'); suPrato(cartello, 0.45, -33.4); cartello.rotateY(0.18); const cartelloY = cartello.position.y;
@@ -205,7 +209,7 @@ export function creaMondo9() {
     scintille.forEach(s => { s.visible = !sparita && spenta < 0.5; });
     // B1: i fusti colano; su «NON» si sgonfiano (si schiacciano e si allargano un attimo) e spariscono
     { const u = ramp(t, T_NON, T_NON + 0.35), sq = Math.sin(Math.min(1, u * 1.6) * Math.PI) * 0.3, k = 1 - smooth(ramp(t, T_NON + 0.15, T_NON + 0.42));
-      paura.forEach((f, i) => { const s = (i ? 1.0 : 1.05) * k, d = i * 0.05; f.g.visible = s > 0.002 && t < 3; f.g.scale.set(s * (1 + sq), s * Math.max(0.05, 1 - ramp(t, T_NON + d, T_NON + d + 0.35) * 0.8), s * (1 + sq)); });
+      paura.forEach((f, i) => { const s = (i ? 1.0 : 1.05) * k, d = i * 0.05; f.g.visible = s > 0.002 && t < T_NON + 0.6; f.g.scale.set(s * (1 + sq), s * Math.max(0.05, 1 - ramp(t, T_NON + d, T_NON + d + 0.35) * 0.8), s * (1 + sq)); });
       if (F1.g.visible) { colata.aggiorna(tn, k); colata2.aggiorna(tn + 0.7, k); } }
     // B9 (b17): fusti, rifiuti, aloni
     const vis17 = t > FUSTI_IN[0] - 0.1 && t < 56;
@@ -227,10 +231,13 @@ export function creaMondo9() {
     const on = smooth(ramp(t, ACCESO[0], ACCESO[0] + 0.3)) * (t < 70 ? 1 : 0);
     casa.accendi(on, tn);
     flussi.forEach((s, i) => { const c = percorso[Math.floor(i / 4)], q = ((tn * 0.35 + (i % 4) / 4) % 1); c.getPointAt(q, s.position); s.visible = on > 0.5 && t < 63 && t > 55.5; });
-    bil.g.visible = om.g.visible = t > 54 && t < 70;
+    om.g.visible = t > 54 && t < 70;
+    // v7: la bilancia compare insieme al mattone
+    { const a = backOut(ramp(t, MATTONE[0], MATTONE[0] + 0.45)); bil.g.visible = a > 0.001 && t < 70; bil.g.scale.setScalar(BS * Math.max(0.001, a)); }
     bil.display(t > PEZZO[1] ? '5g' : '0g', t > 58.6 ? 1 : 0);
     { const a = backOut(ramp(t, ...MATTONE), 1.4), via = smooth(ramp(t, ...VIA_MATTONE));
       mattone.visible = t > MATTONE[0] && t < VIA_MATTONE[1];
+      mattH.material.opacity = 0.8 * (1 - via) * (0.9 + 0.1 * Math.sin(tn * 3));
       mattone.position.set(piattoW.x, lerp(MATT_Y + 4.5, MATT_Y, a) + 0.03 * Math.sin(tn * 2.2) * a + via * 4, piattoW.z); mattone.rotation.set(0.12, -0.35 + 0.05 * Math.sin(tn * 1.3), 0.04);
       // il pezzetto: si stacca da sotto il mattone, brilla, scende piano e si posa sul piatto
       const u = smooth(ramp(t, ...PEZZO));

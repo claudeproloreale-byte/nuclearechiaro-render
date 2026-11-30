@@ -22,5 +22,5 @@ export const { unwarp, fwarp, rt } = creaWarp(WARP, END);
 // mondi: [tempo, mondo, forza del lampo chiaro, durata del lampo]
 //   collina (B1–B2) → barrette nell'acqua (B2) → atomi dentro la pastiglia (B3–B5) → barrette (B8, torta)
 //   → piscina del combustibile (B9–B10) → collina (B17–B16); sulla collina due lampi: via la centrale per le piscine, poi torna
-export const SWITCH = [[5.7, 'rods', 1, 0.3], [11.2, 'atom', 1, 0.3], [28.6, 'rods', 1, 0.3], [36.0, 'pool', 1, 0.3], [46.0, 'world', 1, 0.3]];   // v4: tolti i lampi delle piscine   // due lampi senza cambio di mondo: sparisce la centrale (piscine), torna accesa
+export const SWITCH = [[6.3, 'rods', 1, 0.3], [11.2, 'atom', 1, 0.3], [28.6, 'rods', 1, 0.3], [36.0, 'pool', 1, 0.3], [46.0, 'world', 1, 0.3]];   // v4: tolti i lampi delle piscine   // due lampi senza cambio di mondo: sparisce la centrale (piscine), torna accesa
 export const START_WORLD = 'world';
