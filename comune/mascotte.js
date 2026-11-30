@@ -5,7 +5,7 @@
 //   pos: [x, y, scala],  lift (spostamento in alto, es. all'uscita),  visible,
 //   lip: { open, narrow, env } (da creaLabiale),  gaze: [x, y] (sguardo),  blink (0..1, da blinkAt),
 //   smile (0..1),  browY (sopracciglia: 0,07 normali, oltre 0,12 decise),  wide (occhi più grandi, 1 = normali),
-//   handR: [x, y, z] mano destra,  wave (saluto 0..1),  point (indica a destra 0..1) }
+//   handR: [x, y, z] mano destra, handL: [x, y, z] mano sinistra (facoltativa, se manca resta a riposo),  wave (saluto 0..1),  point (indica a destra 0..1) }
 // Pose della mano: R0 a riposo, WAVE saluto, POINT verso i commenti. CORNER = mascotte "in angolo" [x, y, scala].
 import { THREE, V, ramp, lerp, hash, std, basic, mesh, glowTex } from './base.js';
 
@@ -85,7 +85,8 @@ export function creaMascotte(hud) {
     setMouth((0.29 + 0.06 * Math.max(0, smile)) * (1 - narrow), smile * (1 - 0.35 * open), open);
     const hr = s.handR, wave = s.wave, point = s.point, talk = env * 0.04;
     hands[1].position.set(hr[0] + wave * Math.sin(t * 13) * 0.2 + point * Math.abs(Math.sin(t * 6.5)) * 0.1, hr[1] + Math.sin(tn * 2.3) * 0.03 + talk * Math.sin(tn * 6.1) + bob * 0.3, hr[2]);
-    hands[0].position.set(-R0[0], R0[1] + Math.sin(tn * 2.3 + 1.7) * 0.03 + talk * Math.sin(tn * 5.3 + 2) + bob * 0.3, R0[2]);
+    const hl = s.handL || [-R0[0], R0[1], R0[2]];
+    hands[0].position.set(hl[0], hl[1] + Math.sin(tn * 2.3 + 1.7) * 0.03 + talk * Math.sin(tn * 5.3 + 2) + bob * 0.3, hl[2]);
   }
   return { group: mascot, update };
 }
