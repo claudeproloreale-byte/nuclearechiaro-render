@@ -29,7 +29,7 @@ export const FACCIATA = [55.6, 57.4], ACCESO = [56.0, 56.3, 56.6], MATTONE = [59
 export const SPENTE = 64.6, CARTELLO = 64.9, SPARISCE = [70.4, 71.5], PISCINE = [71.6, 74.9], PISCINE_VIA = [76.0, 76.45], RITORNA = [76.5, 77.5];
 const LAMPO_PISCINE = SPARISCE[0], LAMPO_ACCESA = RITORNA[1];
 
-const CAM_B1 = [-1.0, 1.3, -21.0, -0.5, 1.6, -31];
+const CAM_B1 = [-0.7, 1.3, -21.0, -0.45, 0.95, -31];   // v9: fusti al centro e più in alto nell'inquadratura
 const CAM_B17 = [0.0, 1.9, -22.4, 0.0, 1.05, -29.4];
 const HX = 13.4, HZ = -30.6, CS = 1.25;   // v5: ancora più lontana dalla centrale                            // casa: posizione e scala
 const CAM_CASA = [HX, 4.6, -11.2, HX - 0.05, 1.6, -30.6];   // v4: più indietro, la casa è più grande
