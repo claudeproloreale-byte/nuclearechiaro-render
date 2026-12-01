@@ -18,7 +18,10 @@ const lip = creaLabiale(SPEECH, LIP), blink = creaBlink(END);
 export function posa(tn, t) {
   let [mx, my, ms] = CORNER;
   // nella piscina (B7–B8) la mascotte sale un po', per non coprire la rastrelliera (nota dell'autore sulla v1)
-  my += 1.05 * win(t, 36.1, 45.8, 0.35);
+  // v10 (prova chiesta dall'autore, per un video meno infantile): dopo la prima battuta la mascotte scende all'altezza del tasto
+  //      «Segui» (circa 87% dell'altezza) e si rimpicciolisce un po'; così non serve più alzarla nella piscina
+  const giu = smooth(ramp(t, 3.0, 3.7));
+  my -= 1.0 * giu; ms *= 1 - 0.15 * giu;
   ms *= backOut(ramp(t, 0.2, 0.55)) * (1 - smooth(ramp(t, EXIT - 0.25, EXIT)));
   const g = T_.gaze(t), nod = win(t, 3.6, 4.3, 0.15);
   return {

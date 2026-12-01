@@ -3,7 +3,7 @@
 //               fosforescente, con altri due fusti dietro. Su «NON» (T_NON) i fusti si sgonfiano e spariscono, il cielo torna azzurro.
 //   B2 (3,0–5,7): la camera sale sulla centrale, la cupola si apre, zoom sul nocciolo; lampo → barrette
 //   B9/b17 (46,0–54,0): inquadratura vicina e quasi orizzontale: fusti gialli che si riempiono di guanti di nitrile, tute, filtri e
-//                    rottami (alone verde debole); poi un fusto piccolo e grigio con l'alone forte (alto livello); su «meno del 5%»
+//                    rottami (alone verde debole); poi (v10) un contatore di radiazioni sale dal basso e su «circa il 5%» la lancetta va al confine LOW/MEDIUM;
 //                    gli aloni gialli quasi si spengono
 //   B10/b11 (54,5–62,5): la CASA dell'omino, collegata alla centrale dal cavo dell'alta tensione (traliccio, palo con il trasformatore).
 //                    La facciata diventa trasparente: luci, TV e lavatrice accese. L'omino è sulla porta, accanto c'è la bilancia.
@@ -16,14 +16,16 @@
 //   B13/b15 (76,0–): le piscine spariscono, lampo, torna la centrale accesa · B14: inquadratura larga, poi paesaggio pulito
 import { THREE, V, clamp01, smooth, ramp, lerp, hash, track, backOut, std, basic, mesh, glow, setSeed, rnd } from '/comune/base.js';
 import { creaCentrale, CAM_WIDE, CAM_CORE, CAM_PUSH } from '/comune/centrale.js';
-import { creaFusto, creaColata, creaOmino, guanto, tuta, filtro, rottame, zoomUnico } from './oggetti.js';
+import { creaFusto, creaColata, creaOmino, guanto, tuta, filtro, rottame, zoomUnico, creaContatore } from './oggetti.js';
 import { traliccio, palo, creaCasa, CASA, creaBilancia, creaCartello } from './casa.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 // v7: la B1 ora dice «Scommetto che le scorie nucleari te le immagini così!!» e la B2 comincia con «E invece no»:
 //     i fusti si sgonfiano su «no» (inizio B2), poi lo zoom va al nocciolo (come nella v5, senza la curva della v6) e più vicino alle barre
 export const T_NON = 3.85, CIELO = [4.0, 4.8], CUPOLA_T = [4.6, 5.4];
-export const FUSTI_IN = [46.3, 47.6], CADONO = [[48.0, 48.35], [48.45, 48.8], [48.85, 49.2], [49.35, 49.7, 50.05]], ALONI = 50.2, GRIGIO = 50.4, SPENTI = [52.2, 52.9];
+export const FUSTI_IN = [46.3, 47.6], CADONO = [[48.0, 48.35], [48.45, 48.8], [48.85, 49.2], [49.35, 49.7, 50.05]], ALONI = 50.2, SPENTI = [52.2, 52.9];
+// v10: contatore che sale (50,4), lancetta su «circa il 5%», contatore che riscende alla fine della B9
+export const CONTATORE = [50.4, 50.95], AGO = [52.1, 53.1], CONTATORE_VIA = [53.7, 54.2];
 export const FACCIATA = [55.6, 57.4], ACCESO = [56.0, 56.3, 56.6], MATTONE = [59.0, 59.6], PEZZO = [60.6, 61.4], VIA_MATTONE = [62.2, 62.7];
 // v4: niente lampi: la centrale sprofonda nel prato (SPARISCE) e poi risale accesa (RITORNA), mentre la camera si sposta piano
 export const SPENTE = 64.6, CARTELLO = 64.9, SPARISCE = [70.4, 71.5], PISCINE = [71.6, 74.9], PISCINE_VIA = [76.0, 76.45], RITORNA = [76.5, 77.5];
@@ -83,14 +85,9 @@ export function creaMondo9() {
   const dove = tipi.map(() => 0);
   const ORDINE_CADUTA = quando.map((t, k) => [t, k]).sort((a, b) => a[0] - b[0]).map(([, k], r) => ({ k, r }));
   const rifiuti = tipi.map((fn, k) => { const o = fn(k + 1); o.scale.setScalar(k === 0 || k === 1 || k === 9 ? 0.75 : k === 2 || k === 8 ? 1.05 : 1.0); scene.add(o); return { o, f: fusti[dove[k]], t: quando[k], spin: V(hash(k) - 0.5, hash(k + 3) - 0.5, hash(k + 6) - 0.5).multiplyScalar(5), dx: (hash(k + 9) - 0.5) * 0.12, rot: V(hash(k + 11) * 0.8 - 0.4, hash(k + 12) * 6, hash(k + 13) * 0.8 - 0.4) }; });
-  const grigio = new THREE.Group(); suPrato(grigio, 0.55, -30.5);   // v5: a destra e dietro
-  { const st = std(0xb8c2d0, { metalness: 0.3, roughness: 0.4, emissive: 0x4adf2a, emissiveIntensity: 0.18 }), dk = std(0x7a8494, { metalness: 0.3, roughness: 0.45, emissive: 0x4adf2a, emissiveIntensity: 0.12 });   // v5: bagliore verde uniforme sul metallo
-    mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.42, 40), st, grigio, V(0, 0.21, 0));
-    [0.06, 0.36].forEach(y => mesh(new THREE.TorusGeometry(0.2, 0.018, 8, 40), dk, grigio, V(0, y, 0)).rotation.x = Math.PI / 2);
-    mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.05, 40), dk, grigio, V(0, 0.445, 0));
-    for (let b = 0; b < 8; b++) { const a = b / 8 * Math.PI * 2; mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.03, 6), st, grigio, V(Math.cos(a) * 0.17, 0.48, Math.sin(a) * 0.17)); }
-    [-1, 1].forEach(s => { const m = mesh(new THREE.TorusGeometry(0.05, 0.012, 6, 16, Math.PI), dk, grigio, V(s * 0.21, 0.3, 0)); m.rotation.y = Math.PI / 2; }); }
-  const grigioH = glow(0x7dff4a, scene, 1.9);
+  // v10: niente più fusto grigio (nota sulla v9): un contatore di radiazioni analogico sale dal basso dello schermo (è attaccato
+  //      alla camera) e la lancetta va da 0 al confine fra LOW e MEDIUM su «circa il 5%»
+  const cont = creaContatore(); C.camera.add(cont.g); cont.g.scale.setScalar(0.5); cont.g.rotation.set(0.06, 0, 0);
 
   // ---------------- B10 (b11): casa, linea elettrica dalla centrale, omino sulla porta, bilancia, mattone
   // v3: casa a due piani, più grande e molto più a destra; il pavimento sta sopra il punto più alto del prato sotto la casa
@@ -136,7 +133,7 @@ export function creaMondo9() {
   bil.g.position.set(BX, suolo(BX, BZ), BZ); bil.g.rotation.y = 0.12; scene.add(bil.g);   // v6: dritta sul prato in piano
   scene.updateMatrixWorld(true);
   const piattoW = bil.fondo.clone().applyMatrix4(bil.g.matrixWorld);
-  const brickM = std(0xc8553a, { roughness: 0.85, emissive: 0xffb070, emissiveIntensity: 0.18 });   // v7: appena luminoso
+  const brickM = std(0xc8553a, { roughness: 0.85, emissive: 0xffb070, emissiveIntensity: 0.07 });   // v7: appena luminoso
   const mattone = new THREE.Group(); scene.add(mattone);
   mesh(new RoundedBoxGeometry(0.46, 0.15, 0.22, 4, 0.02), brickM, mattone);
   mesh(new RoundedBoxGeometry(0.22, 0.02, 0.09, 2, 0.008), std(0x9a3a26, { roughness: 0.9 }), mattone, V(0, 0.07, 0));
@@ -227,8 +224,11 @@ export function creaMondo9() {
       const y = lerp(top.y + 2.4, top.y - fondo, u * u);
       r.o.position.set(top.x, y, top.z); r.o.rotation.set(r.rot.x + r.spin.x * (1 - u) * 0.6, r.rot.y + r.spin.y * (1 - u) * 0.6, r.rot.z + r.spin.z * (1 - u) * 0.6);
     });
-    { const a = backOut(ramp(t, GRIGIO, GRIGIO + 0.4)); grigio.visible = vis17 && a > 0.001; grigio.scale.setScalar(Math.max(0.001, a));
-      grigioH.position.copy(grigio.position).add(V(0, 0.25, -0.45)); /* alone tutto dietro: niente macchie sul fusto */ grigioH.material.opacity = grigio.visible ? 0.8 * smooth(ramp(t, GRIGIO + 0.2, GRIGIO + 0.6)) * (0.85 + 0.15 * Math.sin(tn * 5)) : 0; grigioH.scale.setScalar(1.5 * (1 + 0.08 * Math.sin(tn * 4))); }
+    { const su = backOut(ramp(t, CONTATORE[0], CONTATORE[0] + 0.55), 1.2) * (1 - smooth(ramp(t, ...CONTATORE_VIA)));
+      cont.g.visible = su > 0.001 && t > CONTATORE[0] && t < CONTATORE_VIA[1];
+      cont.g.position.set(0.02, lerp(-1.3, -0.26, su), -3);   // davanti alla parte bassa del fusto, come se lo misurasse
+      const v = (1 / 3) * smooth(ramp(t, ...AGO)) + 0.012 * Math.sin(tn * 11) * smooth(ramp(t, AGO[0], AGO[1] - 0.3));   // lancetta con un leggero tremolio
+      cont.ago(v); }
     // B10 (b11): casa trasparente con le luci accese, elettricità lungo i cavi, mattone e pezzetto sulla bilancia
     casa.facciata(1 - 0.88 * smooth(ramp(t, ...FACCIATA)));   // v5: più lenta (FACCIATA più lunga)
     const on = smooth(ramp(t, ACCESO[0], ACCESO[0] + 0.3)) * (t < 70 ? 1 : 0);
@@ -240,7 +240,7 @@ export function creaMondo9() {
     bil.display(t > PEZZO[1] ? '5g' : '0g', t > 58.6 ? 1 : 0);
     { const a = backOut(ramp(t, ...MATTONE), 1.4), via = smooth(ramp(t, ...VIA_MATTONE));
       mattone.visible = t > MATTONE[0] && t < VIA_MATTONE[1];
-      mattH.material.opacity = 0.8 * (1 - via) * (0.9 + 0.1 * Math.sin(tn * 3));
+      mattH.material.opacity = 0.38 * (1 - via) * (0.9 + 0.1 * Math.sin(tn * 3));
       mattone.position.set(piattoW.x, lerp(MATT_Y + 4.5, MATT_Y, a) + 0.03 * Math.sin(tn * 2.2) * a + via * 4, piattoW.z); mattone.rotation.set(0.12, -0.35 + 0.05 * Math.sin(tn * 1.3), 0.04);
       // il pezzetto: si stacca da sotto il mattone, brilla, scende piano e si posa sul piatto
       const u = smooth(ramp(t, ...PEZZO));

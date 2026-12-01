@@ -6,6 +6,7 @@
 //   creaOmino(o)                     l'omino della puntata 7 (adulto giocattolo, maglietta arancione); o.casco: casco giallo da cantiere
 //   guanto(), tuta(), filtro(), rottame(k)   rifiuti di basso e medio livello (B17)
 import { THREE, V, std, basic, mesh, hash, glow, setSeed, rnd, smooth, clamp01 } from '/comune/base.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 export function trifoglio(R = 0.2, depth = 0.05, morbido = true) {
   const shapes = [], disc = new THREE.Shape(); disc.absarc(0, 0, R, 0, Math.PI * 2, false); shapes.push(disc);
@@ -140,7 +141,7 @@ export function creaColata(fusto, seed = 1) {
     const filo = mesh(new THREE.LatheGeometry(prof, 16), M, h, V(0, 0.99, R)); filo.scale.set(0.8, L, 0.55);
     const goccia = mesh(new THREE.SphereGeometry(0.016, 16, 12), M, h); goccia.scale.set(1, 1.25, 0.85);
     const cade = mesh(new THREE.SphereGeometry(0.011, 12, 10), M, h); cade.scale.set(1, 1.4, 1);
-    return { h, filo, goccia, cade, L, ph: rnd(), per: 4.2 + rnd() * 2.2, a };
+    return { h, filo, goccia, cade, L, ph: rnd(), per: 13 + rnd() * 5, a };   // v10: molto più lente (liquido denso)
   });
   const glowG = glow(0x6cff40, g, 1.4); glowG.position.set(0, 0.25, 0.5);
   function aggiorna(tn, s = 1) {
@@ -148,13 +149,13 @@ export function creaColata(fusto, seed = 1) {
       const u = ((tn / c.per) + c.ph) % 1, grow = 0.6 + 0.4 * smooth(clamp01(u / 0.7));
       const L = c.L * grow; c.filo.scale.y = L;
       // la goccia in fondo si gonfia, poi si stacca (u > 0,78) e cade fino a terra
-      const sw = 1 + 0.35 * smooth(clamp01((u - 0.4) / 0.38));
-      c.goccia.position.set(0, 0.99 - L - 0.008, R); c.goccia.scale.set(sw, sw * (1.2 + 0.4 * smooth(clamp01((u - 0.6) / 0.18))), sw * 0.85);
-      c.goccia.visible = u < 0.78 || u > 0.9;
-      const f = clamp01((u - 0.78) / 0.14);
-      c.cade.visible = u > 0.78 && u < 0.92; c.cade.position.set(0, (0.99 - L - 0.03) * (1 - f * f), R + 0.04 + f * 0.08);
+      const sw = 1 + 0.35 * smooth(clamp01((u - 0.4) / 0.46));
+      c.goccia.position.set(0, 0.99 - L - 0.008, R); c.goccia.scale.set(sw, sw * (1.2 + 0.8 * smooth(clamp01((u - 0.6) / 0.26))), sw * 0.85);
+      c.goccia.visible = u < 0.86 || u > 0.92;
+      const f = clamp01((u - 0.86) / 0.06);
+      c.cade.visible = u > 0.86 && u < 0.92; c.cade.position.set(0, (0.99 - L - 0.03) * (1 - f * f), R + 0.04 + f * 0.08);
     });
-    bolle.forEach(b => { const q = (tn * 0.25 + b.userData.ph) % 1; b.scale.setScalar(Math.max(0.01, Math.sin(q * Math.PI) * (q < 0.92 ? 1 : 0)) * (0.6 + b.userData.ph)); });
+    bolle.forEach(b => { const q = (tn * 0.08 + b.userData.ph) % 1; b.scale.setScalar(Math.max(0.01, Math.sin(q * Math.PI) * (q < 0.92 ? 1 : 0)) * (0.6 + b.userData.ph)); });
     pozza.scale.set(1 + 0.015 * Math.sin(tn * 0.35), 1 + 0.015 * Math.sin(tn * 0.3 + 1), 0.8);
     M.emissiveIntensity = 0.55 * (0.94 + 0.06 * Math.sin(tn * 1.5)); glowG.material.opacity = 0.22 * s;
   }
@@ -335,4 +336,44 @@ export function zoomUnico(t0, t1, keys) {
   const P = new THREE.CatmullRomCurve3(keys.map(k => V(k[0], k[1], k[2]))), G = new THREE.CatmullRomCurve3(keys.map(k => V(k[3], k[4], k[5]))), a = 0.35;
   const e = u => u < a ? u * u / (2 * a * (1 - a / 2)) : (u - a / 2) / (1 - a / 2);
   return t => { const u = e(Math.min(1, Math.max(0, (t - t0) / (t1 - t0)))), p = P.getPointAt(u), g = G.getPointAt(u); return [p.x, p.y, p.z, g.x, g.y, g.z]; };
+}
+
+// ---------------- v10: contatore di radiazioni analogico (B9), largo circa 1: cassa gialla e nera con la maniglia, quadrante bianco
+//   con l'arco diviso in tre fasce LOW (verde), MEDIUM (gialla), HIGH (rossa), tacche, lancetta con il perno, vetro, due manopole.
+//   Scritte LOW / MEDIUM / HIGH chieste dall'autore. → { g, ago(v) } con v da 0 (inizio scala) a 1 (fondo scala)
+export function creaContatore() {
+  const g = new THREE.Group(), cassaM = std(0xf2c230, { roughness: 0.45 }), neroM = std(0x23262e, { roughness: 0.5 }), metM = std(0xc8d0da, { metalness: 0.7, roughness: 0.3 });
+  mesh(new RoundedBoxGeometry(1.0, 0.82, 0.3, 5, 0.08), cassaM, g, V(0, 0, 0));
+  mesh(new RoundedBoxGeometry(0.88, 0.62, 0.04, 4, 0.03), neroM, g, V(0, 0.06, 0.145));   // cornice del quadrante
+  // maniglia: tubo ad arco con i due attacchi
+  const man = new THREE.CatmullRomCurve3([V(-0.34, 0.41, 0), V(-0.3, 0.58, 0), V(0, 0.64, 0), V(0.3, 0.58, 0), V(0.34, 0.41, 0)]);
+  mesh(new THREE.TubeGeometry(man, 40, 0.035, 12), neroM, g);
+  [-0.34, 0.34].forEach(x => mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.05, 16), neroM, g, V(x, 0.42, 0)));
+  // quadrante (canvas): arco a tre fasce, tacche, scritte
+  const c = document.createElement('canvas'); c.width = 800; c.height = 560; const k = c.getContext('2d');
+  k.fillStyle = '#f7f5ee'; k.fillRect(0, 0, 800, 560);
+  const CX = 400, CY = 500, R = 300, A0 = Math.PI * (1 + 0.2), A1 = Math.PI * (2 - 0.2);   // arco da sinistra a destra
+  [['#3fbf5a', 0, 1 / 3], ['#f2c230', 1 / 3, 2 / 3], ['#e2483a', 2 / 3, 1]].forEach(([col, a, b]) => { k.strokeStyle = col; k.lineWidth = 46; k.beginPath(); k.arc(CX, CY, R, A0 + (A1 - A0) * a, A0 + (A1 - A0) * b); k.stroke(); });
+  k.strokeStyle = '#23262e'; k.lineWidth = 4; k.beginPath(); k.arc(CX, CY, R - 30, A0, A1); k.stroke();
+  for (let i = 0; i <= 30; i++) { const a = A0 + (A1 - A0) * i / 30, l = i % 5 ? 18 : 34; k.lineWidth = i % 5 ? 3 : 6;
+    k.beginPath(); k.moveTo(CX + Math.cos(a) * (R - 30), CY + Math.sin(a) * (R - 30)); k.lineTo(CX + Math.cos(a) * (R - 30 - l), CY + Math.sin(a) * (R - 30 - l)); k.stroke(); }
+  // scritte fuori dall'arco, lungo la curva (dentro si accavallavano con le tacche)
+  k.fillStyle = '#23262e'; k.font = '700 54px Poppins'; k.textAlign = 'center'; k.textBaseline = 'middle';
+  [['LOW', 1 / 6], ['MEDIUM', 1 / 2], ['HIGH', 5 / 6]].forEach(([s, v]) => { const a = A0 + (A1 - A0) * v, r = R + 62; k.save(); k.translate(CX + Math.cos(a) * r, CY + Math.sin(a) * r); k.rotate(a + Math.PI / 2); k.fillText(s, 0, 0); k.restore(); });
+  const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
+  mesh(new THREE.PlaneGeometry(0.8, 0.56), new THREE.MeshStandardMaterial({ map: tx, roughness: 0.6 }), g, V(0, 0.06, 0.168));
+  // lancetta: perno al centro dell'arco (in basso nel quadrante), lunga quasi fino alle fasce
+  const PY = 0.06 - 0.28 + (560 - 500) / 560 * 0.56, perno = new THREE.Group(); perno.position.set(0, PY, 0.18); g.add(perno);
+  const ago = mesh(new THREE.BoxGeometry(0.014, 0.27, 0.006), std(0xd0302a, { roughness: 0.4 }), perno, V(0, 0.135, 0));
+  mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.02, 20), neroM, perno, V(0, 0, 0.005)).rotation.x = Math.PI / 2;
+  // vetro
+  const vetro = mesh(new THREE.PlaneGeometry(0.8, 0.56), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.12, roughness: 0.05, clearcoat: 1, depthWrite: false }), g, V(0, 0.06, 0.2)); vetro.renderOrder = 3;
+  // fascia sotto il quadrante con due manopole e una spia
+  [-0.3, 0.3].forEach(x => { const m = mesh(new THREE.CylinderGeometry(0.055, 0.06, 0.05, 24), neroM, g, V(x, -0.32, 0.16)); m.rotation.x = Math.PI / 2;
+    mesh(new THREE.BoxGeometry(0.012, 0.07, 0.01), metM, g, V(x, -0.32, 0.19)); });
+  mesh(new THREE.SphereGeometry(0.03, 16, 12), new THREE.MeshStandardMaterial({ color: 0x7dff4a, emissive: 0x3fd42a, emissiveIntensity: 0.8 }), g, V(0, -0.32, 0.16));
+  const ANG = (Math.PI * 0.6);   // l'arco va da −54° a +54° rispetto alla verticale
+  function setAgo(v) { perno.rotation.z = ANG / 2 - ANG * v; }
+  setAgo(0);
+  return { g, ago: setAgo };
 }
