@@ -139,19 +139,20 @@ export function creaColata(fusto, seed = 1) {
     // filo affusolato (profilo tornito: largo in alto, sottile in mezzo), schiacciato contro il fianco
     const prof = [[0.001, 0], [0.032, -0.01], [0.026, -0.3], [0.02, -0.7], [0.017, -1], [0.001, -1.0]].map(([r, y]) => new THREE.Vector2(r, y));
     const filo = mesh(new THREE.LatheGeometry(prof, 16), M, h, V(0, 0.99, R)); filo.scale.set(0.8, L, 0.55);
-    const goccia = mesh(new THREE.SphereGeometry(0.016, 16, 12), M, h); goccia.scale.set(1, 1.25, 0.85);
-    const cade = mesh(new THREE.SphereGeometry(0.011, 12, 10), M, h); cade.scale.set(1, 1.4, 1);
+    const goccia = mesh(new THREE.SphereGeometry(0.012, 16, 12), M, h); goccia.scale.set(1, 1.25, 0.85);
+    const cade = mesh(new THREE.SphereGeometry(0.008, 12, 10), M, h); cade.scale.set(1, 1.4, 1);
     return { h, filo, goccia, cade, L, ph: rnd(), per: 13 + rnd() * 5, a };   // v10: molto più lente (liquido denso)
   });
   const glowG = glow(0x6cff40, g, 1.4); glowG.position.set(0, 0.25, 0.5);
   function aggiorna(tn, s = 1) {
     col.forEach(c => {
-      const u = ((tn / c.per) + c.ph) % 1, grow = 0.6 + 0.4 * smooth(clamp01(u / 0.7));
-      const L = c.L * grow; c.filo.scale.y = L;
-      // la goccia in fondo si gonfia, poi si stacca (u > 0,78) e cade fino a terra
-      const sw = 1 + 0.35 * smooth(clamp01((u - 0.4) / 0.46));
-      c.goccia.position.set(0, 0.99 - L - 0.008, R); c.goccia.scale.set(sw, sw * (1.2 + 0.8 * smooth(clamp01((u - 0.6) / 0.26))), sw * 0.85);
-      c.goccia.visible = u < 0.86 || u > 0.92;
+      // v12: la colata ha lunghezza fissa (prima ricresceva e a ogni ciclo si accorciava di colpo); la goccia in punta nasce
+      //      piccola, si gonfia piano, si allunga, si stacca (u 0,86) e cade; poi rinasce da zero (niente goccia che ricompare grande)
+      const u = ((tn / c.per) + c.ph) % 1, L = c.L; c.filo.scale.y = L;
+      const sw = u < 0.86 ? 0.35 + 0.65 * smooth(u / 0.86) : u > 0.92 ? 0.35 * (u - 0.92) / 0.08 : 0;
+      const al = u < 0.86 ? 1.15 + 0.5 * smooth(clamp01((u - 0.6) / 0.26)) : 1.15;
+      c.goccia.position.set(0, 0.99 - L - 0.006 * al, R); c.goccia.scale.set(Math.max(0.01, sw), Math.max(0.01, sw * al), Math.max(0.01, sw * 0.85));
+      c.goccia.visible = sw > 0.02;
       const f = clamp01((u - 0.86) / 0.06);
       c.cade.visible = u > 0.86 && u < 0.92; c.cade.position.set(0, (0.99 - L - 0.03) * (1 - f * f), R + 0.04 + f * 0.08);
     });

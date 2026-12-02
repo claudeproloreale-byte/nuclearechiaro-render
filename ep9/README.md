@@ -2,9 +2,10 @@
 
 **Scaletta di riferimento: nell'app di produzione** (https://claude.ai/artifact/LKLS4NqcETV4Hw6c2gwk4S, `scalette/p9`; versioni in `versioni/p9-v<k>`). Come si lavora: `piano app/app.md` nel progetto. Note su dati e fonti: `nuclearechiaro video 9/scaletta.md` nel progetto.
 
-**Stato:** v11 (02/12/2026), 85,9 s, 540×960, senza audio (labiale simulato), sui tempi della scaletta (versione 49 di `scalette/p9`, 14 blocchi). In revisione nell'app.
+**Stato:** v12 (02/12/2026), 85,9 s, 540×960, senza audio (labiale simulato), sui tempi della scaletta (versione 49 di `scalette/p9`, 14 blocchi). In revisione nell'app.
 - **v2 (8 note dell'autore sulla v1):** B1 fusto arrugginito con etichetta curva, liquido lucido che cola a gocce, altri due fusti dietro; piscina: mascotte più in alto (36–45,8); B9 inquadratura vicina e quasi orizzontale, guanti di nitrile e tute nuove, aloni dietro i fusti; B10 rifatta: casa collegata alla centrale (traliccio, palo con il trasformatore), facciata trasparente con luci/TV/lavatrice, omino sulla porta, mattone dal cielo e pezzetto sulla bilancia «5g»; B11 su «spente» luci e vapore spenti e cartello «CHIUSO»; B12 lampo, sparisce la centrale, 13 piscine olimpiche lunghe verso il fondo con il bagnante stupito; B13 piscine via, lampo, centrale accesa; icona finale più grande con il busto di una persona.
 - **v3 (9 note dell'autore sulla v2):** colate e bolle della B1 molto più lente; B2 senza zoom indietro (dai fusti dritti al nocciolo); tolto il bagliore dietro la pastiglia (macchia chiara); tolti i nuclei N1 e N3 (il frammento piccolo va dritto); bagliori della torta ridotti; B9 con un solo fusto grande, guanti più piccoli, tute 3D; B10 casa a due piani molto più a destra (x 11,6), porta che si apre verso dentro, zoccolo di pietra che non tocca il prato, bilancia da negozio grande sul prato con il piatto curvo e il display grande, senza sgabello; piscine riprese da più lontano; icona finale più grande con il busto piatto e gli organi (trachea, polmoni, cuore).
+- **v12 (ultima nota sulla v11):** B1: gocce più piccole; colate di lunghezza fissa (prima ricrescevano e a ogni ciclo si accorciavano di colpo); la goccia rinasce piccola dopo essersi staccata.
 - **v11 (2 note sulla v10):** anche il fusto dietro a sinistra della B1 gocciola piano (`colata2` a 0,4× del tempo); contatore con la cassa arancione e la spia rossa.
 - **v10 (4 note sulla v9 + B9 «circa il 5%»):** gocciolio della B1 circa tre volte più lento (liquido denso); B9 senza fusto grigio: contatore di radiazioni analogico (`creaContatore` in `oggetti.js`, attaccato alla camera) che sale dal basso a 50,4 e la cui lancetta va al confine LOW/MEDIUM su «circa il 5%» (52,1–53,1), riscende a 53,7–54,2; aura del mattone più leggera; mascotte (prova) all'altezza del tasto «Segui» e −15% dopo la prima battuta, senza più il rialzo nella piscina.
 - **v9 (2 note sulla v8):** «U» spostata dove indicato dall'autore (più in basso e a destra, al centro della parte blu: con la torta inclinata il punto d'incontro degli spicchi sembra in alto); B1: camera `CAM_B1` con i fusti al centro e a metà altezza.
@@ -40,10 +41,10 @@ Prova: `PAGE='ep9.html?w=540&h=960' VW=540 VH=960 node render.js still 1,16,40,5
 Video a metà risoluzione (due processi): `seg 0 1289 a.mp4` e `seg 1289 2577 b.mp4`.
 
 ## Codice: dove si trova (30/11/2026)
-Il ramo `ep9` **non è su GitHub**: le sessioni che hanno fatto v1–v11 non avevano l'accesso in scrittura al repository. Il codice completo è nel progetto, in `nuclearechiaro video 9/codice/video/` (stessa struttura del repository: `ep9.html`, `ep9.js`, `tempi.js`, `mascotte9.js`, `render.js`, `package.json`, `scene/*.js`), aggiornato alla v11.
+Il ramo `ep9` **non è su GitHub**: le sessioni che hanno fatto v1–v12 non avevano l'accesso in scrittura al repository. Il codice completo è nel progetto, in `nuclearechiaro video 9/codice/video/` (stessa struttura del repository: `ep9.html`, `ep9.js`, `tempi.js`, `mascotte9.js`, `render.js`, `package.json`, `scene/*.js`), aggiornato alla v12.
 Per rimetterlo in piedi in una chat nuova (con il repository `claudeproloreale-byte/nuclearechiaro-render` aggiunto alle fonti della sessione):
 1. `git checkout ep8 && git checkout -b ep9` (il ramo `ep8` contiene già `comune/`, la libreria condivisa usata dalla puntata 9);
 2. creare `ep9/video/` e `ep9/video/scene/` e copiarci i file del progetto (`project_read` di ciascuno);
 3. copiare i font: `cp -r ep8/video/fonts ep9/video/`; poi `cd ep9/video && npm install`;
 4. copiare anche questo README in `ep9/README.md`; poi commit e push del ramo `ep9`.
-Controllo: `PAGE='ep9.html?w=540&h=960' VW=540 VH=960 node render.js still 1,40,61` deve dare gli stessi fotogrammi della v11 nell'app (`versioni/p9-v11`).
+Controllo: `PAGE='ep9.html?w=540&h=960' VW=540 VH=960 node render.js still 1,40,61` deve dare gli stessi fotogrammi della v12 nell'app (`versioni/p9-v12`).
