@@ -16,7 +16,7 @@ FPS = 30
 PH = json.load(open('phrases_raw.json'))
 TESTO = [
   "Scommetto che le scorie nucleari te le immagini così",                                                   # 0  B1
-  "E invece no", "I rifiuti di alto livello, cioè i più radioattivi, sono solidi",                          # 1, 2  B2
+  "E invece no", "I rifiuti di alto livello, i più radioattivi, sono solidi",                          # 1, 2  B2
   "sono le pastiglie di uranio, dopo qualche anno passato nel reattore",                                    # 3
   "Ma cosa è cambiato là dentro, in quegli anni",                                                           # 4  B3
   "Ogni fissione spacca un uranio in due frammenti. E quei frammenti restano lì, intrappolati nella pastiglia",  # 5  B4

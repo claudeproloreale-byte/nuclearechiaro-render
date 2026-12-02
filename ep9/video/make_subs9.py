@@ -4,7 +4,7 @@
 import json, re
 PH = json.load(open('../audio/phrases.json')); RAW = json.load(open('../audio/phrases_raw.json'))
 TXT = [["Scommetto che", "le scorie nucleari", "te le immagini così"],            # B1 senza i punti esclamativi (richiesta dell'autore)
-       ["E invece no."], ["I rifiuti di", "alto livello,", "cioè i più", "radioattivi,", "sono solidi:"],
+       ["E invece no."], ["I rifiuti di", "alto livello,", "i più radioattivi,", "sono solidi:"],
        ["sono le pastiglie", "di uranio,", "dopo qualche anno", "passato nel reattore."],
        ["Ma cosa è cambiato", "là dentro,", "in quegli anni?"],
        ["Ogni fissione", "spacca un uranio", "in due frammenti.", "E quei frammenti", "restano lì,", "intrappolati", "nella pastiglia."],
