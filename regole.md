@@ -17,6 +17,7 @@ Versione corta e operativa. Identità, piano editoriale, pubblicazione e storia 
 ## Mascotte
 - Sfera azzurra `#58b0ff` satinata, occhi bianchi opachi, sopracciglia a capsula, guance rosa, bocca bordeaux con lingua; mani staccate; niente gambe; niente riflessi forti sul viso. Occhiolino quasi mai.
 - In apertura grande al centro per circa 1 s (saluto), poi in mezzo secondo piccola "in angolo" (in basso a destra, sopra i sottotitoli, a sinistra dei pulsanti). Labiale sempre attivo, gesti ridotti.
+- **Standard dalla puntata 9 (02/12/2026):** finita la prima battuta (circa 3,0–3,7 s) la mascotte scende all'altezza del tasto «Segui» (circa 87% dell'altezza) e si rimpicciolisce del 15%: `angoloBasso(CORNER, t, 3.0, 3.7)` in `comune/mascotte.js`. Così non serve più alzarla quando la scena ha qualcosa in basso; l'ultimo gesto (indica i commenti) resta com'è.
 - Il saluto si decide puntata per puntata: nella puntata 5 l'autore l'ha tolto, il video parte dallo zoom nella centrale e la mascotte compare già nell'angolo.
 - Sull'ultima frase ("fammela nei commenti") indica a destra, verso i commenti.
 
@@ -41,6 +42,11 @@ Versione corta e operativa. Identità, piano editoriale, pubblicazione e storia 
 - Archivio completo su GitHub (`Post N/`) solo a puntata finita; durante il lavoro il codice sta nel repository di rendering.
 
 ## Audio
-- Voce dell'autore (anche versione Adobe Podcast), tono mai ritoccato; pause dentro una battuta come registrate (0,7 s al massimo); fra una battuta e l'altra una piccola pausa di circa 1 s (richiesta dell'autore del 26/11/2026: senza, il video è troppo denso), più lunga dove l'animazione ne ha bisogno.
-- Musica kalimba originale, 100 bpm, do maggiore, a −5 dB ovunque. Un effetto discreto per evento visivo.
-- Mix finale circa −14,5 LUFS, picco −1,3 dBFS.
+- Voce dell'autore (anche versione Adobe Podcast), tono mai ritoccato; pause dentro una battuta come registrate (0,7 s al massimo); fra una battuta e l'altra una pausa di **0,85 s** (`PB` in `voice_epN.py`; era circa 1 s dal 26/11/2026, portata a 0,85 s nella puntata 8 e confermata nella 9), più lunga dove l'animazione ne ha bisogno.
+- **Stile della voce dalla puntata 9:** più veloce (circa 4,9 sillabe al secondo contro 4,7) e meno enfatica; volume della registrazione come la puntata 8 (circa −21 LUFS prima del mix).
+- Niente riverbero né code d'ambiente sulla voce (richiesta dell'autore del 27/11/2026, puntata 7). Se una pausa suona vuota si interviene sulla musica, non sulla voce.
+- Sorgente della voce: il file originale dell'autore (MP3 o WAV) quando c'è, non la conversione WebM dell'app.
+- Musica kalimba originale, 100 bpm, do maggiore. **Dalla puntata 9 quasi impercettibile:** in `mix_N.py` `MUSICA = -16.0` dB sopra i livelli base (prima 0); `SENZA_MUSICA = False` (provata anche senza, l'autore preferisce un filo di musica). Un effetto discreto per evento visivo.
+- Mix finale **−16 LUFS** (dalla puntata 9, scelta dell'autore: un po' più basso delle puntate 5–8, che erano a −14,5), picco circa −5 dBFS dopo il limiter (`G = db(-16.0 - L)` in `mix_N.py`).
+- Punto di partenza per una nuova puntata: `ep9/audio/` (`voice_ep9.py`, `music9.py`, `mix9.py`) e `ep9/video/mascotte9.js`; i valori del nuovo standard sono già lì.
+- Da verificare con le statistiche: l'autore ha reso standard questi parametri il 02/12/2026, dopo la pubblicazione della puntata 9; i confronti con le puntate 7–8 (visualizzazioni, tempo medio di visione, completamento) vanno in `nuclearechiaro/strategia_contenuti.md`.
