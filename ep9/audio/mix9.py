@@ -19,7 +19,8 @@ def w(tau):
         if tau <= o1: return n0 + (n1 - n0) * (tau - o0) / (o1 - o0)
     return W[-1][1]
 TF = w(84.4)
-mg = db(-5.0) * db(-12.5) * db(-5.0 * env) * db(4.5 * np.clip((t - (TF - 0.6)) / 0.5, 0, 1))
+MUSICA = -16.0   # 02/12/2026, prova dell'autore solo per questa puntata: musica quasi impercettibile (prima 0)
+mg = db(MUSICA) * db(-5.0) * db(-12.5) * db(-5.0 * env) * db(4.5 * np.clip((t - (TF - 0.6)) / 0.5, 0, 1))
 M = m * mg[:, None]; S = s * db(-3.5); V = np.stack([v, v], 1)
 sf.write('mix_pre.wav', M + S + V, sr, subtype='FLOAT')
 out = subprocess.run(['ffmpeg', '-i', 'mix_pre.wav', '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
