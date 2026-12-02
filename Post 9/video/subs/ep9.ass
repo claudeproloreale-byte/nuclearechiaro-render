@@ -1,0 +1,108 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Poppins,112,&H00FFFFFF,&H00FFFFFF,&H004A1C0C,&H804A1C0C,-1,0,0,0,100,100,0,0,1,9,3,5,40,40,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.45,0:00:01.05,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Scommetto che
+Dialogue: 0,0:00:01.05,0:00:01.85,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}le scorie nucleari
+Dialogue: 0,0:00:01.85,0:00:02.98,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}te le immagini così
+Dialogue: 0,0:00:03.28,0:00:04.05,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}E invece no
+Dialogue: 0,0:00:04.34,0:00:05.09,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}I rifiuti di
+Dialogue: 0,0:00:05.09,0:00:05.84,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}alto livello
+Dialogue: 0,0:00:05.84,0:00:06.84,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}i più radioattivi
+Dialogue: 0,0:00:06.84,0:00:07.84,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}sono solidi
+Dialogue: 0,0:00:07.99,0:00:08.69,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}sono le pastiglie
+Dialogue: 0,0:00:08.69,0:00:09.12,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}di uranio
+Dialogue: 0,0:00:09.12,0:00:09.82,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}dopo qualche anno
+Dialogue: 0,0:00:09.82,0:00:10.94,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}passato nel reattore
+Dialogue: 0,0:00:11.48,0:00:12.21,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ma cosa è cambiato
+Dialogue: 0,0:00:12.21,0:00:12.62,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}là dentro
+Dialogue: 0,0:00:12.62,0:00:13.54,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}in quegli anni?
+Dialogue: 0,0:00:15.08,0:00:15.78,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ogni fissione
+Dialogue: 0,0:00:15.78,0:00:16.61,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}spacca un uranio
+Dialogue: 0,0:00:16.61,0:00:17.44,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}in due frammenti
+Dialogue: 0,0:00:17.44,0:00:18.27,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}E quei frammenti
+Dialogue: 0,0:00:18.27,0:00:18.84,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}restano lì
+Dialogue: 0,0:00:18.84,0:00:19.49,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}intrappolati
+Dialogue: 0,0:00:19.49,0:00:20.57,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}nella pastiglia
+Dialogue: 0,0:00:21.12,0:00:21.81,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Sono nuclei
+Dialogue: 0,0:00:21.81,0:00:22.40,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}instabili
+Dialogue: 0,0:00:22.40,0:00:23.82,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}e quindi radioattivi
+Dialogue: 0,0:00:26.95,0:00:27.77,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ma attenzione
+Dialogue: 0,0:00:27.77,0:00:28.75,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}quella pastiglia
+Dialogue: 0,0:00:28.75,0:00:29.63,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}usata è ancora
+Dialogue: 0,0:00:29.63,0:00:30.61,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}per circa il 95%
+Dialogue: 0,0:00:30.61,0:00:31.54,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}di uranio
+Dialogue: 0,0:00:31.79,0:00:32.60,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Solo il 4%
+Dialogue: 0,0:00:32.60,0:00:33.66,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}sono frammenti
+Dialogue: 0,0:00:33.66,0:00:34.59,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}e circa l'1%
+Dialogue: 0,0:00:34.59,0:00:35.70,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}è plutonio
+Dialogue: 0,0:00:36.25,0:00:36.93,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Appena uscita
+Dialogue: 0,0:00:36.93,0:00:37.56,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}dal reattore
+Dialogue: 0,0:00:37.56,0:00:38.20,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}è caldissima
+Dialogue: 0,0:00:38.20,0:00:39.44,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}e molto radioattiva
+Dialogue: 0,0:00:39.70,0:00:40.13,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}per questo
+Dialogue: 0,0:00:40.13,0:00:40.56,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}la mettono
+Dialogue: 0,0:00:40.56,0:00:41.42,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}in una piscina
+Dialogue: 0,0:00:41.98,0:00:42.71,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Qualche metro
+Dialogue: 0,0:00:42.71,0:00:43.44,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}d'acqua basta
+Dialogue: 0,0:00:43.44,0:00:43.99,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}a fermare
+Dialogue: 0,0:00:43.99,0:00:45.02,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}la radiazione
+Dialogue: 0,0:00:45.58,0:00:46.74,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Poi ci sono i rifiuti
+Dialogue: 0,0:00:46.74,0:00:47.27,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}di medio
+Dialogue: 0,0:00:47.27,0:00:48.15,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}e basso livello
+Dialogue: 0,0:00:48.15,0:00:49.26,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}guanti, tute, filtri
+Dialogue: 0,0:00:49.26,0:00:50.23,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}pezzi di impianti
+Dialogue: 0,0:00:50.23,0:00:51.06,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}smontati
+Dialogue: 0,0:00:51.12,0:00:51.97,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Sono quasi tutto
+Dialogue: 0,0:00:51.97,0:00:52.50,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}il volume
+Dialogue: 0,0:00:52.50,0:00:53.17,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}delle scorie
+Dialogue: 0,0:00:53.17,0:00:53.88,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ma solo il 5%
+Dialogue: 0,0:00:53.88,0:00:55.16,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}della radioattività
+Dialogue: 0,0:00:55.71,0:00:56.11,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ma quante
+Dialogue: 0,0:00:56.11,0:00:56.72,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}se ne producono
+Dialogue: 0,0:00:56.72,0:00:57.47,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}in totale?
+Dialogue: 0,0:00:57.78,0:00:58.25,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Se tutta
+Dialogue: 0,0:00:58.25,0:00:58.93,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}l'elettricità
+Dialogue: 0,0:00:58.93,0:00:59.53,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}che consumi
+Dialogue: 0,0:00:59.53,0:01:00.09,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}in un anno
+Dialogue: 0,0:01:00.09,0:01:01.07,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}venisse dal nucleare
+Dialogue: 0,0:01:01.07,0:01:01.97,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}produrresti scorie
+Dialogue: 0,0:01:01.97,0:01:02.57,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}grandi come
+Dialogue: 0,0:01:02.57,0:01:03.42,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}un mattone
+Dialogue: 0,0:01:03.80,0:01:04.55,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}E quelle molto
+Dialogue: 0,0:01:04.55,0:01:05.16,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}radioattive
+Dialogue: 0,0:01:05.16,0:01:05.77,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}peserebbero
+Dialogue: 0,0:01:05.77,0:01:06.81,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}circa 5 grammi
+Dialogue: 0,0:01:07.05,0:01:07.55,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}come un foglio
+Dialogue: 0,0:01:07.55,0:01:08.17,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}di carta
+Dialogue: 0,0:01:08.73,0:01:09.58,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}E in Italia?
+Dialogue: 0,0:01:09.98,0:01:10.74,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Le centrali
+Dialogue: 0,0:01:10.74,0:01:11.49,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}sono spente
+Dialogue: 0,0:01:11.49,0:01:12.57,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}da più di 35 anni
+Dialogue: 0,0:01:12.57,0:01:13.43,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ma di rifiuti
+Dialogue: 0,0:01:13.43,0:01:14.18,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}radioattivi
+Dialogue: 0,0:01:14.18,0:01:15.42,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ne produciamo ancora
+Dialogue: 0,0:01:15.42,0:01:16.23,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}con ospedali
+Dialogue: 0,0:01:16.23,0:01:17.72,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}industria e ricerca
+Dialogue: 0,0:01:18.27,0:01:19.40,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}In tutto ne abbiamo
+Dialogue: 0,0:01:19.40,0:01:20.18,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}circa 34.000
+Dialogue: 0,0:01:20.18,0:01:21.16,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}metri cubi
+Dialogue: 0,0:01:21.28,0:01:22.14,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}più o meno come
+Dialogue: 0,0:01:22.14,0:01:23.53,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}13 piscine olimpiche
+Dialogue: 0,0:01:24.09,0:01:24.89,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ma quanto sono
+Dialogue: 0,0:01:24.89,0:01:25.51,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}pericolose
+Dialogue: 0,0:01:25.51,0:01:26.39,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}e perché?
+Dialogue: 0,0:01:26.78,0:01:27.21,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Lo vediamo
+Dialogue: 0,0:01:27.21,0:01:27.78,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}nella prossima
+Dialogue: 0,0:01:27.78,0:01:28.41,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}puntata
+Dialogue: 0,0:01:28.95,0:01:30.14,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Hai qualche domanda?
+Dialogue: 0,0:01:30.27,0:01:31.69,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Fammela nei commenti!
