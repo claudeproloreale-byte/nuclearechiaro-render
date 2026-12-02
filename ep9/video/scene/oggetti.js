@@ -342,7 +342,7 @@ export function zoomUnico(t0, t1, keys) {
 //   con l'arco diviso in tre fasce LOW (verde), MEDIUM (gialla), HIGH (rossa), tacche, lancetta con il perno, vetro, due manopole.
 //   Scritte LOW / MEDIUM / HIGH chieste dall'autore. → { g, ago(v) } con v da 0 (inizio scala) a 1 (fondo scala)
 export function creaContatore() {
-  const g = new THREE.Group(), cassaM = std(0xf2c230, { roughness: 0.45 }), neroM = std(0x23262e, { roughness: 0.5 }), metM = std(0xc8d0da, { metalness: 0.7, roughness: 0.3 });
+  const g = new THREE.Group(), cassaM = std(0xe0662a, { roughness: 0.45 })   /* v11: arancione (non giallo né verde) */, neroM = std(0x23262e, { roughness: 0.5 }), metM = std(0xc8d0da, { metalness: 0.7, roughness: 0.3 });
   mesh(new RoundedBoxGeometry(1.0, 0.82, 0.3, 5, 0.08), cassaM, g, V(0, 0, 0));
   mesh(new RoundedBoxGeometry(0.88, 0.62, 0.04, 4, 0.03), neroM, g, V(0, 0.06, 0.145));   // cornice del quadrante
   // maniglia: tubo ad arco con i due attacchi
@@ -371,7 +371,7 @@ export function creaContatore() {
   // fascia sotto il quadrante con due manopole e una spia
   [-0.3, 0.3].forEach(x => { const m = mesh(new THREE.CylinderGeometry(0.055, 0.06, 0.05, 24), neroM, g, V(x, -0.32, 0.16)); m.rotation.x = Math.PI / 2;
     mesh(new THREE.BoxGeometry(0.012, 0.07, 0.01), metM, g, V(x, -0.32, 0.19)); });
-  mesh(new THREE.SphereGeometry(0.03, 16, 12), new THREE.MeshStandardMaterial({ color: 0x7dff4a, emissive: 0x3fd42a, emissiveIntensity: 0.8 }), g, V(0, -0.32, 0.16));
+  mesh(new THREE.SphereGeometry(0.03, 16, 12), new THREE.MeshStandardMaterial({ color: 0xff5a4a, emissive: 0xe0302a, emissiveIntensity: 0.8 }), g, V(0, -0.32, 0.16));
   const ANG = (Math.PI * 0.6);   // l'arco va da −54° a +54° rispetto alla verticale
   function setAgo(v) { perno.rotation.z = ANG / 2 - ANG * v; }
   setAgo(0);

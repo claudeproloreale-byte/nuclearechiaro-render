@@ -210,7 +210,7 @@ export function creaMondo9() {
     // B1: i fusti colano; su «NON» si sgonfiano (si schiacciano e si allargano un attimo) e spariscono
     { const u = ramp(t, T_NON, T_NON + 0.35), sq = Math.sin(Math.min(1, u * 1.6) * Math.PI) * 0.3, k = 1 - smooth(ramp(t, T_NON + 0.15, T_NON + 0.42));
       paura.forEach((f, i) => { const s = (i ? 1.0 : 1.05) * k, d = i * 0.05; f.g.visible = s > 0.002 && t < T_NON + 0.6; f.g.scale.set(s * (1 + sq), s * Math.max(0.05, 1 - ramp(t, T_NON + d, T_NON + d + 0.35) * 0.8), s * (1 + sq)); });
-      if (F1.g.visible) { colata.aggiorna(tn, k); colata2.aggiorna(tn + 0.7, k); } }
+      if (F1.g.visible) { colata.aggiorna(tn, k); colata2.aggiorna(tn * 0.4 + 0.7, k);   /* v11: anche il fusto dietro gocciola piano */ } }
     // B9 (b17): fusti, rifiuti, aloni
     const vis17 = t > FUSTI_IN[0] - 0.1 && t < 56;
     fusti.forEach((f, i) => { const a = backOut(ramp(t, FUSTI_IN[0] + i * 0.18, FUSTI_IN[0] + i * 0.18 + 0.4)); f.g.visible = vis17 && a > 0.001; f.g.scale.setScalar(f.base * Math.max(0.001, a));
