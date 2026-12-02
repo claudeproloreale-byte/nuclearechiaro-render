@@ -1,7 +1,7 @@
 # Copertina della puntata 9: sfondo (fotogramma a 1,3 s del video finale senza sottotitoli: i fusti che colano verde, scena «paura»)
 # + titolo nello stile del canale (righe bianche, ultima gialla, Poppins grassetto con contorno blu scuro e ombra), nella fascia
 # visibile anche nella griglia 3:4 del profilo Instagram (da 240 a 1680 px di altezza). Come make_cover5.py–make_cover7.py.
-# uso: python3 make_cover9.py copertina_sfondo.jpg copertina_ep9.jpg "LE SCORIE" "NUCLEARI" "NON SONO COSÌ"
+# uso: python3 make_cover9.py copertina_sfondo.jpg copertina_ep9.jpg "LE SCORIE" "NUCLEARI"   (titolo scelto dall'autore il 02/12/2026)
 import sys, os
 from PIL import Image, ImageDraw, ImageFont
 src, out, *lines = sys.argv[1:]
