@@ -226,7 +226,7 @@ export function creaMondo9() {
     });
     { const su = backOut(ramp(t, CONTATORE[0], CONTATORE[0] + 0.55), 1.2) * (1 - smooth(ramp(t, ...CONTATORE_VIA)));
       cont.g.visible = su > 0.001 && t > CONTATORE[0] && t < CONTATORE_VIA[1];
-      cont.g.position.set(0.02, lerp(-1.3, -0.26, su), -3);   // davanti alla parte bassa del fusto, come se lo misurasse
+      cont.g.position.set(0.02, lerp(-1.3, -0.16, su), -3);   // davanti alla parte bassa del fusto, come se lo misurasse; v13: più in alto, sopra i sottotitoli
       const v = (1 / 3) * smooth(ramp(t, ...AGO)) + 0.012 * Math.sin(tn * 11) * smooth(ramp(t, AGO[0], AGO[1] - 0.3));   // lancetta con un leggero tremolio
       cont.ago(v); }
     // B10 (b11): casa trasparente con le luci accese, elettricità lungo i cavi, mattone e pezzetto sulla bilancia
