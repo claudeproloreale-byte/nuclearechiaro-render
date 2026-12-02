@@ -19,14 +19,14 @@ def w(tau):
         if tau <= o1: return n0 + (n1 - n0) * (tau - o0) / (o1 - o0)
     return W[-1][1]
 TF = w(84.4)
-MUSICA = -16.0   # STANDARD dal 03/12/2026 (prova dell'autore del 02/12, poi resa regola): musica quasi impercettibile (prima 0)
+MUSICA = -16.0   # STANDARD dal 02/12/2026 (prova dell'autore del 02/12, poi resa regola): musica quasi impercettibile (prima 0)
 SENZA_MUSICA = False  # 02/12/2026: provata anche senza, l'autore preferisce la musica quasi impercettibile
 mg = db(MUSICA) * db(-5.0) * db(-12.5) * db(-5.0 * env) * db(4.5 * np.clip((t - (TF - 0.6)) / 0.5, 0, 1))
 M = m * mg[:, None] * (0.0 if SENZA_MUSICA else 1.0); S = s * db(-3.5); V = np.stack([v, v], 1)
 sf.write('mix_pre.wav', M + S + V, sr, subtype='FLOAT')
 out = subprocess.run(['ffmpeg', '-i', 'mix_pre.wav', '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
 L = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', out)[-1])
-G = db(-16.0 - L)   # STANDARD dal 03/12/2026: l'autore vuole il video un po' più basso delle puntate 5–8 (-14,5): -16 LUFS
+G = db(-16.0 - L)   # STANDARD dal 02/12/2026: l'autore vuole il video un po' più basso delle puntate 5–8 (-14,5): -16 LUFS
 pk = np.abs((M + S + V) * G).max()
 print('LUFS prima %.1f, guadagno %.1f dB, picco della somma %.1f dBFS' % (L, 20 * np.log10(G), 20 * np.log10(pk)))
 sf.write('t_voce.wav', v * G, sr, subtype='PCM_24'); sf.write('t_effetti.wav', S * G, sr, subtype='PCM_24'); sf.write('t_musica.wav', M * G, sr, subtype='PCM_24')
