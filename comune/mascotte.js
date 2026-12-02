@@ -7,9 +7,16 @@
 //   smile (0..1),  browY (sopracciglia: 0,07 normali, oltre 0,12 decise),  wide (occhi più grandi, 1 = normali),
 //   handR: [x, y, z] mano destra, handL: [x, y, z] mano sinistra (facoltativa, se manca resta a riposo),  wave (saluto 0..1),  point (indica a destra 0..1) }
 // Pose della mano: R0 a riposo, WAVE saluto, POINT verso i commenti. CORNER = mascotte "in angolo" [x, y, scala].
-import { THREE, V, ramp, lerp, hash, std, basic, mesh, glowTex } from './base.js';
+import { THREE, V, ramp, lerp, hash, std, basic, mesh, glowTex, smooth } from './base.js';
 
 export const CORNER = [0.82, -0.99, 0.17];
+// Standard dalla puntata 9 (02/12/2026, scelta dell'autore): finita la prima battuta la mascotte scende all'altezza del tasto «Segui»
+// (circa 87% dell'altezza) e si rimpicciolisce del 15%. Uso: `pos = angoloBasso(CORNER, t, 3.0, 3.7)`, poi pop d'ingresso e uscita come prima.
+export const SCENDI = { dy: 1.0, scala: 0.15 };
+export function angoloBasso([mx, my, ms], t, t0 = 3.0, t1 = 3.7) {
+  const g = smooth(ramp(t, t0, t1));
+  return [mx, my - SCENDI.dy * g, ms * (1 - SCENDI.scala * g)];
+}
 export const R0 = [1.2, -0.3, 0.35], WAVE = [1.32, 0.8, 0.3], POINT = [1.62, 0.32, 0.3];
 
 export function creaMascotte(hud) {

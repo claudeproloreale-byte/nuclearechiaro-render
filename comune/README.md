@@ -9,7 +9,7 @@ Pezzi riusati da tutte le puntate (dalla 6). Ogni file ha in testa due righe d'u
 | `centrale.js` | la centrale di giorno con cupola apribile; inquadrature `CAM_WIDE`, `CAM_CORE`, `CAM_PUSH` |
 | `atomi.js` | mondo degli atomi: nuclei, U-235 con alone, neutroni, fissioni, assorbimenti, camera, fondo che si scalda |
 | `acqua.js` | molecole d'acqua, neutroni a zig-zag che rimbalzano sugli idrogeni, dilatazione |
-| `mascotte.js` | la mascotte, labiale (simulato o dalla voce), battiti di ciglia, pose della mano |
+| `mascotte.js` | la mascotte, labiale (simulato o dalla voce), battiti di ciglia, pose della mano; `angoloBasso` = posizione standard dalla puntata 9 (più in basso e più piccola dopo la prima battuta) |
 | `icone.js` | dischi delle icone, termometro, bilancia, cronometro, centratura dei modellini |
 | `render.js` | fotogrammi e video; serve la cartella della puntata e `/comune/` |
 

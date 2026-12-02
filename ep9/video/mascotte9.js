@@ -3,7 +3,7 @@
 //   B1 dito alzato e sopracciglia decise (v7: dito alzato fino a «E invece no», su «no» scuote il dito e annuisce) · B4 occhi grandi sulla fissione · B10 sorride (l'acqua protegge)
 //   piscina (36–45,8): più in alto · B15 pensierosa (guarda in alto a sinistra, sorriso giù) · B16 indica i commenti, saluta, esce
 import { track, backOut, smooth, ramp, win } from '/comune/base.js';
-import { CORNER, R0, WAVE, POINT, creaLabiale, creaBlink } from '/comune/mascotte.js';
+import { CORNER, R0, WAVE, POINT, angoloBasso, creaLabiale, creaBlink } from '/comune/mascotte.js';
 import { END, EXIT, SPEECH, LIP } from './tempi.js';
 
 const DITO = [1.12, 0.62, 0.3];
@@ -16,12 +16,8 @@ const T_ = {
 const lip = creaLabiale(SPEECH, LIP), blink = creaBlink(END);
 
 export function posa(tn, t) {
-  let [mx, my, ms] = CORNER;
-  // nella piscina (B7–B8) la mascotte sale un po', per non coprire la rastrelliera (nota dell'autore sulla v1)
-  // v10 (prova chiesta dall'autore, per un video meno infantile): dopo la prima battuta la mascotte scende all'altezza del tasto
-  //      «Segui» (circa 87% dell'altezza) e si rimpicciolisce un po'; così non serve più alzarla nella piscina
-  const giu = smooth(ramp(t, 3.0, 3.7));
-  my -= 1.0 * giu; ms *= 1 - 0.15 * giu;
+  // standard dal 02/12/2026 (comune/mascotte.js): dopo la prima battuta scende all'altezza del tasto «Segui» e si rimpicciolisce un po'
+  let [mx, my, ms] = angoloBasso(CORNER, t, 3.0, 3.7);
   ms *= backOut(ramp(t, 0.2, 0.55)) * (1 - smooth(ramp(t, EXIT - 0.25, EXIT)));
   const g = T_.gaze(t), nod = win(t, 3.6, 4.3, 0.15);
   return {
