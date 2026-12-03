@@ -37,6 +37,12 @@ main{max-width:980px;margin:0 auto;padding:clamp(14px,3vw,32px) max(3vw,14px) 60
 .prompter{position:relative;background:var(--night);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,44px);min-height:clamp(240px,38vh,420px);display:grid;align-content:center;gap:16px;margin-top:6px}
 .prompter .nm{font:700 15px Poppins;color:var(--blue);display:flex;gap:10px;align-items:center}
 .prompter .txt{font:600 clamp(24px,4.4vw,40px)/1.28 Poppins;text-wrap:pretty}
+.edrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.edrow button{min-height:40px;padding:0 14px;font-size:14px}
+.edbox{width:100%;min-height:140px;font:600 clamp(20px,3.4vw,30px)/1.3 Poppins;background:var(--bg);color:var(--ink);border:2px solid var(--yellow);border-radius:14px;padding:12px;resize:vertical}
+.modtag{font:600 12px Inter;color:var(--night);background:var(--yellow);border-radius:10px;padding:2px 8px}
+.strip button.mod::after{content:'✎';margin-left:4px;color:var(--yellow)}
+.prompter.rec .edrow{display:none}
 .prompter.rec{border-color:var(--coral);box-shadow:0 0 0 3px #f06a5240}
 .onair{display:none;align-items:center;gap:8px;font:700 13px Inter;color:var(--coral);position:absolute;right:20px;top:18px}
 .prompter.rec .onair{display:flex}
@@ -96,6 +102,7 @@ kbd{font:600 13px Inter;border:1px solid var(--line);border-radius:6px;padding:1
       <span class="onair"><i></i>REC <span id="rt">0,0 s</span></span>
       <div class="nm" id="nm"></div>
       <div class="txt" id="txt"></div>
+      <div class="edrow" id="edrow"></div>
       <div class="meter" aria-hidden="true"><i id="lvl"></i></div>
     </div>
     <div class="ctrl">
@@ -115,7 +122,7 @@ kbd{font:600 13px Inter;border:1px solid var(--line);border-radius:6px;padding:1
         <label>Pausa fra le battute <input type="text" id="gap" value="1,0" inputmode="decimal"> s</label>
         <label><input type="checkbox" id="trim" checked> Togli il silenzio prima e dopo ogni battuta</label>
       </div>
-      <p class="muted small" style="margin:0">Per ogni battuta si usa la take scelta (bordo verde). Le pause dentro una battuta restano come registrate. Si esporta un MP3 mono a 192 kbps (per Adobe Podcast) e il file dei tempi delle frasi, da caricare entrambi nell'app.</p>
+      <p class="muted small" style="margin:0">Per ogni battuta si usa la take scelta (bordo verde). Le battute modificate qui (✎) diventano la scaletta ufficiale quando caricate il file dei tempi nell'app. Le pause dentro una battuta restano come registrate. Si esporta un MP3 mono a 192 kbps (per Adobe Podcast) e il file dei tempi delle frasi, da caricare entrambi nell'app.</p>
       <div><button class="main" id="join" disabled>Unisci ed esporta</button></div>
       <div class="prog" id="prog" hidden><i></i></div>
       <div id="out" hidden>
@@ -169,8 +176,46 @@ async function saveSlot(b) { const sl = E.takes[b.id]; try { sl && sl.takes.leng
 const E = { p: null, t: '', b: [], i: 0, takes: {}, sr: 48000 };
 let ctx = null, stream = null, node = null, src = null, chunks = [], recording = false, recStart = 0, playing = null;
 
+/* testo delle battute modificato qui: { id: { voce, base } } (base = testo della scaletta da cui si è partiti) */
+const edKey = () => 'nc-reg-ed:' + E.p;
+const getEd = () => { try { return JSON.parse(localStorage.getItem(edKey())) || {}; } catch { return {}; } };
+const setEd = o => { try { localStorage.setItem(edKey(), JSON.stringify(o)); } catch { toast('Il browser non ha salvato la modifica: non ricaricate la pagina'); } };
+function applyEd() {
+  const ed = getEd(); let drop = 0;
+  for (const b of E.b) {
+    const x = ed[b.id]; if (!x) continue;
+    if (b.voce === x.base) { b.base = x.base; b.voce = x.voce; }
+    else { delete ed[b.id]; if (b.voce !== x.voce) drop++; }   /* la scaletta dell'app ha già quel testo, o è cambiata nel frattempo: vale quella */
+  }
+  setEd(ed); if (drop) toast(`${drop} modifiche non applicate: nell'app la scaletta è cambiata`);
+}
+let editing = false;
+function editRow(b) {
+  const el = $('#edrow'); if (!el) return;
+  if (editing) { el.innerHTML = `<button class="main" id="edok">Salva il testo</button><button id="edno">Annulla</button>`; return; }
+  el.innerHTML = `<button id="ed" ${recording ? 'disabled' : ''}>✎ Modifica il testo</button>${b.base !== undefined ? `<span class="modtag">Modificato qui</span><button id="edrs">Ripristina quello della scaletta</button>` : ''}`;
+}
+function startEdit() {
+  const b = E.b[E.i]; if (!b || recording) return; stopPlay(); editing = true;
+  $('#txt').innerHTML = `<textarea class="edbox" id="edt" aria-label="Testo della battuta"></textarea>`; $('#edt').value = b.voce; $('#edt').focus();
+  editRow(b); $('#edok').onclick = saveEdit; $('#edno').onclick = () => { editing = false; show(); };
+}
+function saveEdit() {
+  const b = E.b[E.i], v = $('#edt').value.replace(/\s+/g, ' ').trim(); editing = false;
+  if (!v) { toast('Il testo non può essere vuoto'); show(); return; }
+  const ed = getEd(), base = b.base !== undefined ? b.base : b.voce;
+  if (v === base) { delete ed[b.id]; delete b.base; } else { ed[b.id] = { voce: v, base }; b.base = base; }
+  b.voce = v; setEd(ed); show();
+  const sl = E.takes[b.id]; if (sl && sl.takes.length) toast('Testo salvato: le take già fatte sono del testo vecchio');
+  else toast('Testo salvato');
+}
+function resetEdit() {
+  const b = E.b[E.i]; if (!b || b.base === undefined) return; const ed = getEd(); delete ed[b.id]; setEd(ed);
+  b.voce = b.base; delete b.base; show(); toast('Ripristinato il testo della scaletta');
+}
 async function start(data) {
   Object.assign(E, data, { i: 0, takes: {} });
+  applyEd();
   $('#title').textContent = `Puntata ${E.p}` + (E.t ? ' · ' + E.t : '');
   document.title = `Registratore · Puntata ${E.p}`;
   $('#empty').hidden = true; $('#rec-ui').hidden = false;
@@ -183,9 +228,10 @@ function show() {
   const b = E.b[E.i]; if (!b) return; const sl = E.takes[b.id], t = chosen(b), nt = sl ? sl.takes.length : 0;
   $('#count').textContent = `Battuta ${E.i + 1} di ${E.b.length}`;
   $('#nm').innerHTML = `${esc(b.nome)}${t ? ` <span class="muted small" style="font:500 14px Inter">· ${nt > 1 ? `take ${sl.sel + 1} di ${nt} scelta` : 'registrata'} (${f1(t.pcm.length / t.sr)} s)</span>` : ''}`;
-  $('#txt').textContent = b.voce;
-  $('#strip').innerHTML = E.b.map((x, k) => { const tk = chosen(x), n = E.takes[x.id] ? E.takes[x.id].takes.length : 0; const cls = tk ? (tk.voce !== x.voce ? 'warn' : 'ok') : ''; return `<button data-k="${k}" class="${cls} ${k === E.i ? 'on' : ''}" title="${esc(x.voce.slice(0, 60))}">${esc(x.nome)}${n > 1 ? `<span class="c">×${n}</span>` : ''}</button>`; }).join('');
-  $('#strip').querySelectorAll('[data-k]').forEach(el => el.onclick = () => { if (recording) return; stopPlay(); E.i = +el.dataset.k; show(); });
+  if (!editing) { $('#txt').textContent = b.voce; editRow(b);
+    if ($('#ed')) $('#ed').onclick = startEdit; if ($('#edrs')) $('#edrs').onclick = resetEdit; }
+  $('#strip').innerHTML = E.b.map((x, k) => { const tk = chosen(x), n = E.takes[x.id] ? E.takes[x.id].takes.length : 0; const cls = (tk ? (tk.voce !== x.voce ? 'warn' : 'ok') : '') + (x.base !== undefined ? ' mod' : ''); return `<button data-k="${k}" class="${cls} ${k === E.i ? 'on' : ''}" title="${esc(x.voce.slice(0, 60))}">${esc(x.nome)}${n > 1 ? `<span class="c">×${n}</span>` : ''}</button>`; }).join('');
+  $('#strip').querySelectorAll('[data-k]').forEach(el => el.onclick = () => { if (recording) return; stopPlay(); editing = false; E.i = +el.dataset.k; show(); });
   const on = $('#strip .on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
   $('#play').disabled = !t || recording;
   $('#prev').disabled = recording || E.i === 0; $('#next').disabled = recording || E.i === E.b.length - 1;
@@ -246,6 +292,7 @@ async function openMic() {
 function closeMic() { try { stream && stream.getTracks().forEach(t => t.stop()); src && src.disconnect(); node && node.disconnect(); } catch {} stream = null; src = null; node = null; $('#lvl').style.width = '0'; }
 
 async function toggleRec() {
+  if (editing) { toast('Prima salvate o annullate la modifica del testo'); return; }
   if (recording) return stopRec();
   stopPlay();
   try { await openMic(); } catch (e) { toast('Microfono non disponibile: ' + (e && e.name === 'NotAllowedError' ? 'permesso negato' : (e && e.message) || e)); return; }
@@ -283,7 +330,7 @@ async function dropTake(k) {
   sl.takes.splice(k, 1); if (sl.sel >= k && sl.sel > 0) sl.sel--; if (!sl.takes.length) delete E.takes[b.id];
   await saveSlot(b); toast(`Take ${k + 1} eliminata`); show();
 }
-function move(k) { if (recording) return; stopPlay(); E.i = Math.max(0, Math.min(E.b.length - 1, E.i + k)); show(); }
+function move(k) { if (recording) return; stopPlay(); editing = false; E.i = Math.max(0, Math.min(E.b.length - 1, E.i + k)); show(); }
 
 /* ---------- unione ---------- */
 function trimRange(pcm, sr) {
@@ -310,7 +357,7 @@ async function join() {
     if (doTrim) { const [a, z] = trimRange(pcm, SR); pcm = pcm.slice(a, z); }
     for (let k = 0; k < fade && k < pcm.length; k++) { const g = k / fade; pcm[k] *= g; pcm[pcm.length - 1 - k] *= g; }
     if (parts.length && gap) { parts.push(new Float32Array(Math.round(SR * gap))); t += gap; }
-    tempi.push({ id: b.id, nome: b.nome, take, inizio: +t.toFixed(3), fine: +(t + pcm.length / SR).toFixed(3), voce: b.voce });
+    tempi.push(Object.assign({ id: b.id, nome: b.nome, take, inizio: +t.toFixed(3), fine: +(t + pcm.length / SR).toFixed(3), voce: b.voce }, b.base !== undefined ? { modificata: true, scaletta: b.base } : {}));
     parts.push(pcm); t += pcm.length / SR;
   }
   const total = parts.reduce((a, p) => a + p.length, 0), all = new Float32Array(total); let o = 0; for (const p of parts) { all.set(p, o); o += p.length; }
@@ -325,7 +372,7 @@ async function join() {
   const fl = enc.flush(); if (fl.length) out.push(fl);
   bar.style.width = '100%';
   const mp3 = new Blob(out, { type: 'audio/mpeg' });
-  const meta = { puntata: E.p, titolo: E.t, creato: new Date().toISOString(), pausa: gap, rifilatura: doTrim, durata: +(total / SR).toFixed(3), battute: tempi };
+  const meta = { puntata: E.p, titolo: E.t, creato: new Date().toISOString(), pausa: gap, rifilatura: doTrim, durata: +(total / SR).toFixed(3), battute: tempi, modificate: tempi.filter(x => x.modificata).length };
   const json = new Blob([JSON.stringify(meta, null, 1)], { type: 'application/json' });
   const set = (el, blob, name) => { if (el.dataset.u) URL.revokeObjectURL(el.dataset.u); const u = URL.createObjectURL(blob); el.dataset.u = u; el.href = u; el.download = name; };
   set($('#dmp3'), mp3, `p${E.p}-voce.mp3`); set($('#djson'), json, `p${E.p}-tempi.json`);
