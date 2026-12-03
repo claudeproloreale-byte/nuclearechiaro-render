@@ -53,6 +53,7 @@ main{max-width:980px;margin:0 auto;padding:clamp(14px,3vw,32px) max(3vw,14px) 60
 .ctrl{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px;margin-top:16px}
 #rec{background:var(--coral);border-color:var(--coral);color:#fff;font-size:18px;min-height:64px}
 #rec.stop{background:var(--ink);border-color:var(--ink);color:var(--night)}
+.ctrl #redo{grid-column:1/-1;min-height:48px}
 .ctrl2{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
 .info{min-height:24px;margin-top:10px}
 .takes{display:grid;gap:6px;margin-top:12px}
@@ -79,7 +80,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 8px;b
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--night);padding:10px 16px;border-radius:12px;display:none;z-index:9;font-weight:600;max-width:92vw}
 .empty{display:grid;gap:14px;max-width:640px}
 kbd{font:600 13px Inter;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
-@media(max-width:560px){.keys{display:none}.top h1{font-size:18px}.ctrl{grid-template-columns:1fr 1fr}.ctrl #rec{grid-column:1/-1;order:-1}.prompter .txt{font-size:24px}}
+@media(max-width:560px){.keys{display:none}.top h1{font-size:18px}.ctrl{grid-template-columns:1fr 1fr}.ctrl #rec{grid-column:1/-1;order:-1}.ctrl #redo{order:-1}.prompter .txt{font-size:24px}}
 </style>
 </head>
 <body>
@@ -109,6 +110,7 @@ kbd{font:600 13px Inter;border:1px solid var(--line);border-radius:6px;padding:1
       <button id="prev">← Indietro</button>
       <button id="rec">● Registra</button>
       <button id="next">Avanti →</button>
+      <button id="redo" hidden>↺ Riprova take 1</button>
     </div>
     <div class="ctrl2">
       <button id="play" disabled>▶ Riascolta la take scelta</button>
@@ -234,6 +236,7 @@ function show() {
   $('#strip').querySelectorAll('[data-k]').forEach(el => el.onclick = () => { if (recording) return; stopPlay(); editing = false; E.i = +el.dataset.k; show(); });
   const on = $('#strip .on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
   $('#play').disabled = !t || recording;
+  const rd = $('#redo'); rd.hidden = !nt || recording; if (nt) { rd.textContent = `↺ Riprova take ${sl.sel + 1}`; rd.title = `Registra di nuovo la take ${sl.sel + 1} al suo posto`; }
   $('#prev').disabled = recording || E.i === 0; $('#next').disabled = recording || E.i === E.b.length - 1;
   $('#rec').textContent = recording ? '■ Stop' : nt ? `● Take ${nt + 1}` : '● Registra'; $('#rec').classList.toggle('stop', recording);
   $('#takes').innerHTML = nt ? `<div class="hd">${nt > 1 ? 'Take di questa battuta: scegliete quella definitiva' : 'Take di questa battuta'}</div>` + sl.takes.map((x, k) => {
@@ -291,7 +294,9 @@ async function openMic() {
 }
 function closeMic() { try { stream && stream.getTracks().forEach(t => t.stop()); src && src.disconnect(); node && node.disconnect(); } catch {} stream = null; src = null; node = null; $('#lvl').style.width = '0'; }
 
-async function toggleRec() {
+let replaceK = null;   /* indice della take da sostituire con «Riprova», null = nuova take */
+async function toggleRec(k) {
+  if (!recording) replaceK = Number.isInteger(k) ? k : null;
   if (editing) { toast('Prima salvate o annullate la modifica del testo'); return; }
   if (recording) return stopRec();
   stopPlay();
@@ -307,9 +312,11 @@ async function stopRec() {
   let peak = 0; for (let k = 0; k < n; k++) { const a = Math.abs(pcm[k]); if (a > peak) peak = a; }
   const take = { pcm, sr: E.sr, voce: b.voce, nome: b.nome, peak, data: new Date().toISOString() };
   const sl = E.takes[b.id] || (E.takes[b.id] = { takes: [], sel: 0 });
-  sl.takes.push(take); sl.sel = sl.takes.length - 1;
+  const rk = replaceK; replaceK = null;
+  if (rk !== null && sl.takes[rk]) { sl.takes[rk] = take; sl.sel = rk; } else { sl.takes.push(take); sl.sel = sl.takes.length - 1; }
   await saveSlot(b);
-  if (sl.takes.length > 1) toast(`Take ${sl.takes.length} salvata e scelta: potete sceglierne un'altra qui sotto`);
+  if (rk !== null && sl.takes[rk] === take) toast(`Take ${rk + 1} rifatta`);
+  else if (sl.takes.length > 1) toast(`Take ${sl.takes.length} salvata e scelta: potete sceglierne un'altra qui sotto`);
   show();
 }
 function stopPlay() { if (playing) { const p = playing; playing = null; try { p.stop(); } catch {} $('#play').textContent = '▶ Riascolta la take scelta'; if (p.k !== undefined) show(); } }
@@ -384,7 +391,7 @@ async function join() {
 }
 
 /* ---------- comandi ---------- */
-$('#rec').onclick = toggleRec; $('#play').onclick = () => playTake();
+$('#rec').onclick = () => toggleRec(); $('#redo').onclick = () => { const sl = E.takes[E.b[E.i].id]; if (sl) toggleRec(sl.sel); }; $('#play').onclick = () => playTake();
 $('#prev').onclick = () => move(-1); $('#next').onclick = () => move(1); $('#join').onclick = () => join().catch(e => { toast('Unione non riuscita: ' + (e.message || e)); $('#join').disabled = false; $('#prog').hidden = true; });
 $('#demo').onclick = () => start({ p: 'prova', t: 'prova', b: [{ id: 'prova1', nome: 'B1', voce: 'Una centrale nucleare non può esplodere come una bomba atomica. Vediamo perché.' }] });
 addEventListener('keydown', e => {
