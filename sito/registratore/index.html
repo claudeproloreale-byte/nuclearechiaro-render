@@ -85,7 +85,7 @@ kbd{font:600 13px Inter;border:1px solid var(--line);border-radius:6px;padding:1
 @media(max-width:560px){.keys{display:none}
 .top{position:static;flex-wrap:nowrap;gap:8px;padding:6px 10px}.top svg{width:22px;height:22px;flex:none}
 .top h1{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.top .sp{display:none}
-.top select{flex:0 1 42%;min-width:0;min-height:36px;font-size:13px;padding:0 6px;margin-left:auto}.ctrl{grid-template-columns:1fr 1fr}.ctrl #rec{grid-column:1/-1;order:-1}.ctrl #redo{order:-1}.prompter .txt{font-size:24px}}
+.top select{flex:0 1 42%;min-width:0;min-height:36px;font-size:13px;padding:0 6px;margin-left:auto}.ctrl{grid-template-columns:1fr 1fr}.ctrl #rec{grid-column:1/-1;order:-1}.ctrl #redo{order:-1}.prompter .txt{font-size:21px}}
 </style>
 </head>
 <body>
@@ -300,11 +300,15 @@ async function openMic() {
 }
 function closeMic() { try { stream && stream.getTracks().forEach(t => t.stop()); src && src.disconnect(); node && node.disconnect(); } catch {} stream = null; src = null; node = null; $('#lvl').style.width = '0'; }
 
-let replaceK = null;   /* indice della take da sostituire con «Riprova», null = nuova take */
+let replaceK = null, stopping = false;   /* indice della take da sostituire con «Riprova», null = nuova take */
 async function toggleRec(k) {
   if (!recording) replaceK = Number.isInteger(k) ? k : null;
   if (editing) { toast('Prima salvate o annullate la modifica del testo'); return; }
-  if (recording) return stopRec();
+  if (recording) {   /* coda di 0,3 s: la registrazione continua un attimo dopo lo Stop, per non tagliare l'ultima sillaba */
+    if (stopping) return; stopping = true; const r = $('#rec'); r.disabled = true; r.textContent = '■ Fine…';
+    setTimeout(async () => { await stopRec(); stopping = false; r.disabled = false; show(); }, 300);
+    return;
+  }
   stopPlay();
   try { await openMic(); } catch (e) { toast('Microfono non disponibile: ' + (e && e.name === 'NotAllowedError' ? 'permesso negato' : (e && e.message) || e)); return; }
   chunks = []; recording = true; recStart = performance.now(); show();
