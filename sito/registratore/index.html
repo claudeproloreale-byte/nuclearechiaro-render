@@ -80,7 +80,12 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 8px;b
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--night);padding:10px 16px;border-radius:12px;display:none;z-index:9;font-weight:600;max-width:92vw}
 .empty{display:grid;gap:14px;max-width:640px}
 kbd{font:600 13px Inter;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
-@media(max-width:560px){.keys{display:none}.top h1{font-size:18px}.ctrl{grid-template-columns:1fr 1fr}.ctrl #rec{grid-column:1/-1;order:-1}.ctrl #redo{order:-1}.prompter .txt{font-size:24px}}
+.fname{display:grid;gap:6px;margin-top:12px;font:600 14px Inter;color:var(--soft)}
+.fname span{display:flex;align-items:center;gap:6px}.fname input{flex:1;min-width:0;min-height:44px;font:500 16px Inter;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 12px}.fname b{color:var(--ink);font-weight:600}
+@media(max-width:560px){.keys{display:none}
+.top{position:static;flex-wrap:nowrap;gap:8px;padding:6px 10px}.top svg{width:22px;height:22px;flex:none}
+.top h1{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.top .sp{display:none}
+.top select{flex:0 1 42%;min-width:0;min-height:36px;font-size:13px;padding:0 6px;margin-left:auto}.ctrl{grid-template-columns:1fr 1fr}.ctrl #rec{grid-column:1/-1;order:-1}.ctrl #redo{order:-1}.prompter .txt{font-size:24px}}
 </style>
 </head>
 <body>
@@ -129,6 +134,7 @@ kbd{font:600 13px Inter;border:1px solid var(--line);border-radius:6px;padding:1
       <div class="prog" id="prog" hidden><i></i></div>
       <div id="out" hidden>
         <audio id="aout" controls></audio>
+        <label class="fname" for="fname">Nome del file <span><input id="fname" type="text" autocomplete="off" spellcheck="false"><b>.mp3</b></span></label>
         <div class="dl" style="margin-top:10px"><a id="dmp3" download>Scarica MP3</a><a id="djson" class="sec" download>Scarica i tempi</a><button id="copyT">Copia i tempi</button></div>
         <table style="margin-top:12px"><thead><tr><th>Battuta</th><th>Take</th><th style="text-align:right">Inizio</th><th style="text-align:right">Fine</th></tr></thead><tbody id="tt"></tbody></table>
       </div>
@@ -382,7 +388,12 @@ async function join() {
   const meta = { puntata: E.p, titolo: E.t, creato: new Date().toISOString(), pausa: gap, rifilatura: doTrim, durata: +(total / SR).toFixed(3), battute: tempi, modificate: tempi.filter(x => x.modificata).length };
   const json = new Blob([JSON.stringify(meta, null, 1)], { type: 'application/json' });
   const set = (el, blob, name) => { if (el.dataset.u) URL.revokeObjectURL(el.dataset.u); const u = URL.createObjectURL(blob); el.dataset.u = u; el.href = u; el.download = name; };
-  set($('#dmp3'), mp3, `p${E.p}-voce.mp3`); set($('#djson'), json, `p${E.p}-tempi.json`);
+  const fk = 'nc-reg-nome:' + E.p; let nome = `p${E.p}-voce`; try { nome = localStorage.getItem(fk) || nome; } catch {}
+  const clean = v => v.replace(/\.(mp3|json)$/i, '').replace(/[\\/:*?"<>|]+/g, '-').replace(/\s+/g, ' ').trim() || `p${E.p}-voce`;
+  const names = () => { const n = clean($('#fname').value); $('#dmp3').download = n + '.mp3'; $('#djson').download = n + '-tempi.json'; $('#dmp3').textContent = 'Scarica ' + n + '.mp3'; return n; };
+  set($('#dmp3'), mp3, nome + '.mp3'); set($('#djson'), json, nome + '-tempi.json');
+  $('#fname').value = nome; names();
+  $('#fname').oninput = () => { const n = names(); try { localStorage.setItem(fk, n); } catch {} };
   const au = $('#aout'); if (au.dataset.u) URL.revokeObjectURL(au.dataset.u); au.dataset.u = URL.createObjectURL(mp3); au.src = au.dataset.u;
   $('#tt').innerHTML = tempi.map(x => `<tr><td>${esc(x.nome)}</td><td>${esc(x.take)}</td><td class="n">${f2(x.inizio)} s</td><td class="n">${f2(x.fine)} s</td></tr>`).join('');
   $('#copyT').onclick = () => navigator.clipboard.writeText(JSON.stringify(meta)).then(() => toast('Tempi copiati'), () => toast('Copia non riuscita'));
