@@ -2,7 +2,8 @@
 
 **Scaletta di riferimento: nell'app di produzione** (https://claude.ai/artifact/LKLS4NqcETV4Hw6c2gwk4S, `scalette/p12`; versioni in `versioni/p12-v<k>`). Come si lavora: `piano app/app.md` nel progetto. Note su dati, fonti e semplificazioni: `nuclearechiaro video 12/scaletta.md` nel progetto.
 
-**Stato:** v2 (07/12/2026), 90,8 s, 540×960, senza audio, sui tempi della scaletta (versione 5 di `scalette/p12`, 13 blocchi).
+**Stato:** v3 (07/12/2026), 90,8 s, 540×960, senza audio, sui tempi della scaletta (versione 5 di `scalette/p12`, 13 blocchi).
+v3 (note dell'autore sulla v2): pompe che diventano semitrasparenti e mostrano girante, albero, rotore e statore con l'acqua che passa (B2 e B6); sala controllo rifatta (pannelli disegnati con sinottici, strumenti, registratori, quadro delle barre con le lancette, banco con le chiavi); inquadrature del reattore più larghe e dall'alto in diagonale, con separatori e pompe; nella B8 zoom su un canale con le bolle che crescono e il vapore; esplosione della piastra rifatta (getto di vapore e polvere, piastra che vola e ricade di traverso con i monconi dei canali, tappi e tubi che volano, ponte della macchina di carico che si piega).
 La v1 (schema giocattolo dell'impianto) **non è piaciuta all'autore**: «più realistico, un modello 3D vero dove si vede il reattore RBMK». Nella v2 l'impianto schematico (`impianto.js`) è sostituito dal modello 3D del reattore in scala (`rbmk.js`) e dalla sala turbine (`turbina.js`); centrale di notte e sala controllo più realistiche.
 **Puntata senza mascotte** (scelta dell'autore): niente `mascotte12.js` né labiale; il gesto finale verso i commenti è una freccia bianca nel primo piano.
 

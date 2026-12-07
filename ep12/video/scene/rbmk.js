@@ -57,6 +57,13 @@ export function creaRbmk(renderer) {
   const elena = new THREE.Group(); scene.add(elena);
   const elenaIn = new THREE.Group(); elena.add(elenaIn);     // ruota intorno al bordo: il gruppo interno è spostato
   guscio(0, 8.5, 4.5, 7.5, acciaio, std(0xffffff, { map: facciaPiastra(8.5, 3), metalness: 0.5, roughness: 0.4 }), elenaIn, acciaio);
+  // monconi dei canali strappati che restano attaccati alla piastra (si vedono solo dopo il salto, come nelle foto)
+  const moncM = std(0x9aa3ad, { metalness: 0.7, roughness: 0.35 });
+  const monc = new THREE.Group(); elenaIn.add(monc); monc.visible = false;
+  { const L = []; for (let i = -22; i <= 22; i += 2) for (let j = -22; j <= 22; j += 2) { const x = i * P, z = j * P; if (Math.hypot(x, z) < R_CORE && !inSpicchio(x, z)) L.push([x, z]); }
+    const geo = new THREE.CylinderGeometry(0.05, 0.05, 1, 6); geo.translate(0, -0.5, 0);
+    const im = new THREE.InstancedMesh(geo, moncM, L.length); monc.add(im); const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
+    L.forEach(([x, z], k) => { const len = 0.6 + hash(k * 3.1) * 3.4; q.setFromEuler(e.set((hash(k * 5.7) - 0.5) * 0.5, 0, (hash(k * 7.3) - 0.5) * 0.5)); m.compose(V(x, 4.5, z), q, V(1, len, 1)); im.setMatrixAt(k, m); }); }
   // tubi vapore-acqua sopra la piastra (spazio fra 7,5 e 10): fasci che vanno verso i separatori
   const pavY = 10.0;
   guscio(0, 7.6, pavY - 0.25, pavY, acciaioScuro, acciaioScuro, elenaIn, std(0x9aa1a8, { metalness: 0.6, roughness: 0.4 }));
@@ -65,12 +72,14 @@ export function creaRbmk(renderer) {
   const LAT = [];
   for (let i = -24; i <= 24; i++) for (let j = -24; j <= 24; j++) { const x = i * P, z = j * P; if (Math.hypot(x, z) < R_CORE - 0.05) LAT.push({ x, z, ctrl: ((i % 3) + 3) % 3 === 0 && ((j % 3) + 3) % 3 === 0 }); }
   const capsOk = LAT.filter(l => !inSpicchio(l.x, l.z));
-  const caps = new THREE.InstancedMesh(capGeo, std(0xffffff, { metalness: 0.6, roughness: 0.35 }), capsOk.length); elenaIn.add(caps);
+  const caps = new THREE.InstancedMesh(capGeo, std(0xffffff, { metalness: 0.6, roughness: 0.35 }), capsOk.length); scene.add(caps); caps.frustumCulled = false;
+  // nell'esplosione i tappi volano via ognuno per conto suo
+  const CAPV = capsOk.map((l, k) => ({ v: V(l.x * (0.4 + hash(k * 2.1)) + (hash(k * 5.3) - 0.5) * 4, 8 + hash(k * 7.7) * 16, l.z * (0.4 + hash(k * 3.9)) + (hash(k * 9.1) - 0.5) * 4), w: V(hash(k) * 12, hash(k * 1.3) * 12, hash(k * 1.9) * 12), dt: hash(k * 4.4) * 0.15 }));
   { const m = new THREE.Matrix4(), c = new THREE.Color(); capsOk.forEach((l, k) => { m.makeTranslation(l.x, pavY + 0.04, l.z); caps.setMatrixAt(k, m); const v = 0.72 + 0.12 * hash(k * 1.7);
       if (l.ctrl) c.setRGB(0.95, 0.78, 0.25); else c.setRGB(v, v * 1.01, v * 1.04); caps.setColorAt(k, c); }); }
-  // pavimento della sala intorno (corona fino a 20 m, senza lo spicchio)
+  // pavimento della sala solo sopra il pozzo (v3: così dall'alto si vedono separatori e tubi), senza lo spicchio
   const pavM = std(0xffffff, { map: pannelli('#8e949a', 8, [6, 6]), metalness: 0.4, roughness: 0.5 });
-  { const m = mesh(new THREE.RingGeometry(7.6, 22, 96, 1, TH0 - Math.PI / 2, THL), pavM, scene, V(0, pavY, 0)); m.rotation.x = -Math.PI / 2; m.material.side = DS; }
+  { const m = mesh(new THREE.RingGeometry(7.6, 11.0, 96, 1, TH0 - Math.PI / 2, THL), pavM, scene, V(0, pavY, 0)); m.rotation.x = -Math.PI / 2; m.material.side = DS; }
   // ================= canali nello spicchio: tubi, combustibile, barre
   // canali sulle due facce del taglio (diagonali del reticolo, ogni 35 cm): mezzi dentro la grafite, mezzi fuori
   const SP = []; for (let i = 1; i <= 16; i++) [-1, 1].forEach(sd => SP.push({ x: sd * i * P, z: i * P, ctrl: i % 3 === 0, i }));
@@ -108,32 +117,58 @@ export function creaRbmk(renderer) {
   }));
   // tubi vapore-acqua: dalla cima dei canali (nel settore rimasto) ai separatori
   setSeed(77);
+  const tubiSW = new THREE.Group(); scene.add(tubiSW);
   for (let k = 0; k < 64; k++) {
     const s = k % 2 ? 1 : -1, a = (rnd() - 0.5) * 2.4, rr = 1 + rnd() * 4.6, x = s * Math.abs(Math.sin(a + (s > 0 ? 1.57 : -1.57)) * rr), z = -Math.abs(Math.cos(a) * rr) * 0.9 - 0.4;
     const yy = 7.9 + rnd() * 1.6, zt = -2 + (rnd() - 0.5) * 18, ax = rnd() < 0.5 ? 12.4 : 15.0;
-    tube(pipeCurve([V(x, 7.5, z), V(x, yy, z), V(s * 9.5, yy, lerp(z, zt, 0.5)), V(s * (ax - 0.6), yy, zt), V(s * ax, 8.4, zt)]), 0.055, tubiM, scene, 48);
+    tube(pipeCurve([V(x, 7.5, z), V(x, yy, z), V(s * 9.5, yy, lerp(z, zt, 0.5)), V(s * (ax - 0.6), yy, zt), V(s * ax, 8.4, zt)]), 0.055, tubiM, tubiSW, 48);
   }
   // ================= pompe principali, tubi di caduta, collettori, tubi sotto il nocciolo
+  // v3 (nota dell'autore): nell'inquadratura delle pompe la cassa e il motore diventano semitrasparenti e si vede dentro:
+  // la girante con le pale fra i due dischi, l'albero, il giunto, il rotore e lo statore con gli avvolgimenti di rame, e
+  // l'acqua che entra dal basso al centro della girante ed esce di lato verso il collettore di mandata.
   const PUMPS = [];
+  const casM = std(0xb4bcc6, { metalness: 0.75, roughness: 0.35, transparent: true }), motM = std(0x5f8466, { roughness: 0.55, metalness: 0.15, transparent: true });
+  const casScM = std(0x6c747e, { metalness: 0.7, roughness: 0.42, transparent: true });
+  const acquaPM = new THREE.MeshStandardMaterial({ color: 0x4a9ad8, transparent: true, opacity: 0, roughness: 0.1, depthWrite: false });
+  const bronzo = std(0xc8904a, { metalness: 0.8, roughness: 0.3 }), rame = std(0xc8743a, { metalness: 0.7, roughness: 0.35 }), lamM = std(0x4a5058, { metalness: 0.6, roughness: 0.4 });
+  const partPM = basic(0x7ac8ff);
   [-1, 1].forEach(s => {
-    // tubi di caduta dai separatori al collettore di aspirazione
-    [-8, -2, 4].forEach(z => tube(pipeCurve([V(s * 13.7, 8.2, z), V(s * 13.7, -3.5, z), V(s * 13.7, -5.6, z + 0.5)]), 0.32, acciaio, scene, 40));
-    tube(pipeCurve([V(s * 13.7, -5.8, -9.5), V(s * 13.7, -5.8, 8.5)]), 0.5, acciaio, scene, 20);
+    // tubi di caduta dai separatori al collettore di aspirazione (più esterno), poi giù fino sotto le pompe
+    [-8, -2, 4].forEach(z => tube(pipeCurve([V(s * 15.0, 8.0, z), V(s * 15.0, 7.0, z), V(s * 15.9, 5.8, z), V(s * 15.9, -5.6, z + 0.5)]), 0.32, acciaio, scene, 40));
+    tube(pipeCurve([V(s * 15.9, -5.8, -9.5), V(s * 15.9, -5.8, 8.5)]), 0.5, acciaio, scene, 20);
     tube(pipeCurve([V(s * 10.6, -11.2, -9), V(s * 10.6, -11.2, 8)]), 0.45, acciaio, scene, 20);
     [-6.5, -2.2, 2.1, 6.4].forEach((z, i) => {
       const g = new THREE.Group(); g.position.set(s * 13.7, -9.6, z); scene.add(g);
-      mesh(new THREE.SphereGeometry(1.05, 32, 20), acciaio, g).scale.y = 0.85;                                           // corpo pompa
-      mesh(new THREE.CylinderGeometry(0.5, 0.6, 1.0, 24), acciaioScuro, g, V(0, 1.1, 0));                                // tenuta
+      const cassa = mesh(new THREE.SphereGeometry(1.05, 32, 20), casM, g); cassa.scale.y = 0.85; cassa.renderOrder = 3;   // corpo pompa
+      mesh(new THREE.CylinderGeometry(0.5, 0.6, 1.0, 24), casScM, g, V(0, 1.1, 0)).renderOrder = 3;                       // tenuta
       const giunto = new THREE.Group(); giunto.position.y = 1.85; g.add(giunto);                                          // giunto che gira
       mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.25, 32), std(0xd8b040, { metalness: 0.6, roughness: 0.35 }), giunto);
       for (let b = 0; b < 8; b++) { const a = b / 8 * Math.PI * 2; mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.3, 8), acciaioScuro, giunto, V(Math.cos(a) * 0.42, 0, Math.sin(a) * 0.42)); }
       mesh(new THREE.BoxGeometry(0.9, 0.12, 0.12), acciaioScuro, giunto, V(0, 0.16, 0));
-      mesh(new THREE.CylinderGeometry(1.15, 1.15, 2.6, 32), verde, g, V(0, 3.35, 0));                                      // motore
-      for (let r = 0; r < 18; r++) { const a = r / 18 * Math.PI * 2; mesh(new THREE.BoxGeometry(0.08, 2.4, 0.18), verde, g, V(Math.cos(a) * 1.19, 3.35, Math.sin(a) * 1.19)).rotation.y = -a; }
-      mesh(new THREE.CylinderGeometry(0.9, 1.15, 0.4, 32), verde, g, V(0, 4.85, 0));
-      bar(V(s * 13.7, -5.8, z), V(s * 13.7, -8.8, z), 0.32, acciaio, scene);                                              // aspirazione
-      tube(pipeCurve([V(s * 12.9, -10.0, z), V(s * 11.6, -10.6, z), V(s * 10.6, -11.2, z)]), 0.28, acciaio, scene, 20);  // mandata
-      PUMPS.push({ giunto });
+      mesh(new THREE.CylinderGeometry(1.15, 1.15, 2.6, 32), motM, g, V(0, 3.35, 0)).renderOrder = 3;                        // motore
+      for (let r = 0; r < 18; r++) { const a = r / 18 * Math.PI * 2; mesh(new THREE.BoxGeometry(0.08, 2.4, 0.18), motM, g, V(Math.cos(a) * 1.19, 3.35, Math.sin(a) * 1.19)).rotation.y = -a; }
+      mesh(new THREE.CylinderGeometry(0.9, 1.15, 0.4, 32), motM, g, V(0, 4.85, 0)).renderOrder = 3;
+      // aspirazione da sotto, mandata di lato verso il reattore
+      tube(pipeCurve([V(s * 15.9, -5.8, z), V(s * 15.9, -11.3, z), V(s * 13.7, -11.3, z), V(s * 13.7, -10.4, z)]), 0.32, acciaio, scene, 30);
+      tube(pipeCurve([V(s * 12.9, -9.8, z), V(s * 11.6, -10.6, z), V(s * 10.6, -11.2, z)]), 0.28, acciaio, scene, 20);
+      // ---- dentro (si vede solo quando la cassa è trasparente)
+      const dentro = new THREE.Group(); g.add(dentro); dentro.visible = false;
+      const acquaP = mesh(new THREE.SphereGeometry(0.98, 32, 20), acquaPM, dentro); acquaP.scale.y = 0.82; acquaP.renderOrder = 2;
+      const rotore = new THREE.Group(); dentro.add(rotore);                                                               // tutto ciò che gira
+      mesh(new THREE.CylinderGeometry(0.13, 0.13, 5.0, 16), acciaio, rotore, V(0, 2.3, 0));                               // albero
+      mesh(new THREE.CylinderGeometry(0.75, 0.75, 0.05, 40), bronzo, rotore, V(0, -0.22, 0));                             // disco di fondo
+      mesh(new THREE.RingGeometry(0.28, 0.75, 40), bronzo, rotore, V(0, 0.12, 0)).rotation.x = -Math.PI / 2;             // disco di copertura con l'occhio
+      mesh(new THREE.CylinderGeometry(0.22, 0.3, 0.4, 24), bronzo, rotore, V(0, -0.02, 0));                               // mozzo
+      for (let b = 0; b < 7; b++) { const pala = new THREE.Group(); pala.rotation.y = b / 7 * Math.PI * 2; rotore.add(pala);
+        for (let q = 0; q < 4; q++) { const r = 0.32 + q * 0.12, m = mesh(new THREE.BoxGeometry(0.13, 0.32, 0.03), bronzo, pala, V(r, -0.05, q * q * 0.025)); m.rotation.y = -0.35 - q * 0.12; } }
+      mesh(new THREE.CylinderGeometry(0.72, 0.72, 2.2, 32), lamM, rotore, V(0, 3.35, 0));                                  // rotore del motore
+      for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2; mesh(new THREE.BoxGeometry(0.05, 2.2, 0.06), rame, rotore, V(Math.cos(a) * 0.73, 3.35, Math.sin(a) * 0.73)).rotation.y = -a; }
+      const statore = mesh(new THREE.CylinderGeometry(1.02, 1.02, 2.0, 40, 1, true, Math.PI / 4, Math.PI * 1.5), rame, dentro, V(0, 3.35, 0)); statore.material.side = THREE.DoubleSide;   // statore
+      [2.25, 4.45].forEach(y => mesh(new THREE.TorusGeometry(0.92, 0.1, 10, 40, Math.PI * 1.5), rame, dentro, V(0, y, 0)).rotation.x = Math.PI / 2);   // testate degli avvolgimenti
+      // particelle d'acqua: entrano da sotto al centro, girano con la girante ed escono verso la mandata (lato reattore)
+      const parts = Array.from({ length: 22 }, (_, k) => ({ m: mesh(new THREE.SphereGeometry(0.045, 8, 6), partPM, dentro), ph: k / 22, w: hash(k * 3.3 + i) }));
+      PUMPS.push({ giunto, dentro, rotore, parts, s });
     });
   });
   // collettori di gruppo sotto il nocciolo e tubi dell'acqua (salgono alla piastra inferiore)
@@ -167,23 +202,55 @@ export function creaRbmk(renderer) {
   const coreGl = [[1.5, 1.5, 1.8], [-1.5, -1.0, 1.8], [0, 0, 3.0]].map(p => { const g = glow(0xff8a3a, scene, 5); g.position.set(...p); return g; });
   const fondoGl = Array.from({ length: 6 }, (_, i) => { const g = glow(0xff6a10, scene, 3.2); const sd = i % 2 ? 1 : -1, d = 1 + (i >> 1) * 1.4; g.position.set(sd * d * 0.72, -2.9, d * 0.72 + 0.1); return g; });
 
+  // ================= v3: primo piano di un canale (B8, «l'acqua diventa vapore di colpo»): tubo trasparente, fascio di 18
+  // barrette di combustibile, acqua; nascono bolle sulle barrette, crescono, poi il canale si riempie di vapore bianco
+  const CZ = V(2.5, 0, 2.5), canZ = new THREE.Group(); canZ.position.copy(CZ); scene.add(canZ); canZ.visible = false;
+  const vetroZ = mesh(new THREE.CylinderGeometry(0.052, 0.052, 2.4, 40, 1, true), new THREE.MeshStandardMaterial({ color: 0xd8e8f4, metalness: 0.2, roughness: 0.05, transparent: true, opacity: 0.28, depthWrite: false, side: THREE.DoubleSide }), canZ); vetroZ.renderOrder = 4;
+  const acquaZM = new THREE.MeshStandardMaterial({ color: 0x2a6ab0, transparent: true, opacity: 0.35, roughness: 0.1, depthWrite: false });
+  const acquaZ = mesh(new THREE.CylinderGeometry(0.049, 0.049, 2.4, 40), acquaZM, canZ); acquaZ.renderOrder = 3;
+  const barZM = std(0xb8b4ac, { metalness: 0.7, roughness: 0.3, emissive: 0xff6a20, emissiveIntensity: 0.15 });
+  const ROD18 = []; for (let k = 0; k < 6; k++) ROD18.push([0.016, k / 6 * Math.PI * 2]); for (let k = 0; k < 12; k++) ROD18.push([0.034, k / 12 * Math.PI * 2 + 0.26]);
+  ROD18.forEach(([r, a]) => mesh(new THREE.CylinderGeometry(0.0068, 0.0068, 2.4, 12), barZM, canZ, V(Math.cos(a) * r, 0, Math.sin(a) * r)));
+  mesh(new THREE.CylinderGeometry(0.006, 0.006, 2.4, 10), acciaio, canZ);
+  for (let y = -1.0; y <= 1.0; y += 0.36) mesh(new THREE.TorusGeometry(0.041, 0.0025, 6, 32), acciaio, canZ, V(0, y, 0)).rotation.x = Math.PI / 2;   // griglie distanziatrici
+  const NZ = 520, bolZ = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 8), new THREE.MeshStandardMaterial({ color: 0xe8f2ff, transparent: true, opacity: 0.65, roughness: 0.1, metalness: 0.0 }), NZ); bolZ.frustumCulled = false; canZ.add(bolZ); bolZ.renderOrder = 5;
+  const BZ = Array.from({ length: NZ }, (_, k) => { const [r, a] = ROD18[k % 18], da = (hash(k * 2.7) - 0.5) * 1.2; return { x: Math.cos(a + da * 0.3) * (r + 0.008), z: Math.sin(a + da * 0.3) * (r + 0.008), y0: (hash(k * 5.1) - 0.5) * 1.2, k: hash(k * 9.3), sp: 0.15 + hash(k * 1.7) * 0.25, r: 0.0015 + hash(k * 3.3) * 0.0028 }; });
+  const vapZM = new THREE.MeshBasicMaterial({ color: 0xdfe6ee, transparent: true, opacity: 0, depthWrite: false });
+  const vapZ = mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.4, 32), vapZM, canZ); vapZ.renderOrder = 6;
+  // ================= v3: esplosione più realistica (nota dell'autore): getto di vapore e polvere, la piastra vola e ricade di
+  // traverso, i tappi e i tubi strappati volano, blocchi di grafite, il ponte della macchina di carico si piega
+  const DEB = [];
+  const debTubo = new THREE.CylinderGeometry(0.06, 0.06, 1.4, 8), debGraf = new THREE.BoxGeometry(0.25, 0.6, 0.25), debCls = new THREE.DodecahedronGeometry(0.35, 0);
+  const grafDM = std(0x1a1b1e, { roughness: 0.7 }), clsDM = std(0xb0aaa0, { roughness: 0.95 });
+  for (let k = 0; k < 110; k++) { const tipo = k % 3, m = mesh(tipo === 0 ? debTubo : tipo === 1 ? debGraf : debCls, tipo === 0 ? tubiM : tipo === 1 ? grafDM : clsDM, scene); m.visible = false;
+    const a = rnd() * Math.PI * 2, r = rnd() * 5, sp = 2 + rnd() * 8;
+    DEB.push({ m, p: V(Math.cos(a) * r, tipo === 1 ? 3.5 : 8.5, Math.sin(a) * r), v: V(Math.cos(a) * sp, 10 + rnd() * 22, Math.sin(a) * sp), w: V(rnd() * 9, rnd() * 9, rnd() * 9), dt: rnd() * 0.25 }); }
+  const BLAST = Array.from({ length: 60 }, (_, k) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex, color: k % 3 ? 0xf2f4f6 : 0x9a948c, transparent: true, opacity: 0, depthWrite: false })); scene.add(sp);
+    const a = hash(k * 1.1) * Math.PI * 2, e = 0.25 + hash(k * 2.2) * 1.1; return { sp, d: V(Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e)), v: 6 + hash(k * 3.3) * 14, dt: hash(k * 4.4) * 0.3, s0: 2 + hash(k * 5.5) * 3 }; });
+  const POLV = Array.from({ length: 24 }, (_, k) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex, color: 0x8a847a, transparent: true, opacity: 0, depthWrite: false })); scene.add(sp); return { sp, a: k / 24 * Math.PI * 2, r: 7 + hash(k) * 4 }; });
+  const lampoNoc = glow(0xfff2d0, scene, 30); lampoNoc.position.set(0, 6, 2);
   // ================= camera (scaletta)
+  // v3: inquadrature del reattore più larghe (si vede che è il reattore e come è collegato a separatori e pompe);
+  // pompe aperte nella B2 e nella B6; nella B8 zoom su un canale, poi stacco sull'inquadratura larga per l'esplosione
+  const ZC = [CZ.x - 0.8, 0.15, CZ.z + 0.8, CZ.x, 0.05, CZ.z];
   const CAM = track([
-    [8.6, [-25, -4.0, 15, -13.7, -7.5, 0]], [12.2, [-23, -4.5, 13, -13.7, -7.5, 0]],
-    [12.3, [4, 7, 36, 0, 0, 0]], [13.8, [3.4, 3.2, 28, 0, 0.3, 0.5]], [19.6, [3.0, 2.6, 25, 0, 0.2, 0.8]],
-    [27.6, [4.5, 11, 32, 0, 3.2, 0.5]], [35.9, [4.0, 10, 29, 0, 3.2, 0.6]],
-    [37.9, [9, 8, 54, 0, -1, 0]], [43.1, [8, 7, 48, 0, -1, 0]],
-    [46.0, [3.2, 0.5, 26, 0, -1.0, 0.6]], [49.8, [2.8, -1.0, 22, 0, -1.8, 0.8]],
-    [50.3, [3.0, 1.5, 25, 0, 0.3, 0.6]], [54.4, [3.4, 3.0, 28, 0, 1.5, 0.5]], [55.6, [10, 14, 56, 0, 6, 0]],
-    [58.3, [10, 15, 54, 0, 7, 0]], [61.5, [9, 15, 48, 0, 8, 0]]]);
+    [8.6, [-8.6, -4.6, 19.5, -13.7, -7.0, 6.4]], [12.2, [-9.4, -5.2, 17.2, -13.7, -7.2, 6.4]],
+    [12.3, [52, 40, 64, 1, -3, 0]], [15.0, [42, 32, 60, 1, -2.5, 0]], [19.6, [12, 12, 50, 0, -0.5, 0.5]],
+    [27.6, [20, 30, 68, 0, 1, 0]], [35.9, [15, 22, 56, 0, 1.5, 0]],
+    [37.9, [-8.6, -4.6, 19.5, -13.7, -7.0, 6.4]], [40.3, [-9.4, -5.2, 17.2, -13.7, -7.2, 6.4]],
+    [40.31, [52, 36, 62, 1, -3, 0]], [43.1, [44, 30, 58, 1, -2.5, 0]],
+    [46.0, [12, 10, 50, 0, -1, 0.5]], [49.8, [8, 4, 40, 0, -1.5, 0.8]],
+    [50.3, [8, 4, 40, 0, 0, 0.6]], [51.0, [4, 1.0, 22, 1.2, 0, 1.6]], [51.9, [CZ.x - 1.2, 0.3, CZ.z + 1.2, CZ.x, 0.05, CZ.z]], [52.4, ZC], [54.05, [ZC[0] + 0.05, ZC[1] + 0.02, ZC[2] + 0.05, ZC[3], ZC[4], ZC[5]]],
+    [54.06, [20, 20, 70, 0, 5, 0]], [55.6, [22, 22, 76, 0, 7, 0]],
+    [58.3, [20, 22, 72, 0, 8, 0]], [61.5, [17, 21, 64, 0, 9, 0]]]);
   const BLU = new THREE.Color(0xbfd4e6), BIANCO = new THREE.Color(0xffffff), FUEL0 = new THREE.Color(0xa8a49c), FUEL1 = new THREE.Color(0xfff0c8);
   const _m = new THREE.Matrix4(), _p = new THREE.Vector3(), _s = new THREE.Vector3(), _q = new THREE.Quaternion();
 
   let angP = 0, tPrec = null;
   function aggiorna(tn, t) {
-    const dbg = new URLSearchParams(location.search).get('cam'), c = dbg ? dbg.split(',').map(Number) : CAM(t), shake = t > 51.5 && t < 58 ? 0.06 * Math.sin(tn * 43) * (1 - ramp(t, 56, 58)) : 0;
+    const dbg = new URLSearchParams(location.search).get('cam'), c = dbg ? dbg.split(',').map(Number) : CAM(t), shake = t > T_LID && t < 58.5 ? 0.35 * Math.sin(tn * 41) * Math.exp(-(t - T_LID) * 0.9) : (t > 51.6 && t < 54.05 ? 0.002 * Math.sin(tn * 37) : 0);
     camera.position.set(c[0] + Math.sin(tn * 0.25) * 0.08 + shake, c[1] + Math.sin(tn * 0.2) * 0.05 + shake * 0.7, c[2]); camera.lookAt(c[3], c[4], c[5]);
-    const Pw = potenza(t), Vd = vuoto(t), G = giri(t), vap = smooth(ramp(t, 51.8, 53.6));
+    const Pw = potenza(t), Vd = vuoto(t), G = giri(t), vap = smooth(ramp(t, 51.8, 53.6)), ul0 = t - T_LID;
     fuelM.emissiveIntensity = 0.15 + 0.6 * Pw + 1.2 * ramp(t, 51, 52.5); fuelM.color.copy(FUEL0).lerp(FUEL1, ramp(t, 51.5, 54));
     coreL.intensity = 4 + 18 * Pw + 30 * ramp(t, 51, 53);
     coreGl.forEach((g, i) => { g.material.opacity = 0.05 + 0.22 * Pw * (0.85 + 0.15 * Math.sin(tn * 4 + i)); });
@@ -203,13 +270,48 @@ export function creaRbmk(renderer) {
       _p.set(l.x, yTip + 0.25 + 3, l.z); _m.compose(_p, _q, _s); absI.setMatrixAt(k, _m);
     });
     dispI.instanceMatrix.needsUpdate = absI.instanceMatrix.needsUpdate = true;
-    // piastra superiore che salta (B8): si alza e si gira quasi di taglio
+    // ---- zoom sul canale (B8): spengo bagliori e bolle grandi che coprirebbero il primo piano
+    canZ.visible = t > 51.2 && t < 54.06;
+    const zoom = t > 51.6 && t < 54.06;
+    bubs.visible = !zoom; coreGl.forEach(g => { g.visible = !zoom; }); fondoGl.forEach(g => { g.visible = !zoom; });
+    if (zoom) { coreL.intensity = 2; fuelM.emissiveIntensity = 0.3; }
+    if (ul0 > 0) { const k = smooth(ramp(ul0, 0.5, 3)); fuelM.color.copy(FUEL1).lerp(new THREE.Color(0xff8a3a), k); fuelM.emissiveIntensity = lerp(1.6, 0.9, k); coreL.intensity = lerp(40, 18, k); tubeM.color.set(0x8a6a5a); tubeM.opacity = 0.35; }
+    monc.visible = ul0 > 0;
+    if (canZ.visible) {
+      const nasc = smooth(ramp(t, 52.1, 53.2)), vz = smooth(ramp(t, 53.1, 53.9));
+      barZM.emissiveIntensity = 0.15 + 0.6 * ramp(t, 52.5, 54);
+      BZ.forEach((b, k) => { const on = b.k < 0.08 + 0.92 * nasc, cresc = 1 + 1.6 * nasc, y = b.y0 + ((tn * b.sp * (1 + 2 * nasc) + b.k * 3) % 1.2) - 0.1;
+        _p.set(b.x * (1 + 0.3 * nasc * Math.sin(tn * 5 + k)), y, b.z * (1 + 0.3 * nasc * Math.cos(tn * 4 + k))); _s.setScalar(on ? b.r * cresc : 1e-5); _m.compose(_p, _q, _s); bolZ.setMatrixAt(k, _m); });
+      bolZ.instanceMatrix.needsUpdate = true; vapZM.opacity = 0.75 * vz; acquaZM.opacity = 0.35 * (1 - vz);
+    }
+    // ---- piastra superiore (B8): sale girando, poi ricade di traverso sul pozzo
     const ul = t - T_LID;
-    if (ul > 0) { const k = easeOut(ramp(ul, 0, 0.9), 2.4); elena.position.set(-1.5 * k, 9 * k - 2.5 * smooth(ramp(ul, 0.9, 2.2)) * k, -1 * k); elena.rotation.set(-0.25 * k, 0.2 * k, 1.15 * k); elenaIn.position.set(0, 0, 0); }
-    else { elena.position.set(0, 0, 0); elena.rotation.set(0, 0, 0); }
-    setTubi(ul > 0 ? 7.3 : altoTubo);   // dopo il salto i canali restano strappati sopra la piastra
+    if (ul > 0) {
+      const su = easeOut(ramp(ul, 0, 1.0), 2.2), giu = smooth(ramp(ul, 1.0, 2.3)), y = 15 * su - 10 * giu * giu;
+      elena.position.set(-2.2 * su + 0.6 * giu, y, -1.2 * su + 0.4 * giu);
+      elena.rotation.set(-0.35 * su + 0.1 * giu, 0.25 * su, 1.05 * su + 0.25 * giu);
+    } else { elena.position.set(0, 0, 0); elena.rotation.set(0, 0, 0); }
+    setTubi(ul > 0 ? 6.8 : altoTubo);   // dopo il salto i canali restano strappati
+    tubiSW.visible = ul <= 0;
+    // tappi: fermi sul pavimento, poi volano
+    { const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
+      capsOk.forEach((l, k) => { const c = CAPV[k], u = Math.max(0, ul - c.dt);
+        if (ul <= 0) { m.makeTranslation(l.x, pavY + 0.04, l.z); }
+        else { const y = pavY + 0.04 + c.v.y * u - 9.8 * u * u * 0.5; q.setFromEuler(e.set(c.w.x * u, c.w.y * u, c.w.z * u)); m.compose(V(l.x + c.v.x * u, Math.max(-11.5, y), l.z + c.v.z * u), q, V(1, 1, 1)); }
+        caps.setMatrixAt(k, m); });
+      caps.instanceMatrix.needsUpdate = true; }
+    // detriti, getto di vapore, polvere alla ricaduta, lampo nel nocciolo, ponte che si piega
+    DEB.forEach(d => { const u = ul - d.dt; d.m.visible = u > 0 && u < 5; if (!d.m.visible) return;
+      const y = d.p.y + d.v.y * u - 4.9 * u * u; d.m.position.set(d.p.x + d.v.x * u, Math.max(-11.5, y), d.p.z + d.v.z * u); d.m.rotation.set(d.w.x * u, d.w.y * u, d.w.z * u); });
+    BLAST.forEach(b => { const u = ul - b.dt; b.sp.visible = u > 0; if (!u || u <= 0) return;
+      const k = 1 - Math.exp(-u * 1.6); b.sp.position.set(b.d.x * b.v * k * 0.8, 6 + b.d.y * b.v * k * 1.2 + u * 1.5, b.d.z * b.v * k * 0.8);
+      b.sp.scale.setScalar(b.s0 + 9 * k); b.sp.material.opacity = 0.75 * Math.min(1, u * 8) * Math.max(0, 1 - u / 6); });
+    POLV.forEach(p => { const u = ul - 2.25; p.sp.visible = u > 0; if (u <= 0) return; const k = 1 - Math.exp(-u * 1.2);
+      p.sp.position.set(Math.cos(p.a) * p.r * (0.7 + 0.5 * k), 8 + 3 * k, Math.sin(p.a) * p.r * (0.7 + 0.5 * k)); p.sp.scale.setScalar(4 + 6 * k); p.sp.material.opacity = 0.6 * Math.min(1, u * 5) * Math.max(0, 1 - u / 4); });
+    lampoNoc.material.opacity = ul > 0 ? 0.7 * Math.exp(-ul * 3.0) : 0; lampoNoc.scale.setScalar(30 + 20 * Math.max(0, ul));
+    { const g = smooth(ramp(ul, 0.3, 1.4)); gru.rotation.z = -0.22 * g; gru.position.y = pavY - 3.5 * g; }
     PUFF.forEach(f => {
-      const age = (tn * 0.3 + f.ph) % 1, on = t > T_LID ? smooth(ramp(t, T_LID, T_LID + 0.4)) : 0;
+      const age = (tn * 0.3 + f.ph) % 1, on = t > T_LID + 1.5 ? smooth(ramp(t, T_LID + 1.5, T_LID + 2.5)) : 0;
       f.s.visible = on > 0.01; if (!f.s.visible) return;
       f.s.position.set(f.x + age * 1.5, 4.5 + age * 12, f.z); f.s.scale.setScalar(2 + age * 7); f.s.material.opacity = 0.55 * on * Math.min(1, age * 5) * (1 - age);
     });
@@ -220,7 +322,22 @@ export function creaRbmk(renderer) {
     h2.instanceMatrix.needsUpdate = true;
     h2Glow.material.opacity = 0.45 * smooth(ramp(t, 59.5, 61.4)) * (t < 61.6 ? 1 : 0);
     if (tPrec !== null) angP += (tn - tPrec) * 9 * G; tPrec = tn;   // angolo integrato: rallenta senza tornare indietro
-    PUMPS.forEach((p, i) => { p.giunto.rotation.y = angP + i; });
+    // pompe aperte (trasparenti) nelle due inquadrature delle pompe: B2 (dal 9,4) e B6 (dal 38,2)
+    const tr = Math.max(smooth(ramp(t, 9.4, 10.3)) * (t < 12.3 ? 1 : 0), smooth(ramp(t, 38.1, 38.8)) * (t < 40.4 ? 1 : 0));
+    casM.opacity = casScM.opacity = 1 - 0.8 * tr; motM.opacity = 1 - 0.84 * tr; casM.depthWrite = casScM.depthWrite = motM.depthWrite = tr < 0.01;
+    acquaPM.opacity = 0.2 * tr;
+    PUMPS.forEach((p, i) => {
+      p.giunto.rotation.y = angP + i; p.dentro.visible = tr > 0.01; if (!p.dentro.visible) return;
+      p.rotore.rotation.y = angP + i;
+      p.parts.forEach(q => {
+        const u = (q.ph + angP * 0.045) % 1;
+        if (u < 0.35) { const v = u / 0.35; q.m.position.set(Math.cos(q.w * 6.28) * 0.12, lerp(-1.25, -0.1, v), Math.sin(q.w * 6.28) * 0.12); }
+        else { const v = (u - 0.35) / 0.65, a = angP + i + q.w * 6.28 + v * 2.5, r = 0.3 + 0.62 * Math.min(1, v / 0.7);
+          q.m.position.set(Math.cos(a) * r, -0.05, Math.sin(a) * r);
+          if (v > 0.7) q.m.position.lerp(V(-p.s * 1.35, -0.2, 0), (v - 0.7) / 0.3); }
+        q.m.scale.setScalar(tr);
+      });
+    });
     carrello.position.x = 3.5 + 0.3 * Math.sin(tn * 0.2);
   }
   return { scene, camera, aggiorna };

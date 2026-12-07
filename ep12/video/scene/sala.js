@@ -1,116 +1,152 @@
-// Puntata 12 — SALA CONTROLLO giocattolo (3,9–5,1: orologio 1:20; 36,05–37,9: orologio 1:23; 43,1–46,0: il pulsante).
-// Pannelli grigio-verdi con il muro di lucine, il quadro circolare del nocciolo, l'orologio digitale rosso sulla parete,
-// il banco dei comandi. B7: primo piano sul grande pulsante rotondo sotto il coperchio (senza scritte), una mano giocattolo lo preme.
-import { THREE, W, H, V, clamp01, smooth, ramp, lerp, hash, track, setSeed, rnd, std, basic, mesh, glow, gradientBg, lights, addFade } from '/comune/base.js';
+// Puntata 12 — SALA CONTROLLO del blocco 4 (3,9–5,1: orologio 1:20; 36,05–37,9: orologio 1:23; 43,1–46,0: il pulsante).
+// v3 (nota dell'autore: «rendi il quadro di comando più realistico»). Misure in metri. Parete a pannelli su tre lati spezzati
+// (centro e due ali inclinate), alta 2,6 m, color grigio-verde; ogni pannello disegnato su canvas: schema sinottico con le
+// linee colorate e le lampadine, strumenti a profilo con l'indice rosso, quadranti tondi, registratori a carta, file di
+// chiavi. Al centro il quadro delle barre di controllo: quadranti tondi disposti come la pianta del nocciolo (le lancette
+// seguono le barre). Sopra, l'orologio digitale. Davanti, il banco inclinato con le chiavi nere, le lampade e, sotto il
+// coperchio trasparente, il pulsante rotondo di emergenza. Soffitto con le plafoniere, pavimento di linoleum, sedie.
+import { THREE, W, H, V, clamp01, smooth, ramp, lerp, hash, track, setSeed, std, basic, mesh, glow, gradientBg, addFade } from '/comune/base.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { ambiente } from './materiali.js';
+import { inserimento } from './curve.js';
 
 export const T_PREME = 44.35;
+const VERDINO = '#b7c3b4';
+
+// pannello disegnato su canvas (larghezza 0,8 m, altezza 2,6 m: 256 × 832 px); tipo: 0 sinottico, 1 strumenti, 2 registratori
+function texPannello(tipo, seed) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 832; const g = c.getContext('2d'), R = k => hash(seed * 13.1 + k);
+  g.fillStyle = VERDINO; g.fillRect(0, 0, 256, 832);
+  g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(0, 0, 3, 832); g.fillStyle = 'rgba(255,255,255,0.25)'; g.fillRect(253, 0, 3, 832);
+  g.fillStyle = '#5c665c'; g.fillRect(0, 0, 256, 40); for (let i = 0; i < 4; i++) { g.fillStyle = '#e8e4d4'; g.fillRect(12 + i * 60, 12, 48, 16); }
+  let y = 52;
+  if (tipo === 0) {   // schema sinottico: linee colorate con le lampadine quadrate
+    const cols = ['#c43a2a', '#2a6ac4', '#2a8a4a', '#d0a020'];
+    for (let k = 0; k < 7; k++) { g.strokeStyle = cols[k % 4]; g.lineWidth = 5; g.beginPath(); const x0 = 20 + R(k) * 60, yy = y + 20 + k * 44; g.moveTo(x0, yy); g.lineTo(140 + R(k + 9) * 90, yy); g.lineTo(140 + R(k + 9) * 90, yy + 30 * (R(k + 3) - 0.3)); g.stroke();
+      for (let q = 0; q < 3; q++) { const lx = x0 + 30 + q * 50; g.fillStyle = R(k * 7 + q) < 0.3 ? '#f4f0c8' : '#3c443c'; g.fillRect(lx - 7, yy - 7, 14, 14); g.strokeStyle = '#222'; g.lineWidth = 1.5; g.strokeRect(lx - 7, yy - 7, 14, 14); } }
+    y += 330;
+  } else {             // strumenti a profilo con la scala e l'indice rosso, poi quadranti tondi
+    for (let k = 0; k < 4; k++) { const x = 18 + k * 58; g.fillStyle = '#2a2e2a'; g.fillRect(x - 3, y - 3, 46, 156); g.fillStyle = '#f2efe4'; g.fillRect(x, y, 40, 150);
+      g.fillStyle = '#111'; for (let s = 0; s <= 10; s++) g.fillRect(x + 4, y + 10 + s * 13, s % 5 ? 8 : 14, 1.5); g.fillStyle = '#d02a1a'; g.fillRect(x + 4, y + 20 + R(k) * 110, 30, 3); }
+    y += 175;
+    for (let r = 0; r < 2; r++) for (let k = 0; k < 3; k++) { const cx = 46 + k * 82, cy = y + 40 + r * 88; g.fillStyle = '#2a2e2a'; g.beginPath(); g.arc(cx, cy, 36, 0, 6.29); g.fill(); g.fillStyle = '#f2efe4'; g.beginPath(); g.arc(cx, cy, 31, 0, 6.29); g.fill();
+      g.strokeStyle = '#111'; g.lineWidth = 1.5; for (let s = 0; s <= 8; s++) { const a = Math.PI * (0.8 + s * 0.175); g.beginPath(); g.moveTo(cx + Math.cos(a) * 24, cy + Math.sin(a) * 24); g.lineTo(cx + Math.cos(a) * 30, cy + Math.sin(a) * 30); g.stroke(); }
+      const a = Math.PI * (0.8 + R(r * 5 + k) * 1.4); g.lineWidth = 2.5; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(a) * 26, cy + Math.sin(a) * 26); g.stroke(); }
+    y += 190;
+  }
+  if (tipo === 2 || tipo === 0) {   // registratori a carta
+    for (let k = 0; k < 2; k++) { const x = 16 + k * 116; g.fillStyle = '#2a2e2a'; g.fillRect(x - 4, y - 4, 108, 128); g.fillStyle = '#f6f2e2'; g.fillRect(x, y, 100, 120);
+      g.strokeStyle = 'rgba(200,80,80,0.35)'; g.lineWidth = 1; for (let s = 0; s < 10; s++) { g.beginPath(); g.moveTo(x + s * 10, y); g.lineTo(x + s * 10, y + 120); g.stroke(); g.beginPath(); g.moveTo(x, y + s * 12); g.lineTo(x + 100, y + s * 12); g.stroke(); }
+      ['#c02020', '#2040c0', '#208030'].forEach((col, q) => { g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); let px = x + 20 + q * 25; for (let s = 0; s <= 24; s++) { px += (R(k * 50 + q * 7 + s) - 0.5) * 8; px = Math.min(x + 95, Math.max(x + 5, px)); s ? g.lineTo(px, y + s * 5) : g.moveTo(px, y); } g.stroke(); }); }
+    y += 140;
+  } else y += 10;
+  while (y < 760) { for (let k = 0; k < 6; k++) { const x = 24 + k * 40; g.fillStyle = '#1c1c1c'; g.beginPath(); g.ellipse(x, y + 14, 9, 13, 0, 0, 6.29); g.fill(); g.fillStyle = R(y + k) < 0.25 ? '#f0e8b0' : R(y + k * 3) < 0.15 ? '#e05040' : '#4a524a'; g.fillRect(x - 6, y - 10, 12, 8); } y += 46; }
+  g.fillStyle = '#7d877c'; g.fillRect(0, 780, 256, 52);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+function texBanco(seed) {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 256; const g = c.getContext('2d');
+  g.fillStyle = '#a9b6a6'; g.fillRect(0, 0, 1024, 256); g.fillStyle = '#5c665c'; g.fillRect(0, 0, 1024, 14);
+  for (let r = 0; r < 4; r++) for (let k = 0; k < 30; k++) { const x = 20 + k * 33.5, y = 40 + r * 52, h = hash(seed + r * 37 + k);
+    if (h < 0.5) { g.fillStyle = '#1a1a1a'; g.beginPath(); g.ellipse(x, y + 8, 7, 11, 0, 0, 6.29); g.fill(); } else if (h < 0.75) { g.fillStyle = h < 0.6 ? '#f2eab8' : '#3c443c'; g.beginPath(); g.arc(x, y + 8, 7, 0, 6.29); g.fill(); g.strokeStyle = '#222'; g.stroke(); } else { g.fillStyle = '#e8e4d4'; g.fillRect(x - 12, y, 24, 10); } }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
 
 export function creaSala(renderer) {
   setSeed(1202);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, W / H, 0.05, 100); scene.add(camera); addFade(camera);
-  gradientBg(scene, 0x3a4a46, 0x1c2624);
-  lights(scene, 0.6); scene.environment = ambiente(renderer); scene.environmentIntensity = 0.15;
-  { const p = new THREE.PointLight(0xfff2dc, 30, 12); p.position.set(0, 3.2, 2.5); scene.add(p); }
-  // pareti e pavimento
-  const panM = std(0x8aa596, { roughness: 0.7 }), panDarkM = std(0x6c8678, { roughness: 0.7 }), floorM = std(0x4a4e52, { roughness: 0.9 });
-  mesh(new THREE.PlaneGeometry(12, 6), panM, scene, V(0, 2.2, -2.05));
-  mesh(new THREE.PlaneGeometry(12, 8), floorM, scene, V(0, -0.8, 1)).rotation.x = -Math.PI / 2;
-  // file di pannelli con il muro di lucine
-  const LUCI = [];
-  const lampM = new THREE.MeshBasicMaterial({ color: 0xffffff });
-  const lampGeo = new THREE.PlaneGeometry(0.07, 0.05);
-  const inst = new THREE.InstancedMesh(lampGeo, lampM, 900); inst.frustumCulled = false; scene.add(inst);
-  const COL = [0xf4f0d0, 0xf4f0d0, 0xf4f0d0, 0x7ad08a, 0xff6a50, 0xf4f0d0].map(c => new THREE.Color(c));
-  let k = 0; const mtx = new THREE.Matrix4();
-  for (const [x0, x1, y0, y1] of [[-3.2, -1.25, 0.6, 3.4], [1.25, 3.2, 0.6, 3.4], [-1.2, 1.2, 3.0, 3.6]]) {
-    mesh(new RoundedBoxGeometry(x1 - x0 + 0.12, y1 - y0 + 0.12, 0.06, 2, 0.02), panDarkM, scene, V((x0 + x1) / 2, (y0 + y1) / 2, -2.0));
-    for (let y = y0 + 0.06; y < y1 - 0.03 && k < 900; y += 0.11) for (let x = x0 + 0.06; x < x1 - 0.03 && k < 900; x += 0.12) {
-      mtx.makeTranslation(x, y, -1.96); inst.setMatrixAt(k, mtx); LUCI.push({ c: COL[Math.floor(rnd() * COL.length)], ph: rnd() * 10, sp: 0.3 + rnd() * 1.2, on: rnd() }); k++;
-    }
-  }
-  inst.count = k;
-  // file di strumenti a lancetta (quadranti bianchi con la lancetta nera) sopra i pannelli
-  { const qg = new THREE.CircleGeometry(0.075, 20), nIn = new THREE.InstancedMesh(qg, new THREE.MeshBasicMaterial({ color: 0xf2f0e6 }), 120); scene.add(nIn);
-    const ag = new THREE.PlaneGeometry(0.008, 0.06); ag.translate(0, 0.03, 0); const aIn = new THREE.InstancedMesh(ag, new THREE.MeshBasicMaterial({ color: 0x111111 }), 120); scene.add(aIn);
-    const bezel = new THREE.InstancedMesh(new THREE.RingGeometry(0.075, 0.092, 20), std(0x2a2f33, { metalness: 0.5, roughness: 0.4 }), 120); scene.add(bezel);
-    let n = 0; const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
-    for (const [x0, x1, y] of [[-3.1, -1.3, 3.6], [-3.1, -1.3, 3.83], [1.3, 3.1, 3.6], [1.3, 3.1, 3.83], [-1.1, 1.1, 3.85]]) for (let x = x0; x <= x1 && n < 120; x += 0.21) {
-      m.makeTranslation(x, y, -1.955); nIn.setMatrixAt(n, m); bezel.setMatrixAt(n, m);
-      q.setFromEuler(e.set(0, 0, (hash(n * 2.3) - 0.5) * 2)); m.compose(V(x, y, -1.95), q, V(1, 1, 1)); aIn.setMatrixAt(n, m); n++; }
-    nIn.count = aIn.count = bezel.count = n; }
-  // tubi fluorescenti sul soffitto
-  for (let i = 0; i < 5; i++) for (let k = 0; k < 4; k++) { mesh(new THREE.BoxGeometry(1.2, 0.05, 0.12), basic(0xf4f6ff), scene, V(-3 + k * 2, 5.2, -1.6 + i * 1.0)); }
-  mesh(new THREE.PlaneGeometry(12, 6), std(0xd8dcd6, { roughness: 0.9 }), scene, V(0, 5.25, 1)).rotation.x = Math.PI / 2;
-  // quadro circolare del nocciolo (al centro): tanti quadratini nel cerchio
-  const quadro = new THREE.Group(); quadro.position.set(0, 1.75, -1.98); scene.add(quadro);
-  mesh(new THREE.CircleGeometry(1.05, 64), std(0x3c4a46, { roughness: 0.6 }), quadro, V(0, 0, 0));
-  mesh(new THREE.TorusGeometry(1.05, 0.05, 10, 64), std(0xb8c4c0, { metalness: 0.5, roughness: 0.4 }), quadro, V(0, 0, 0.01));
-  const qInst = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.075, 0.075), new THREE.MeshBasicMaterial({ color: 0xffffff }), 700); qInst.frustumCulled = false; quadro.add(qInst);
-  let q = 0; const QD = [];
-  for (let y = -0.95; y <= 0.95; y += 0.09) for (let x = -0.95; x <= 0.95; x += 0.09) if (Math.hypot(x, y) < 0.96 && q < 700) { mtx.makeTranslation(x, y, 0.02); qInst.setMatrixAt(q, mtx); QD.push({ ctrl: hash(q * 1.7) < 0.12, ph: rnd() * 10 }); q++; }
-  qInst.count = q;
-  // orologio digitale rosso sulla parete
-  const clk = document.createElement('canvas'); clk.width = 512; clk.height = 220; const cg = clk.getContext('2d');
+  scene.environment = ambiente(renderer); scene.environmentIntensity = 0.25;
+  gradientBg(scene, 0xcfd3cf, 0xbfc3bf);
+  scene.add(new THREE.HemisphereLight(0xf4f6f0, 0x6a6458, 1.1));
+  const top = new THREE.DirectionalLight(0xfffaf0, 1.2); top.position.set(1, 6, 4); scene.add(top);
+  const ZW = -3.0, LATI = [[0, ZW, 6.4, 0], [-4.45, ZW + 1.3, 3.0, 0.72], [4.45, ZW + 1.3, 3.0, -0.72]];
+  const pannM = [0, 1, 2, 1, 0, 2, 1].map((tp, i) => std(0xffffff, { map: texPannello(tp, i + 1), roughness: 0.55, metalness: 0.05 }));
+  const sopraM = std(0xd8dad2, { roughness: 0.9 });
+  let np = 0;
+  LATI.forEach(([cx, cz, w, ry]) => {
+    const g = new THREE.Group(); g.position.set(cx, 0, cz); g.rotation.y = ry; scene.add(g);
+    const n = Math.round(w / 0.8);
+    for (let k = 0; k < n; k++) { const x = -w / 2 + 0.4 + k * 0.8;
+      if (!(ry === 0 && Math.abs(x) < 1.25)) mesh(new THREE.PlaneGeometry(0.8, 2.6), pannM[np++ % pannM.length], g, V(x, 1.3, 0));
+      if (!(ry === 0 && Math.abs(x - 0.4) < 1.3)) mesh(new THREE.BoxGeometry(0.02, 2.6, 0.04), std(0x7d877c), g, V(x - 0.4, 1.3, 0.02)); }
+    mesh(new THREE.PlaneGeometry(w, 1.2), sopraM, g, V(0, 3.2, 0));
+    mesh(new THREE.BoxGeometry(w, 0.1, 0.12), std(0x6c766b), g, V(0, 2.62, 0.04));
+  });
+  // quadro centrale delle barre: quadranti tondi disposti a cerchio
+  const quadro = new THREE.Group(); quadro.position.set(0, 1.62, ZW + 0.01); quadro.scale.setScalar(0.82); scene.add(quadro);
+  mesh(new THREE.PlaneGeometry(2.5, 2.6), std(0x9fac9c, { roughness: 0.6 }), quadro, V(0, -0.25, 0));
+  mesh(new THREE.RingGeometry(0.98, 1.02, 96), basic(0x4a544a), quadro, V(0, 0, 0.002));
+  const QD = []; for (let y = -0.94; y <= 0.95; y += 0.125) for (let x = -0.94; x <= 0.95; x += 0.125) if (Math.hypot(x, y) < 0.95) QD.push({ x, y, gr: Math.floor(hash(QD.length * 3.7) * 4) });
+  const NQ = QD.length;
+  const faccia = new THREE.InstancedMesh(new THREE.CircleGeometry(0.05, 20), new THREE.MeshBasicMaterial({ color: 0xf2efe4 }), NQ);
+  const cornice = new THREE.InstancedMesh(new THREE.RingGeometry(0.05, 0.06, 20), std(0x2a2e2a, { metalness: 0.5, roughness: 0.4 }), NQ);
+  const agoGeo = new THREE.PlaneGeometry(0.006, 0.042); agoGeo.translate(0, 0.021, 0);
+  const aghi = new THREE.InstancedMesh(agoGeo, new THREE.MeshBasicMaterial({ color: 0x111111 }), NQ);
+  quadro.add(faccia, cornice, aghi);
+  { const m = new THREE.Matrix4(); QD.forEach((d, k) => { m.makeTranslation(d.x, d.y, 0.004); faccia.setMatrixAt(k, m); m.makeTranslation(d.x, d.y, 0.006); cornice.setMatrixAt(k, m); }); }
+  const INS = [0, 1, 2, 3].map(inserimento);
+  // tre strumenti grandi sotto il quadro (potenza)
+  const potQ = [-0.7, 0, 0.7].map(x => { const g = new THREE.Group(); g.position.set(x, -1.18, 0.01); quadro.add(g);
+    mesh(new THREE.BoxGeometry(0.5, 0.36, 0.04), std(0x2a2e2a), g); mesh(new THREE.PlaneGeometry(0.44, 0.3), basic(0xf2efe4), g, V(0, 0, 0.025));
+    for (let s = 0; s <= 10; s++) { const a = Math.PI * (0.85 - s * 0.07); mesh(new THREE.PlaneGeometry(0.004, s % 5 ? 0.02 : 0.035), basic(0x111111), g, V(Math.cos(a) * 0.2, -0.12 + Math.sin(a) * 0.2, 0.027)).rotation.z = a - Math.PI / 2; }
+    const ag = new THREE.Group(); ag.position.set(0, -0.12, 0.03); g.add(ag); const gg = new THREE.PlaneGeometry(0.006, 0.2); gg.translate(0, 0.1, 0); mesh(gg, basic(0xd02a1a), ag); return ag; });
+  // orologio digitale
+  const clk = document.createElement('canvas'); clk.width = 512; clk.height = 200; const cg = clk.getContext('2d');
   const clkTex = new THREE.CanvasTexture(clk); clkTex.colorSpace = THREE.SRGBColorSpace;
-  const orologio = new THREE.Group(); orologio.position.set(1.85, 3.95, -1.9); scene.add(orologio);
-  mesh(new RoundedBoxGeometry(1.25, 0.58, 0.12, 2, 0.04), std(0x22262a, { roughness: 0.5 }), orologio);
-  mesh(new THREE.PlaneGeometry(1.1, 0.47), new THREE.MeshBasicMaterial({ map: clkTex }), orologio, V(0, 0, 0.065));
-  const clkG = glow(0xff3020, orologio, 1.6); clkG.position.z = 0.1; clkG.material.opacity = 0.35;
+  const orologio = new THREE.Group(); orologio.position.set(0, 2.95, ZW + 0.06); scene.add(orologio);
+  mesh(new RoundedBoxGeometry(0.9, 0.36, 0.1, 2, 0.02), std(0x1e2024, { roughness: 0.5 }), orologio);
+  mesh(new THREE.PlaneGeometry(0.8, 0.3), new THREE.MeshBasicMaterial({ map: clkTex }), orologio, V(0, 0, 0.052));
+  const clkG = glow(0xff3020, orologio, 1.0); clkG.position.z = 0.1; clkG.material.opacity = 0.25;
   let clkTxt = '';
-  const scriviOra = s => { if (s === clkTxt) return; clkTxt = s; cg.fillStyle = '#120606'; cg.fillRect(0, 0, 512, 220); cg.font = '700 170px Poppins'; cg.textAlign = 'center'; cg.textBaseline = 'middle'; cg.shadowColor = '#ff2a1a'; cg.shadowBlur = 24; cg.fillStyle = '#ff3a26'; cg.fillText(s, 256, 118); clkTex.needsUpdate = true; };
-  // banco dei comandi, inclinato
-  const banco = new THREE.Group(); banco.position.set(0, -0.1, 0.4); scene.add(banco);
-  const bancoM = std(0x9cb3a6, { roughness: 0.6 });
-  mesh(new RoundedBoxGeometry(5.6, 0.9, 1.0, 2, 0.06), bancoM, banco, V(0, -0.2, 0));
-  const piano = new THREE.Group(); piano.position.set(0, 0.28, 0); piano.rotation.x = 0.35; banco.add(piano);
-  mesh(new RoundedBoxGeometry(5.6, 0.08, 1.1, 2, 0.03), panDarkM, piano);
-  // file di tasti e levette sul piano
-  const tastoGeo = new THREE.CylinderGeometry(0.035, 0.035, 0.04, 12);
-  for (let i = 0; i < 70; i++) { const x = -2.6 + (i % 35) * 0.15, z = -0.35 + Math.floor(i / 35) * 0.22; if (Math.abs(x - 0.35) < 0.45) continue; mesh(tastoGeo, std([0xe8e2d0, 0x3a3a3a, 0xd84a3a, 0x4a8a5a][i % 4]), piano, V(x, 0.06, z)); }
-  // il PULSANTE di emergenza: rosso, grande, sotto un coperchio trasparente aperto (senza scritte)
-  const puls = new THREE.Group(); puls.position.set(0.35, 0.05, 0.12); piano.add(puls);
-  mesh(new THREE.CylinderGeometry(0.2, 0.22, 0.05, 32), std(0xf0c838, { roughness: 0.5 }), puls, V(0, 0.02, 0));   // base gialla
-  const bottone = mesh(new THREE.CylinderGeometry(0.13, 0.14, 0.1, 32), std(0xe0301e, { roughness: 0.35, emissive: 0x801008, emissiveIntensity: 0.3 }), puls, V(0, 0.09, 0));
-  const coperchio = new THREE.Group(); coperchio.position.set(0, 0.05, -0.24); puls.add(coperchio);
-  mesh(new RoundedBoxGeometry(0.5, 0.2, 0.48, 3, 0.04), new THREE.MeshStandardMaterial({ color: 0xdff0ff, transparent: true, opacity: 0.3, roughness: 0.05, depthWrite: false }), coperchio, V(0, 0.1, 0.24));
-  coperchio.rotation.x = -1.6;
-  const pulsG = glow(0xff4030, puls, 0.9); pulsG.position.y = 0.2;
-  // la mano giocattolo: palmo arrotondato e un dito che preme
-  const mano = new THREE.Group(); mano.scale.setScalar(0.75); scene.add(mano);
-  const manoM = std(0xf2c8a8, { roughness: 0.65 });
-  mesh(new RoundedBoxGeometry(0.34, 0.16, 0.4, 4, 0.07), manoM, mano, V(0, 0.18, -0.02));
-  const dito = mesh(new THREE.CapsuleGeometry(0.05, 0.16, 6, 12), manoM, mano, V(0, 0.07, 0.12)); dito.rotation.x = 0.5;
-  mesh(new THREE.CapsuleGeometry(0.045, 0.1, 6, 12), manoM, mano, V(0.17, 0.14, 0.04)).rotation.z = 0.8;
-  mesh(new THREE.CylinderGeometry(0.15, 0.17, 0.5, 20), std(0x4a6a8a, { roughness: 0.8 }), mano, V(0, 0.38, -0.3)).rotation.x = -0.9;   // manica
-  // camera: larga sulla parete con l'orologio; nella B7 primo piano sul pulsante
-  const CAM = track([[3.9, [1.0, 2.9, 6.4, 1.25, 2.95, -2]], [5.1, [1.15, 3.0, 5.9, 1.4, 3.05, -2]],
-    [36.0, [1.0, 2.9, 6.4, 1.25, 2.95, -2]], [37.9, [1.15, 3.0, 5.9, 1.4, 3.05, -2]],
-    [43.1, [1.0, 2.2, 4.0, 0.35, 0.4, 0.4]], [46.0, [0.8, 1.9, 3.3, 0.35, 0.33, 0.4]]]);
-  const posPuls = () => puls.getWorldPosition(new THREE.Vector3());
+  const scriviOra = s => { if (s === clkTxt) return; clkTxt = s; cg.fillStyle = '#100404'; cg.fillRect(0, 0, 512, 200); cg.font = '700 160px Poppins'; cg.textAlign = 'center'; cg.textBaseline = 'middle'; cg.shadowColor = '#ff2a1a'; cg.shadowBlur = 20; cg.fillStyle = '#ff3a26'; cg.fillText(s, 256, 108); clkTex.needsUpdate = true; };
+  // soffitto e pavimento
+  mesh(new THREE.PlaneGeometry(16, 10), std(0xe2e4de, { roughness: 0.9 }), scene, V(0, 3.8, 1)).rotation.x = Math.PI / 2;
+  for (let i = -3; i <= 3; i++) for (let k = 0; k < 4; k++) mesh(new THREE.BoxGeometry(1.1, 0.04, 0.5), basic(0xf8f8f0), scene, V(i * 1.6, 3.78, -2.2 + k * 1.5));
+  { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#8a7660'; g.fillRect(0, 0, 256, 256); for (let i = 0; i < 400; i++) { g.fillStyle = `rgba(0,0,0,${hash(i) * 0.08})`; g.fillRect(hash(i * 3) * 256, hash(i * 7) * 256, 40, 3); } g.strokeStyle = 'rgba(0,0,0,0.25)'; g.strokeRect(0, 0, 256, 256);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(12, 8);
+    mesh(new THREE.PlaneGeometry(16, 10), std(0xffffff, { map: t, roughness: 0.6 }), scene, V(0, 0, 1)).rotation.x = -Math.PI / 2; }
+  // banco inclinato
+  const bancoTop = std(0xffffff, { map: texBanco(3), roughness: 0.55 }), bancoM = std(0xa3b0a0, { roughness: 0.6 });
+  [[0, ZW + 1.1, 5.6, 0], [-3.9, ZW + 2.35, 2.6, 0.72], [3.9, ZW + 2.35, 2.6, -0.72]].forEach(([cx, cz, w, ry]) => {
+    const g = new THREE.Group(); g.position.set(cx, 0, cz); g.rotation.y = ry; scene.add(g);
+    mesh(new RoundedBoxGeometry(w, 0.75, 0.7, 2, 0.02), bancoM, g, V(0, 0.375, 0));
+    const piano = mesh(new THREE.BoxGeometry(w, 0.04, 0.62), bancoTop, g, V(0, 0.86, -0.05)); piano.rotation.x = 0.32;
+    mesh(new THREE.BoxGeometry(w, 0.05, 0.12), std(0x5c665c), g, V(0, 0.78, 0.3));
+  });
+  // pulsante di emergenza
+  const puls = new THREE.Group(); puls.position.set(0.45, 0.9, ZW + 1.02); puls.rotation.x = 0.32; scene.add(puls);
+  mesh(new THREE.CylinderGeometry(0.06, 0.065, 0.015, 32), std(0xe8c030, { roughness: 0.5 }), puls, V(0, 0.012, 0));
+  const bottone = mesh(new THREE.CylinderGeometry(0.035, 0.038, 0.03, 32), std(0xd02a1a, { roughness: 0.35, emissive: 0x801008, emissiveIntensity: 0.2 }), puls, V(0, 0.03, 0));
+  const cop = new THREE.Group(); cop.position.set(0, 0.02, -0.07); puls.add(cop);
+  mesh(new RoundedBoxGeometry(0.13, 0.05, 0.13, 3, 0.012), new THREE.MeshStandardMaterial({ color: 0xdff0ff, transparent: true, opacity: 0.3, roughness: 0.05, depthWrite: false }), cop, V(0, 0.025, 0.065));
+  cop.rotation.x = -1.7;
+  const pulsG = glow(0xff4030, puls, 0.25); pulsG.position.y = 0.06;
+  // sedie
+  const sediaM = std(0x3a3e44, { roughness: 0.7 }), sedileM = std(0x6a4a3a, { roughness: 0.8 });
+  [[-2.2, ZW + 2.0, 0.5], [2.3, ZW + 2.1, -0.4]].forEach(([x, z, r]) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = r; scene.add(g);
+    mesh(new RoundedBoxGeometry(0.46, 0.08, 0.46, 2, 0.03), sedileM, g, V(0, 0.48, 0)); mesh(new RoundedBoxGeometry(0.44, 0.5, 0.06, 2, 0.03), sedileM, g, V(0, 0.8, 0.22));
+    mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.4, 8), sediaM, g, V(0, 0.26, 0));
+    for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2; const m = mesh(new THREE.BoxGeometry(0.3, 0.03, 0.04), sediaM, g, V(Math.cos(a) * 0.15, 0.05, Math.sin(a) * 0.15)); m.rotation.y = -a; } });
+  const CAM = track([[3.9, [2.6, 1.65, 4.2, -0.6, 1.75, ZW]], [5.1, [2.4, 1.65, 3.7, -0.5, 1.8, ZW]],
+    [36.0, [-2.6, 1.65, 4.2, 0.6, 1.75, ZW]], [37.9, [-2.4, 1.65, 3.7, 0.5, 1.8, ZW]],
+    [43.1, [1.1, 1.75, 0.2, 0.4, 1.0, ZW + 0.9]], [46.0, [0.95, 1.6, -0.3, 0.42, 0.95, ZW + 0.95]]]);
+  const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3(1, 1, 1);
 
   function aggiorna(tn, t) {
     const c = CAM(t);
-    camera.position.set(c[0] + Math.sin(tn * 0.3) * 0.02, c[1] + Math.sin(tn * 0.23) * 0.015, c[2]); camera.lookAt(c[3], c[4], c[5]);
+    camera.position.set(c[0] + Math.sin(tn * 0.3) * 0.01, c[1] + Math.sin(tn * 0.23) * 0.008, c[2]); camera.lookAt(c[3], c[4], c[5]);
     scriviOra(t < 20 ? '1:20' : '1:23');
-    // lucine che cambiano piano (più agitate dopo l'1:23)
-    const agit = t > 36 ? 2.5 : 1;
-    LUCI.forEach((l, i) => { const on = Math.sin(tn * l.sp * agit + l.ph) > -0.2 + 0.6 * l.on - 0.3; inst.setColorAt(i, on ? l.c : _scuro); });
-    inst.instanceColor.needsUpdate = true;
-    QD.forEach((d, i) => qInst.setColorAt(i, d.ctrl ? _ctrl : (Math.sin(tn * 0.7 + d.ph) > 0.85 ? _gial : _verde)));
-    qInst.instanceColor.needsUpdate = true;
-    clkG.material.opacity = 0.3 + 0.08 * Math.sin(tn * 2);
-    // la mano scende e preme il pulsante (B7)
-    const P = posPuls(), scesa = smooth(ramp(t, 43.3, T_PREME)), su = smooth(ramp(t, T_PREME + 0.5, T_PREME + 1.4));
-    mano.visible = false;
-    mano.position.set(P.x + 0.05, P.y + 0.05 + lerp(0.75, 0, scesa) + 0.5 * su, P.z + lerp(0.5, 0.06, scesa));
-    mano.rotation.set(0.35, 0, 0);
-    const press = ramp(t, T_PREME - 0.08, T_PREME) * (1 - ramp(t, T_PREME + 0.4, T_PREME + 0.6));
-    bottone.position.y = 0.09 - 0.045 * press;
-    pulsG.material.opacity = t > T_PREME ? 0.9 * (0.6 + 0.4 * Math.sin(tn * 9)) * (1 - ramp(t, 45.5, 46.0)) : 0.12;
+    clkG.material.opacity = 0.22 + 0.05 * Math.sin(tn * 2);
+    const dopo = smooth(ramp(t, T_PREME + 0.2, T_PREME + 3));
+    QD.forEach((d, k) => { const ins = INS[d.gr](Math.max(t, 36)) + 0.35 * dopo, a = Math.PI * 0.75 - clamp01(ins) * Math.PI * 1.5;
+      _p.set(d.x, d.y, 0.008); _q.setFromEuler(_e.set(0, 0, a)); _m.compose(_p, _q, _s); aghi.setMatrixAt(k, _m); });
+    aghi.instanceMatrix.needsUpdate = true;
+    const pw = t < 20 ? 0.12 : lerp(0.12, 0.35, smooth(ramp(t, 37, 46)));
+    potQ.forEach((a, i) => { a.rotation.z = Math.PI * 0.35 - pw * Math.PI * 0.7 + 0.01 * Math.sin(tn * 3 + i); });
+    const press = ramp(t, T_PREME - 0.1, T_PREME) * (1 - ramp(t, T_PREME + 0.5, T_PREME + 0.7));
+    bottone.position.y = 0.03 - 0.014 * press;
+    pulsG.material.opacity = t > T_PREME ? 0.85 * (0.6 + 0.4 * Math.sin(tn * 9)) * (1 - ramp(t, 45.6, 46.0)) : 0.08;
   }
-  const _scuro = new THREE.Color(0x3a4440), _ctrl = new THREE.Color(0xf4f0d0), _verde = new THREE.Color(0x4aa060), _gial = new THREE.Color(0xffd040);
   return { scene, camera, aggiorna };
 }
