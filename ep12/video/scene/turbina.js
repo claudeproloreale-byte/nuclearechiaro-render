@@ -16,7 +16,19 @@ export function creaTurbina(renderer) {
   gradientBg(scene, 0x30363c, 0x15181b);
   const hemi = new THREE.HemisphereLight(0xe8eef4, 0x4a4438, 0.9); scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xfff0dc, 1.8); sun.position.set(10, 30, 20); scene.add(sun);
-  const casM = std(0x9fb2c2, { metalness: 0.35, roughness: 0.45 }), casScuro = std(0x7d909f, { metalness: 0.35, roughness: 0.5 });
+  // v4 (nota dell'autore): le casse diventano semitrasparenti (dal 5,8) e si vedono i rotori con le file di pale che girano
+  const casM = std(0x9fb2c2, { metalness: 0.35, roughness: 0.45, transparent: true }), casScuro = std(0x7d909f, { metalness: 0.35, roughness: 0.5, transparent: true });
+  const ROTORI = [], paleM = std(0xd8dce2, { metalness: 0.85, roughness: 0.25 }), mozzoM = std(0x8a929c, { metalness: 0.8, roughness: 0.3 });
+  // rotore: albero e stadi di pale (InstancedMesh); stadi = [[x, raggio mozzo, raggio punta]]
+  const rotore = (g, len, stadi) => { const r = new THREE.Group(); g.add(r); r.visible = false; ROTORI.push(r);
+    mesh(new THREE.CylinderGeometry(0.32, 0.32, len, 20), mozzoM, r).rotation.z = Math.PI / 2;
+    const NP = 64, im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.04, 1, 0.3), paleM, stadi.length * NP); r.add(im);
+    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(); let k = 0;
+    stadi.forEach(([x, ri, ro]) => { mesh(new THREE.CylinderGeometry(ri, ri, 0.14, 32), mozzoM, r, V(x, 0, 0)).rotation.z = Math.PI / 2;
+      for (let b = 0; b < NP; b++) { const a = b / NP * Math.PI * 2, rm = (ri + ro) / 2;   // pala radiale, girata di 0,5 rad sul suo asse
+        q.setFromEuler(e.set(a, 0, 0)).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0.5, 0)));
+        m.compose(V(x, Math.cos(a) * rm, Math.sin(a) * rm), q, V(1, ro - ri, 1)); im.setMatrixAt(k++, m); } });
+    return r; };
   const genM = std(0x86ad92, { metalness: 0.3, roughness: 0.45 }), giallo = std(0xe8c030, { roughness: 0.5 }), acciaio = std(0xb4bcc6, { metalness: 0.75, roughness: 0.35 });
   // pavimento della sala macchine (piastrelle) e muri con le finestre
   { const m = mesh(new THREE.PlaneGeometry(90, 60), std(0xffffff, { map: pannelli('#9a978c', 16, [12, 8]), roughness: 0.7 }), scene, V(0, 0, -5)); m.rotation.x = -Math.PI / 2; }
@@ -42,9 +54,10 @@ export function creaTurbina(renderer) {
     [-len / 2, len / 2].forEach(xx => { const f = mesh(new THREE.CylinderGeometry(r + 0.15, r + 0.15, 0.3, 48, 1, false, 0, Math.PI), casScuro, g, V(xx, 0, 0)); f.rotation.z = Math.PI / 2; f.rotation.y = Math.PI / 2; });
     for (let k = 0; k < 12; k++) mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.25, 8), casScuro, g, V(-len / 2 + 0.3 + k * (len - 0.6) / 11, 0.05, r * 1.02));
     return g; };
-  corpo(-24, 6, 1.8, casM);
+  rotore(corpo(-24, 6, 1.8, casM), 6.4, Array.from({ length: 9 }, (_, k) => [-2.4 + k * 0.6, 0.55, 0.85 + k * 0.08]));
   // quattro cilindri di bassa pressione: cassa più grande, cupola, scarico verso il condensatore (sotto il pavimento)
   [-13.5, -4.5, 4.5, 13.5].forEach(x => { const g = corpo(x, 6.5, 3.0, casM);
+    rotore(g, 6.8, [-1, 1].flatMap(sd => Array.from({ length: 5 }, (_, k) => [sd * (0.5 + k * 0.6), 0.75, 1.35 + k * 0.32])));
     mesh(new THREE.BoxGeometry(6.0, 2.0, 7.6), casScuro, g, V(0, -1.6, 0));
     [-1, 1].forEach(s => mesh(new THREE.CylinderGeometry(0.9, 0.9, 2.2, 24), acciaio, g, V(s * 1.2, 3.4, -1.4))); });
   const gen = new THREE.Group(); gen.position.set(25, AY, 0); scene.add(gen);
@@ -68,7 +81,7 @@ export function creaTurbina(renderer) {
   [-13.5, -4.5, 4.5, 13.5].forEach((x, i) => tube(pipeCurve([V(-22, AY + 2.2, -0.8), V(-22, AY + 6.5 + i * 0.15, -0.8 - i * 0.3), V(x - 1.2, AY + 6.5 + i * 0.15, -0.8 - i * 0.3), V(x - 1.2, AY + 3.5, -1.4)]), 0.55, acciaio, scene, 60));
   for (let x = -27; x <= 30; x += 1.5) { bar(V(x, 1.2, 4.6), V(x, 2.3, 4.6), 0.04, giallo, scene); }
   bar(V(-27, 2.3, 4.6), V(30, 2.3, 4.6), 0.05, giallo, scene);
-  const CAM = track([[5.1, [34, 17, 52, -2, 3, 0]], [8.6, [28, 14, 44, 0, 3, 0]]]);
+  const CAM = track([[5.1, [34, 17, 52, -2, 3, 0]], [6.6, [24, 12, 36, -5, 2.6, 0]], [8.6, [16, 8.5, 24, -6.5, 2.4, 0]]]);
   let ang = 0, tPrec = null;
 
   function aggiorna(tn, t) {
@@ -80,6 +93,9 @@ export function creaTurbina(renderer) {
     // giri: angolo integrato (il giunto rallenta senza scatti)
     if (tPrec !== null) ang += (tn - tPrec) * 7 * giri(t); tPrec = tn;
     GIUNTI.forEach(r => { r.rotation.x = ang; });
+    const tr = smooth(ramp(t, 5.8, 6.6));
+    casM.opacity = 1 - 0.8 * tr; casScuro.opacity = 1 - 0.8 * tr; casM.depthWrite = casScuro.depthWrite = tr < 0.01;
+    ROTORI.forEach(r => { r.visible = tr > 0.01; r.rotation.x = ang; });
   }
   return { scene, camera, aggiorna };
 }

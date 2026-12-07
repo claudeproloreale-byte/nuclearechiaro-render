@@ -95,8 +95,11 @@ export function creaRbmk(renderer) {
   setTubi(altoTubo);
   // barre: assorbitore (acciaio scuro, 6 m) e sotto la punta di grafite (4,5 m); si vedono solo fra -4,5 e 7,5
   const clip = [new THREE.Plane(V(0, 1, 0), 4.5), new THREE.Plane(V(0, -1, 0), 7.5)];
-  const absM = std(0x3c4148, { metalness: 0.6, roughness: 0.4, clippingPlanes: clip }), dispM = std(0x141518, { roughness: 0.7, clippingPlanes: clip });
-  const absI = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.045, 0.045, 6, 12), absM, rodL.length), dispI = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.045, 0.045, 4.5, 12), dispM, rodL.length);
+  // v4 (nota dell'autore: «non si capisce quali sono le barre»): barre più grosse (Ø 15 cm invece di 9, esagerate per vederle) che
+  // si accendono di giallo quando la voce le nomina (B5, B7); nella B7 la punta di grafite si accende di arancione
+  const absM = std(0x6a707a, { metalness: 0.5, roughness: 0.35, emissive: 0xffc020, emissiveIntensity: 0, clippingPlanes: clip }), dispM = std(0x141518, { roughness: 0.7, emissive: 0xff6a10, emissiveIntensity: 0, clippingPlanes: clip });
+  const absI = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.075, 0.075, 6, 14), absM, rodL.length), dispI = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.073, 0.073, 4.5, 14), dispM, rodL.length);
+  const rodGl = rodL.map(() => { const a = glow(0xffd040, scene, 1.4), b = glow(0xffd040, scene, 1.4), c = glow(0xff7a20, scene, 1.3); return [a, b, c]; });
   scene.add(absI, dispI);
   const gruppo = l => [0, 2, 1, 3, 0][(l.i / 3 - 1) | 0];
   const INS = [0, 1, 2, 3].map(inserimento);
@@ -236,11 +239,11 @@ export function creaRbmk(renderer) {
   const CAM = track([
     [8.6, [-8.6, -4.6, 19.5, -13.7, -7.0, 6.4]], [12.2, [-9.4, -5.2, 17.2, -13.7, -7.2, 6.4]],
     [12.3, [52, 40, 64, 1, -3, 0]], [15.0, [42, 32, 60, 1, -2.5, 0]], [19.6, [12, 12, 50, 0, -0.5, 0.5]],
-    [27.6, [20, 30, 68, 0, 1, 0]], [35.9, [15, 22, 56, 0, 1.5, 0]],
+    [27.6, [14, 16, 48, 0, 1.5, 0.5]], [30.6, [9, 7, 33, 0, 1.2, 1]], [35.9, [7.5, 6, 29, 0, 1.2, 1]],
     [37.9, [-8.6, -4.6, 19.5, -13.7, -7.0, 6.4]], [40.3, [-9.4, -5.2, 17.2, -13.7, -7.2, 6.4]],
     [40.31, [52, 36, 62, 1, -3, 0]], [43.1, [44, 30, 58, 1, -2.5, 0]],
-    [46.0, [12, 10, 50, 0, -1, 0.5]], [49.8, [8, 4, 40, 0, -1.5, 0.8]],
-    [50.3, [8, 4, 40, 0, 0, 0.6]], [51.0, [4, 1.0, 22, 1.2, 0, 1.6]], [51.9, [CZ.x - 1.2, 0.3, CZ.z + 1.2, CZ.x, 0.05, CZ.z]], [52.4, ZC], [54.05, [ZC[0] + 0.05, ZC[1] + 0.02, ZC[2] + 0.05, ZC[3], ZC[4], ZC[5]]],
+    [46.0, [8, 4, 31, 0, 0, 1]], [49.8, [6.5, 0.5, 26, 0, -1.2, 1]],
+    [50.3, [6.5, 0.8, 26, 0, -0.5, 1]], [51.0, [4, 1.0, 20, 1.2, 0, 1.6]], [51.9, [CZ.x - 1.2, 0.3, CZ.z + 1.2, CZ.x, 0.05, CZ.z]], [52.4, ZC], [54.05, [ZC[0] + 0.05, ZC[1] + 0.02, ZC[2] + 0.05, ZC[3], ZC[4], ZC[5]]],
     [54.06, [20, 20, 70, 0, 5, 0]], [55.6, [22, 22, 76, 0, 7, 0]],
     [58.3, [20, 22, 72, 0, 8, 0]], [61.5, [17, 21, 64, 0, 9, 0]]]);
   const BLU = new THREE.Color(0xbfd4e6), BIANCO = new THREE.Color(0xffffff), FUEL0 = new THREE.Color(0xa8a49c), FUEL1 = new THREE.Color(0xfff0c8);
@@ -264,10 +267,17 @@ export function creaRbmk(renderer) {
     });
     bubs.instanceMatrix.needsUpdate = true;
     // barre: con l'inserimento d = 0 la punta di grafite sta in mezzo al nocciolo (−2,25 … +2,25) e l'assorbitore sopra
+    // accensione delle barre quando vengono nominate: B5 (30,8–35,9) e B7 (45,2–49,9); punta di grafite nella B7 (46,7–49,9)
+    const accB = Math.max(smooth(ramp(t, 30.8, 31.4)) * (1 - smooth(ramp(t, 35.6, 36.0))), smooth(ramp(t, 45.2, 45.7)) * (1 - smooth(ramp(t, 49.6, 50.0))) * (1 - 0.5 * smooth(ramp(t, 46.7, 47.2))));
+    const accP = smooth(ramp(t, 46.7, 47.3)) * (1 - smooth(ramp(t, 49.6, 50.0)));
+    absM.emissiveIntensity = 1.3 * accB; dispM.emissiveIntensity = 1.6 * accP * (0.85 + 0.15 * Math.sin(tn * 8));
     rodL.forEach((l, k) => {
       const d = INS[gruppo(l)](t), yTip = 2.25 - d * 6.5;   // cima della punta di grafite
       _s.setScalar(1); _p.set(l.x, yTip - 2.25, l.z); _m.compose(_p, _q, _s); dispI.setMatrixAt(k, _m);
       _p.set(l.x, yTip + 0.25 + 3, l.z); _m.compose(_p, _q, _s); absI.setMatrixAt(k, _m);
+      const [ga, gb, gc] = rodGl[k], yA = Math.max(-3.4, Math.min(3.4, yTip + 1.6)), yB = Math.max(-3.4, Math.min(3.4, yTip + 4.0));
+      ga.position.set(l.x, yA, l.z + 0.1); gb.position.set(l.x, yB, l.z + 0.1); gc.position.set(l.x, Math.max(-3.4, yTip - 2.6), l.z + 0.1);
+      ga.material.opacity = 0.55 * accB * (yTip + 1.6 < 3.5 ? 1 : 0.3); gb.material.opacity = 0.55 * accB * (yTip + 4.0 < 3.5 ? 1 : 0.3); gc.material.opacity = 0.7 * accP;
     });
     dispI.instanceMatrix.needsUpdate = absI.instanceMatrix.needsUpdate = true;
     // ---- zoom sul canale (B8): spengo bagliori e bolle grandi che coprirebbero il primo piano
