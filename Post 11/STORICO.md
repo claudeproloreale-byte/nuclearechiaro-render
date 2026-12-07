@@ -39,7 +39,7 @@ Prova: `PAGE='ep11.html?w=540&h=960' VW=540 VH=960 node render.js still 0,6,15,2
 Video a metà risoluzione (tre processi, circa 3 minuti): `seg 0 777 a.mp4`, `seg 777 1554 b.mp4`, `seg 1554 2331 c.mp4`.
 
 ## Codice: dove si trova
-Ramo `ep11` su GitHub (questa cartella); copia del codice anche nel progetto, `nuclearechiaro video 11/codice/`.
+Cartella `ep11/` del repository (arrivata su GitHub con il ramo `post11`, pull request #5, insieme all'archivio `Post 11/`); copia del codice anche nel progetto, `nuclearechiaro video 11/codice/`.
 
 ## Voce, audio e finale (04/12/2026, sera)
 L'autore era in partenza e ha chiesto audio e sottotitoli **senza revisione dell'animazione** (solo per questa volta).
