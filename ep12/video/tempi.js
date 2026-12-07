@@ -20,7 +20,7 @@ export const { unwarp, fwarp, rt } = creaWarp(WARP, END);
 //   → impianto (B5) → sala (1:23) → impianto (B6) → sala (pulsante, B7) → impianto (B7–B9) → notte, edificio squarciato
 //   (B9–B10) → Pripyat (B11) → mappamondo (B12) → collina con la centrale italiana (B13)
 export const SWITCH = [
-  [3.9, 'sala', 0, 0.2], [5.1, 'imp', 1, 0.3], [19.6, 'atomi', 1, 0.3], [27.6, 'imp', 1, 0.3], [36.05, 'sala', 1, 0.3], [37.9, 'imp', 1, 0.3],
+  [3.9, 'sala', 0, 0.2], [5.1, 'turb', 1, 0.3], [8.6, 'imp', 1, 0.3], [19.6, 'atomi', 1, 0.3], [27.6, 'imp', 1, 0.3], [36.05, 'sala', 1, 0.3], [37.9, 'imp', 1, 0.3],
   [43.1, 'sala', 1, 0.3], [46.0, 'imp', 1, 0.3], [61.5, 'notte', 0, 0.2], [70.1, 'prip', 1, 0.3], [77.6, 'globo', 1, 0.3], [83.6, 'collina', 1, 0.3],
 ];
 export const START_WORLD = 'notte';

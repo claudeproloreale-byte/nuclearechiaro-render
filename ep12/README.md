@@ -2,12 +2,14 @@
 
 **Scaletta di riferimento: nell'app di produzione** (https://claude.ai/artifact/LKLS4NqcETV4Hw6c2gwk4S, `scalette/p12`; versioni in `versioni/p12-v<k>`). Come si lavora: `piano app/app.md` nel progetto. Note su dati, fonti e semplificazioni: `nuclearechiaro video 12/scaletta.md` nel progetto.
 
-**Stato:** v1 (07/12/2026), 90,8 s, 540×960, senza audio, sui tempi della scaletta (versione 5 di `scalette/p12`, 13 blocchi).
+**Stato:** v2 (07/12/2026), 90,8 s, 540×960, senza audio, sui tempi della scaletta (versione 5 di `scalette/p12`, 13 blocchi).
+La v1 (schema giocattolo dell'impianto) **non è piaciuta all'autore**: «più realistico, un modello 3D vero dove si vede il reattore RBMK». Nella v2 l'impianto schematico (`impianto.js`) è sostituito dal modello 3D del reattore in scala (`rbmk.js`) e dalla sala turbine (`turbina.js`); centrale di notte e sala controllo più realistiche.
 **Puntata senza mascotte** (scelta dell'autore): niente `mascotte12.js` né labiale; il gesto finale verso i commenti è una freccia bianca nel primo piano.
 
 ## Idea visiva
 - **Gancio (B1):** primo fotogramma con la scritta «Chernobyl / 26 aprile 1986 · ore 1.20» (eccezione alla regola delle scritte, chiesta dall'autore) sulla centrale di notte: quattro blocchi, sala turbine lunga, ciminiero a strisce fra il 3 e il 4. La camera avanza verso il blocco 4, poi stacco sulla sala controllo con l'orologio rosso 1:20.
-- **Impianto in sezione (B2–B3, B5–B9):** turbina e alternatore in alto, coperchio con i tubi delle barre, nocciolo tagliato (mattoni di grafite, canali d'acqua con le barrette arancioni, quattro barre di controllo grigie con la punta nera di grafite), pompe sul collettore, diesel con la clessidra, cavo giallo con la spina della rete. Bolle di vapore nei canali.
+- **Sala turbine (B2, 5,1–8,6):** turboalternatore da 500 MW (alta pressione, quattro corpi di bassa, alternatore) con i giunti che girano; alle 7,0 la corrente esterna se ne va: le luci sfarfallano e restano basse, i giunti rallentano.
+- **Reattore RBMK in 3D (B2–B3, B5–B9; `rbmk.js`), misure vere in metri:** nocciolo di grafite Ø 11,8 × 7 m con spicchio di 90° tagliato verso la camera; sulle due facce del taglio i canali (tubi di zirconio, combustibile, bolle di vapore) e le barre di controllo (assorbitore scuro + punta di grafite); involucro, serbatoio d'acqua, sabbia e calcestruzzo del pozzo; piastra inferiore e piastra superiore «Elena» con il pavimento dei tappi; macchina di carico; quattro separatori di vapore con i tubi; otto pompe principali (motore verde, giunto che gira), collettori e tubi sotto il nocciolo. Cronometro nel primo piano per il minuto dei diesel.
 - **Atomi (B4):** mondo degli atomi della libreria comune con lo xeno: nuclei viola più piccoli (22 nucleoni) che compaiono uno alla volta e assorbono i neutroni. Orologio che corre di 10 ore nel primo piano.
 - **Sala controllo:** orologio 1:23 (B6) e pulsante di emergenza premuto da una mano giocattolo (B7).
 - **Esplosioni (B8–B10):** il coperchio salta di traverso (lampo chiaro); bollicine di idrogeno che salgono; lampo giallo, esterno con il tetto del blocco 4 squarciato, detriti di grafite, cielo rosso, bagliore e fumo, poi giorno grigio.
@@ -20,7 +22,10 @@
 | Tempi delle battute, passaggi fra i mondi (`SWITCH`), WARP | `video/tempi.js` |
 | Centrale di notte, esplosione esterna, fumo, cielo | `video/scene/notte.js` |
 | Sala controllo, orologio, pulsante, mano | `video/scene/sala.js` |
-| Impianto: nocciolo, barre, bolle, coperchio, turbina, pompe, cavo, spina, diesel, clessidra, idrogeno; curve `potenza`, `vuoto`, `giri`, inserimento delle barre | `video/scene/impianto.js` |
+| Reattore RBMK 3D: pozzo, nocciolo, canali, barre, bolle, piastre, pavimento, macchina di carico, separatori, pompe, idrogeno, camere (`?cam=x,y,z,gx,gy,gz` per provarne una) | `video/scene/rbmk.js` |
+| Sala turbine | `video/scene/turbina.js` |
+| Curve nel tempo: `potenza`, `vuoto`, `giri`, inserimento delle barre, eventi | `video/scene/curve.js` |
+| Materiali e texture (luce d'ambiente, calcestruzzo, pannelli, facce tagliate) | `video/scene/materiali.js` |
 | Atomi con lo xeno | `video/scene/atomi12.js` |
 | Pripyat | `video/scene/pripyat.js` |
 | Mappamondo | `video/scene/globo.js` |

@@ -12,7 +12,8 @@ import { creaRenderer, creaPrimoPiano, creaPalco } from '/comune/palco.js';
 import { WARP, unwarp, SWITCH, START_WORLD } from './tempi.js';
 import { creaNotte } from './scene/notte.js';
 import { creaSala } from './scene/sala.js';
-import { creaImpianto } from './scene/impianto.js';
+import { creaRbmk } from './scene/rbmk.js';
+import { creaTurbina } from './scene/turbina.js';
 import { creaAtomi12 } from './scene/atomi12.js';
 import { creaPripyat } from './scene/pripyat.js';
 import { creaGlobo } from './scene/globo.js';
@@ -21,7 +22,7 @@ import { creaPrimoPiano12 } from './scene/primopiano12.js';
 
 await document.fonts.load('700 64px Poppins');
 const renderer = creaRenderer(); renderer.localClippingEnabled = true;
-const MONDI = { notte: creaNotte(), sala: creaSala(), imp: creaImpianto(), atomi: creaAtomi12(), prip: creaPripyat(), globo: creaGlobo(), collina: creaMondo12() };
+const MONDI = { notte: creaNotte(), sala: creaSala(renderer), imp: creaRbmk(renderer), turb: creaTurbina(renderer), atomi: creaAtomi12(), prip: creaPripyat(), globo: creaGlobo(), collina: creaMondo12() };
 const { hud, hudCam } = creaPrimoPiano();
 const I = creaIcone(hud), PP = creaPrimoPiano12(I, hud);
 const P = creaPalco(renderer, hud, hudCam, MONDI.notte.scene, MONDI.notte.camera);

@@ -11,11 +11,11 @@
 //   B13 (84,0–87,8)   freccia bianca verso il pulsante dei commenti
 import { THREE, V, clamp01, smooth, ramp, lerp, hash, pop, win, track, std, basic, mesh, glow, backOut } from '/comune/base.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { potenza, T_LID } from './impianto.js';
+import { potenza, T_LID } from './curve.js';
 import { T_BOOM2 } from './notte.js';
 
 export const TITOLO = [0, 3.2], GAUGE = [[12.6, 19.4], [27.9, 35.9], [38.1, 43.0], [46.2, 50.0], [50.3, 54.7]], VESSEL = [14.6, 19.4];
-export const CONTA = [28.0, 35.8], ANELLO = [38.1, 42.9], OROLOGIO = [19.9, 27.4], FRECCIA = [84.0, 87.8];
+export const CRONO = [9.2, 12.2], CONTA = [28.0, 35.8], ANELLO = [38.1, 42.9], OROLOGIO = [19.9, 27.4], FRECCIA = [84.0, 87.8];
 const edgeM = std(0x2f5fb0, { roughness: 0.5 });
 
 // testo su canvas con il contorno (stile dei sottotitoli e della copertina)
@@ -80,6 +80,8 @@ export function creaPrimoPiano12(I, hud) {
   const dV = makeDial(icV.c, 0.22); dV.g.position.set(0, -0.2, 0.05);
   const pwr = track([[14.6, 0.55], [15.6, 0.55], [18.0, 0.2], [19.4, 0.2]]);
   const pwrB = track([[14.6, 0.1], [18.0, 0.8]]), rbB = track([[12.6, 0.15], [14.2, 0.15], [17.0, 0.8], [19.4, 0.8], [27.6, 0.15], [38.4, 0.15], [42.8, 0.75], [49.8, 0.9]]);
+  // ---------------- cronometro (B2): il minuto che serve ai diesel per partire
+  const icW = I.icon(-0.85, 2.02, 0.46); icone.push(icW); const crono = I.makeWatch(icW.c);
   // ---------------- contatore delle barre (B5)
   const icK = I.icon(-0.85, 2.02, 0.46); icone.push(icK);
   const kc = document.createElement('canvas'); kc.width = 256; kc.height = 256; const kg = kc.getContext('2d');
@@ -130,6 +132,8 @@ export function creaPrimoPiano12(I, hud) {
     I.showIcon(icR, g); const P = t < 20 ? lerp(0.3, 0.62, smooth(ramp(t, 14.2, 17.2))) : potenza(t);
     dR.set(P + (P > 0.98 ? 0.015 * Math.sin(tn * 40) : 0)); rb.set(rbB(t), tn); rb.g.rotation.y = -0.3 + 0.15 * Math.sin(tn * 0.8);
     I.showIcon(icV, pop(t, ...VESSEL, 0.35, 0.3)); dV.set(pwr(t)); ve.set(pwrB(t), tn); ve.g.rotation.y = 0.3 + 0.15 * Math.sin(tn * 0.8);
+    // cronometro
+    I.showIcon(icW, pop(t, ...CRONO)); crono.set(smooth(ramp(t, CRONO[0] + 0.3, CRONO[1] - 0.2)));
     // contatore
     I.showIcon(icK, pop(t, ...CONTA)); disegnaK(Math.round(conta(t)));
     // anello

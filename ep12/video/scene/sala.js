@@ -3,15 +3,16 @@
 // il banco dei comandi. B7: primo piano sul grande pulsante rotondo sotto il coperchio (senza scritte), una mano giocattolo lo preme.
 import { THREE, W, H, V, clamp01, smooth, ramp, lerp, hash, track, setSeed, rnd, std, basic, mesh, glow, gradientBg, lights, addFade } from '/comune/base.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { ambiente } from './materiali.js';
 
 export const T_PREME = 44.35;
 
-export function creaSala() {
+export function creaSala(renderer) {
   setSeed(1202);
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, W / H, 0.05, 100); scene.add(camera); addFade(camera);
   gradientBg(scene, 0x3a4a46, 0x1c2624);
-  lights(scene, 0.8);
+  lights(scene, 0.6); scene.environment = ambiente(renderer); scene.environmentIntensity = 0.15;
   { const p = new THREE.PointLight(0xfff2dc, 30, 12); p.position.set(0, 3.2, 2.5); scene.add(p); }
   // pareti e pavimento
   const panM = std(0x8aa596, { roughness: 0.7 }), panDarkM = std(0x6c8678, { roughness: 0.7 }), floorM = std(0x4a4e52, { roughness: 0.9 });
@@ -22,7 +23,7 @@ export function creaSala() {
   const lampM = new THREE.MeshBasicMaterial({ color: 0xffffff });
   const lampGeo = new THREE.PlaneGeometry(0.07, 0.05);
   const inst = new THREE.InstancedMesh(lampGeo, lampM, 900); inst.frustumCulled = false; scene.add(inst);
-  const COL = [0xf4f0d0, 0x6ae07a, 0xff5a40, 0xffc840, 0xf4f0d0, 0x8ac8ff].map(c => new THREE.Color(c));
+  const COL = [0xf4f0d0, 0xf4f0d0, 0xf4f0d0, 0x7ad08a, 0xff6a50, 0xf4f0d0].map(c => new THREE.Color(c));
   let k = 0; const mtx = new THREE.Matrix4();
   for (const [x0, x1, y0, y1] of [[-3.2, -1.25, 0.6, 3.4], [1.25, 3.2, 0.6, 3.4], [-1.2, 1.2, 3.0, 3.6]]) {
     mesh(new RoundedBoxGeometry(x1 - x0 + 0.12, y1 - y0 + 0.12, 0.06, 2, 0.02), panDarkM, scene, V((x0 + x1) / 2, (y0 + y1) / 2, -2.0));
@@ -31,6 +32,18 @@ export function creaSala() {
     }
   }
   inst.count = k;
+  // file di strumenti a lancetta (quadranti bianchi con la lancetta nera) sopra i pannelli
+  { const qg = new THREE.CircleGeometry(0.075, 20), nIn = new THREE.InstancedMesh(qg, new THREE.MeshBasicMaterial({ color: 0xf2f0e6 }), 120); scene.add(nIn);
+    const ag = new THREE.PlaneGeometry(0.008, 0.06); ag.translate(0, 0.03, 0); const aIn = new THREE.InstancedMesh(ag, new THREE.MeshBasicMaterial({ color: 0x111111 }), 120); scene.add(aIn);
+    const bezel = new THREE.InstancedMesh(new THREE.RingGeometry(0.075, 0.092, 20), std(0x2a2f33, { metalness: 0.5, roughness: 0.4 }), 120); scene.add(bezel);
+    let n = 0; const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
+    for (const [x0, x1, y] of [[-3.1, -1.3, 3.6], [-3.1, -1.3, 3.83], [1.3, 3.1, 3.6], [1.3, 3.1, 3.83], [-1.1, 1.1, 3.85]]) for (let x = x0; x <= x1 && n < 120; x += 0.21) {
+      m.makeTranslation(x, y, -1.955); nIn.setMatrixAt(n, m); bezel.setMatrixAt(n, m);
+      q.setFromEuler(e.set(0, 0, (hash(n * 2.3) - 0.5) * 2)); m.compose(V(x, y, -1.95), q, V(1, 1, 1)); aIn.setMatrixAt(n, m); n++; }
+    nIn.count = aIn.count = bezel.count = n; }
+  // tubi fluorescenti sul soffitto
+  for (let i = 0; i < 5; i++) for (let k = 0; k < 4; k++) { mesh(new THREE.BoxGeometry(1.2, 0.05, 0.12), basic(0xf4f6ff), scene, V(-3 + k * 2, 5.2, -1.6 + i * 1.0)); }
+  mesh(new THREE.PlaneGeometry(12, 6), std(0xd8dcd6, { roughness: 0.9 }), scene, V(0, 5.25, 1)).rotation.x = Math.PI / 2;
   // quadro circolare del nocciolo (al centro): tanti quadratini nel cerchio
   const quadro = new THREE.Group(); quadro.position.set(0, 1.75, -1.98); scene.add(quadro);
   mesh(new THREE.CircleGeometry(1.05, 64), std(0x3c4a46, { roughness: 0.6 }), quadro, V(0, 0, 0));
@@ -91,13 +104,13 @@ export function creaSala() {
     clkG.material.opacity = 0.3 + 0.08 * Math.sin(tn * 2);
     // la mano scende e preme il pulsante (B7)
     const P = posPuls(), scesa = smooth(ramp(t, 43.3, T_PREME)), su = smooth(ramp(t, T_PREME + 0.5, T_PREME + 1.4));
-    mano.visible = t > 43 && t < 46.1;
+    mano.visible = false;
     mano.position.set(P.x + 0.05, P.y + 0.05 + lerp(0.75, 0, scesa) + 0.5 * su, P.z + lerp(0.5, 0.06, scesa));
     mano.rotation.set(0.35, 0, 0);
     const press = ramp(t, T_PREME - 0.08, T_PREME) * (1 - ramp(t, T_PREME + 0.4, T_PREME + 0.6));
     bottone.position.y = 0.09 - 0.045 * press;
     pulsG.material.opacity = t > T_PREME ? 0.9 * (0.6 + 0.4 * Math.sin(tn * 9)) * (1 - ramp(t, 45.5, 46.0)) : 0.12;
   }
-  const _scuro = new THREE.Color(0x283430), _ctrl = new THREE.Color(0xf4f0d0), _verde = new THREE.Color(0x4aa060), _gial = new THREE.Color(0xffd040);
+  const _scuro = new THREE.Color(0x3a4440), _ctrl = new THREE.Color(0xf4f0d0), _verde = new THREE.Color(0x4aa060), _gial = new THREE.Color(0xffd040);
   return { scene, camera, aggiorna };
 }
