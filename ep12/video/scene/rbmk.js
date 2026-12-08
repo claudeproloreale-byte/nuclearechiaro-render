@@ -58,7 +58,7 @@ export function creaRbmk(renderer) {
   const elenaIn = new THREE.Group(); elena.add(elenaIn);     // ruota intorno al bordo: il gruppo interno è spostato
   guscio(0, 8.5, 4.5, 7.5, acciaio, std(0xffffff, { map: facciaPiastra(8.5, 3), metalness: 0.5, roughness: 0.4 }), elenaIn, acciaio);
   // pezzi della piastra (v5): sei settori da 45° con la faccia d'acciaio; partono dalla posa della piastra al momento della rottura
-  const T_ROTTA = 0.65, PEZZI = [];
+  const T_ROTTA = 0, PEZZI = [];   // v6 (nota dell'autore): si spacca subito, nel momento dell'esplosione
   for (let k = 0; k < 6; k++) {
     const a0 = TH0 + k * THL / 6, am = a0 + THL / 12, g = new THREE.CylinderGeometry(8.5, 8.5, 3, 10, 1, false, a0, THL / 6); g.translate(0, 6.0, 0);
     const m = mesh(g, acciaio, scene); m.material.side = DS; m.visible = false;
@@ -66,7 +66,7 @@ export function creaRbmk(renderer) {
   }
   const preparaPezzi = () => { // posa della piastra alla rottura: posizione del gruppo; velocità verso l'esterno del settore
     const su = easeOut(ramp(T_ROTTA, 0, 1.0), 2.2), pos = V(-2.2 * su, 15 * su, -1.2 * su), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.35 * su, 0.25 * su, 1.05 * su));
-    PEZZI.forEach((p, k) => { p.p0.copy(pos); const d = V(Math.sin(p.am), 0.35, Math.cos(p.am)).applyQuaternion(q).normalize(); p.v.copy(d).multiplyScalar(22 + 8 * hash(k * 9.9)); p.v.y += 8; }); };
+    PEZZI.forEach((p, k) => { p.p0.copy(pos); const d = V(Math.sin(p.am), 0.35, Math.cos(p.am)).applyQuaternion(q).normalize(); p.v.copy(d).multiplyScalar(16 + 8 * hash(k * 9.9)); p.v.y += 14 + 6 * hash(k * 2.2); }); };
   preparaPezzi();
   // monconi dei canali strappati che restano attaccati alla piastra (si vedono solo dopo il salto, come nelle foto)
   const moncM = std(0x9aa3ad, { metalness: 0.7, roughness: 0.35 });
@@ -249,11 +249,14 @@ export function creaRbmk(renderer) {
   const ZC = [CZ.x - 0.8, 0.15, CZ.z + 0.8, CZ.x, 0.05, CZ.z];
   const CAM = track([
     // v5 (nota dell'autore): niente zoom indietro di colpo dalle pompe: la camera si allontana piano in 3,6 s
-    [8.6, [-8.6, -4.6, 19.5, -13.7, -7.0, 6.4]], [11.0, [-9.4, -5.2, 17.2, -13.7, -7.2, 6.4]], [12.8, [-40, 12, 30, -9, -5, 1]],
-    [15.0, [42, 32, 60, 1, -2.5, 0]], [19.6, [12, 12, 50, 0, -0.5, 0.5]],
+    [8.6, [-8.6, -4.6, 19.5, -13.7, -7.0, 6.4]], [11.0, [-9.4, -5.2, 17.2, -13.7, -7.2, 6.4]],
+    // v6 (nota dell'autore): movimento semplice: la camera indietreggia dalla pompa, poi gira e inquadra il reattore da davanti
+    [12.8, [-2.9, -2.2, 33.4, -13.7, -7.2, 6.4]], [15.2, [3, 8, 56, 0, -1, 0]], [18.8, [2.5, 5, 44, 0, -0.5, 0.5]],
+    // v6: zoom velocissimo dentro un canale prima del lampo verso gli atomi
+    [19.6, [CZ.x - 0.3, 0.08, CZ.z + 0.3, CZ.x, 0.05, CZ.z]],
     [27.6, [14, 16, 48, 0, 1.5, 0.5]], [30.6, [9, 7, 33, 0, 1.2, 1]], [35.9, [7.5, 6, 29, 0, 1.2, 1]],
-    [37.9, [-8.6, -4.6, 19.5, -13.7, -7.0, 6.4]], [39.6, [-9.4, -5.2, 17.2, -13.7, -7.2, 6.4]], [41.4, [-40, 12, 30, -9, -5, 1]],
-    [43.4, [44, 30, 58, 1, -2.5, 0]],
+    [37.9, [-8.6, -4.6, 19.5, -13.7, -7.0, 6.4]], [39.6, [-9.4, -5.2, 17.2, -13.7, -7.2, 6.4]], [41.2, [-2.9, -2.2, 33.4, -13.7, -7.2, 6.4]],
+    [43.4, [3, 8, 56, 0, -1, 0]],
     [46.0, [8, 4, 31, 0, 0, 1]], [49.8, [6.5, 0.5, 26, 0, -1.2, 1]],
     [50.3, [6.5, 0.8, 26, 0, -0.5, 1]], [51.0, [4, 1.0, 20, 1.2, 0, 1.6]], [51.9, [CZ.x - 1.2, 0.3, CZ.z + 1.2, CZ.x, 0.05, CZ.z]], [52.4, ZC], [54.05, [ZC[0] + 0.05, ZC[1] + 0.02, ZC[2] + 0.05, ZC[3], ZC[4], ZC[5]]],
     [54.06, [20, 20, 70, 0, 5, 0]], [55.6, [22, 22, 76, 0, 7, 0]],
@@ -293,8 +296,8 @@ export function creaRbmk(renderer) {
     });
     dispI.instanceMatrix.needsUpdate = absI.instanceMatrix.needsUpdate = true;
     // ---- zoom sul canale (B8): spengo bagliori e bolle grandi che coprirebbero il primo piano
-    canZ.visible = t > 51.2 && t < 54.06;
-    const zoom = t > 51.6 && t < 54.06;
+    canZ.visible = (t > 51.2 && t < 54.06) || (t > 18.9 && t < 19.7);
+    const zoom = (t > 51.6 && t < 54.06) || (t > 19.25 && t < 19.7);
     bubs.visible = !zoom; coreGl.forEach(g => { g.visible = !zoom; }); fondoGl.forEach(g => { g.visible = !zoom; });
     if (zoom) { coreL.intensity = 2; fuelM.emissiveIntensity = 0.3; }
     if (ul0 > 0) { const k = smooth(ramp(ul0, 0.5, 3)); fuelM.color.copy(FUEL1).lerp(new THREE.Color(0xff8a3a), k); fuelM.emissiveIntensity = lerp(1.6, 0.9, k); coreL.intensity = lerp(40, 18, k); tubeM.color.set(0x8a6a5a); tubeM.opacity = 0.35; }

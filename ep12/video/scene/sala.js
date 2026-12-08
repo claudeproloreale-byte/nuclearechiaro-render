@@ -122,7 +122,7 @@ export function creaSala(renderer) {
   const azTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#d02a1a'; g.fillRect(0, 0, 256, 256);
     g.font = '700 74px Poppins'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffffff'; g.fillText('AZ-5', 128, 134); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
   const bottone = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.038, 0.03, 32), [std(0xd02a1a, { roughness: 0.35, emissive: 0x801008, emissiveIntensity: 0.2 }), std(0xffffff, { map: azTex, roughness: 0.35, emissive: 0x801008, emissiveIntensity: 0.15 }), std(0xd02a1a)]);
-  bottone.position.set(0, 0.03, 0); bottone.rotation.y = Math.PI; puls.add(bottone);
+  bottone.position.set(0, 0.03, 0); bottone.rotation.y = Math.PI / 2; puls.add(bottone);   // v6: scritta in orizzontale
   { const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#f2efe4'; g.fillRect(0, 0, 512, 128); g.strokeStyle = '#1a1a1a'; g.lineWidth = 8; g.strokeRect(4, 4, 504, 120);
     g.font = '700 84px Poppins'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#1a1a1a'; g.fillText('SCRAM', 256, 70); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
     const targa = mesh(new THREE.PlaneGeometry(0.12, 0.03), new THREE.MeshBasicMaterial({ map: t }), puls, V(0, 0.006, 0.09)); targa.rotation.x = -Math.PI / 2; }

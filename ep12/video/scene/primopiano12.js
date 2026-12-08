@@ -1,158 +1,138 @@
-// Puntata 12 — PRIMO PIANO (sopra il mondo, camera fissa). Stile del canale: dischi bianchi con il bordo blu.
-//   B1  (0–3,2)       scritta «Chernobyl» / «26 aprile 1986 · ore 1.20» (eccezione alla regola delle scritte, chiesta
-//                     dall'autore): Poppins grassetto bianco con il contorno #0c1c4a, seconda riga gialla
-//   B3  (12,6–19,4)   a destra la lancetta dell'RBMK (modellino: blocco di grafite con i canali) che SALE con le bolle;
-//                     dal 14,6 a sinistra il vessel delle nostre centrali (puntata 5), la sua lancetta SCENDE
-//   B5–B8             la stessa lancetta dell'RBMK segue la potenza (scene/impianto.js, potenza)
-//   B5  (28,0–35,8)   a sinistra il contatore delle barre: numero da 30 a 8, scala con la zona rossa sotto il 15
-//   B6  (38,1–42,8)   a sinistra l'anello di tre frecce che gira sempre più veloce, con il termometro che sale
-//   B4  (19,9–27,4)   in alto a sinistra un orologio che corre veloce di 10 ore (atomi con lo xeno)
-//   B8  (54,6) lampo chiaro · B9 (61,5) lampo giallo
-//   B13 (84,0–87,8)   freccia bianca verso il pulsante dei commenti
-import { THREE, V, clamp01, smooth, ramp, lerp, hash, pop, win, track, std, basic, mesh, glow, backOut } from '/comune/base.js';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+// Puntata 12 — PRIMO PIANO (sopra il mondo, camera fissa).
+// v6 (note dell'autore sulla v5: «i cerchi sono ancora brutti, trova una soluzione più estetica»): al posto dei dischi
+// bianchi con i modellini 3D, schede piatte «di vetro» (rettangoli arrotondati blu notte semitrasparenti, bordo chiaro
+// sottile) disegnate su canvas e ridisegnate a ogni fotogramma: grafica vettoriale pulita, senza parti che si toccano.
+//   B1  (0–3,2)       titolo battuto a macchina lettera per lettera (Anonymous Pro grassetto) con il cursore che lampeggia
+//   B2  (9,2–12,2)    cronometro: il minuto che serve ai diesel
+//   B3  (12,6–19,4)   a destra la lancetta dell'RBMK (pittogramma: grafite con i canali) che SALE con le bolle;
+//                     dal 14,6 a sinistra il vessel delle nostre centrali, la sua lancetta SCENDE
+//   B4  (19,9–27,4)   orologio che corre di 10 ore · B5 (28,0–35,8) contatore delle barre da 30 a 8, zona rossa sotto il 15
+//   B5–B8             la lancetta dell'RBMK segue la potenza (curve.js) · B6 (38,1–42,9) anello vapore → potenza → calore
+//   B8  (54,6) lampo chiaro · B9 (61,5) lampo giallo · B12 (81,6–84,9) freccia bianca verso il tasto «Segui»
+import { THREE, V, clamp01, smooth, ramp, lerp, pop, track, basic, mesh } from '/comune/base.js';
 import { potenza, T_LID } from './curve.js';
 import { T_BOOM2 } from './notte.js';
 
 export const TITOLO = [0, 3.2], GAUGE = [[12.6, 19.4], [27.9, 35.9], [38.1, 43.0], [46.2, 50.0], [50.3, 54.7]], VESSEL = [14.6, 19.4];
-export const CRONO = [9.2, 12.2], CONTA = [28.0, 35.8], ANELLO = [38.1, 42.9], OROLOGIO = [19.9, 27.4], FRECCIA = [81.6, 84.9];   // v5: indica il tasto «Segui» (in basso a sinistra, accanto al nome)
-const edgeM = std(0x2f5fb0, { roughness: 0.5 });
+export const CRONO = [9.2, 12.2], CONTA = [28.0, 35.8], ANELLO = [38.1, 42.9], OROLOGIO = [19.9, 27.4], FRECCIA = [81.6, 84.9];
+const PX = 512;   // pixel per unità del primo piano
 
-// testo su canvas con il contorno (stile dei sottotitoli e della copertina)
-function scritta(txt, h, col = '#ffffff') {
-  const FS = 140, c = document.createElement('canvas'), k0 = c.getContext('2d'); k0.font = `700 ${FS}px Poppins`;
-  const tw = Math.ceil(k0.measureText(txt).width), pad = 40; c.width = tw + 2 * pad; c.height = Math.ceil(FS * 1.45);
-  const g = c.getContext('2d'); g.font = `700 ${FS}px Poppins`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-  g.shadowColor = 'rgba(0,0,0,0.45)'; g.shadowBlur = 18; g.shadowOffsetY = 6; g.lineWidth = FS * 0.16; g.strokeStyle = '#0c1c4a'; g.strokeText(txt, c.width / 2, c.height / 2);
-  g.shadowColor = 'transparent'; g.fillStyle = col; g.fillText(txt, c.width / 2, c.height / 2);
+// scheda: piano con una texture canvas da ridisegnare
+function scheda(hud, x, y, w = 1.0, h = 1.0) {
+  const c = document.createElement('canvas'); c.width = Math.round(w * PX); c.height = Math.round(h * PX);
   const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
-  const hh = h * c.height / FS; return new THREE.Mesh(new THREE.PlaneGeometry(hh * c.width / c.height, hh), new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false }));
+  const m = mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false }), hud, V(x, y, 0.5));
+  return { m, g: c.getContext('2d'), W: c.width, H: c.height, tx, x, y };
 }
-// quadrante con la lancetta: arco dal verde al rosso, lancetta blu scuro; set(u), u da 0 a 1
-function makeDial(parent, r = 0.24) {
-  const g = new THREE.Group(); parent.add(g);
-  const N = 24; for (let i = 0; i < N; i++) { const a0 = Math.PI * (1 - i / N), a1 = Math.PI * (1 - (i + 1) / N), u = i / (N - 1);
-    const col = new THREE.Color(0x4cc85a).lerp(new THREE.Color(0xffc040), clamp01(u * 2)).lerp(new THREE.Color(0xe8403a), clamp01(u * 2 - 1));
-    mesh(new THREE.RingGeometry(r * 0.78, r, 4, 1, a1, a0 - a1 + 0.01), basic(col), g, V(0, 0, 0)); }
-  mesh(new THREE.RingGeometry(r * 0.99, r * 1.06, 48, 1, 0, Math.PI), basic(0x2f5fb0), g, V(0, 0, 0.001));
-  const ago = new THREE.Group(); ago.position.z = 0.02; g.add(ago);
-  const agoGeo = new THREE.BoxGeometry(0.025, r * 0.92, 0.01); agoGeo.translate(0, r * 0.46, 0);
-  mesh(agoGeo, basic(0x0c1c4a), ago); mesh(new THREE.CircleGeometry(0.035, 16), basic(0x0c1c4a), g, V(0, 0, 0.03));
-  return { g, set(u) { ago.rotation.z = Math.PI / 2 - Math.PI * clamp01(u); } };
+function fondo(s) {
+  const { g, W, H } = s, r = 70; g.clearRect(0, 0, W, H);
+  g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 24; g.shadowOffsetY = 8;
+  g.beginPath(); g.roundRect(14, 14, W - 28, H - 28, r); g.fillStyle = 'rgba(12,28,74,0.66)'; g.fill(); g.shadowColor = 'transparent';
+  g.lineWidth = 4; g.strokeStyle = 'rgba(255,255,255,0.38)'; g.stroke();
 }
-// vessel delle nostre centrali (come la puntata 5): capsula d'acciaio con la finestra, acqua e bolle
-function makeVessel(parent) {
-  const g = new THREE.Group(); parent.add(g);
-  mesh(new THREE.CapsuleGeometry(0.13, 0.2, 8, 20), std(0x9fb0c8, { metalness: 0.4, roughness: 0.35 }), g);
-  mesh(new THREE.PlaneGeometry(0.15, 0.24), basic(0x4aa8f0), g, V(0, 0, 0.135));
-  for (let i = 0; i < 3; i++) mesh(new THREE.BoxGeometry(0.025, 0.18, 0.01), basic(0xff8a3a), g, V(-0.04 + i * 0.04, -0.01, 0.14));
-  const bol = Array.from({ length: 8 }, (_, i) => mesh(new THREE.SphereGeometry(0.014, 8, 6), basic(0xffffff), g, V(-0.055 + (i % 4) * 0.035, 0, 0.145)));
-  return { g, set(n, tn) { bol.forEach((b, i) => { const u = (tn * 0.6 + i * 0.13) % 1; b.position.y = -0.11 + u * 0.22; b.visible = i < n * 8; }); } };
+const mix = (a, b, f) => a.map((v, i) => Math.round(v + (b[i] - v) * clamp01(f))).join(',');
+// quadrante ad arco: verde → giallo → rosso, lancetta bianca
+function quadrante(g, cx, cy, R, u) {
+  const a0 = Math.PI * 0.85, a1 = Math.PI * 2.15, N = 60;
+  g.lineCap = 'butt'; g.lineWidth = 30;
+  for (let i = 0; i < N; i++) { const f = i / N, col = f < 0.5 ? mix([76, 200, 90], [255, 200, 64], f * 2) : mix([255, 200, 64], [232, 64, 58], (f - 0.5) * 2);
+    g.strokeStyle = `rgb(${col})`; g.beginPath(); g.arc(cx, cy, R, a0 + (a1 - a0) * f, a0 + (a1 - a0) * (f + 1 / N) + 0.01); g.stroke(); }
+  g.strokeStyle = 'rgba(255,255,255,0.75)'; g.lineWidth = 3;
+  for (let k = 0; k <= 10; k++) { const a = a0 + (a1 - a0) * k / 10, r2 = R - (k % 5 ? 36 : 46); g.beginPath(); g.moveTo(cx + Math.cos(a) * (R - 26), cy + Math.sin(a) * (R - 26)); g.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2); g.stroke(); }
+  const a = a0 + (a1 - a0) * clamp01(u);
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 10; g.strokeStyle = '#ffffff'; g.lineCap = 'round'; g.lineWidth = 10;
+  g.beginPath(); g.moveTo(cx - Math.cos(a) * 14, cy - Math.sin(a) * 14); g.lineTo(cx + Math.cos(a) * (R - 18), cy + Math.sin(a) * (R - 18)); g.stroke();
+  g.shadowColor = 'transparent'; g.fillStyle = '#ffffff'; g.beginPath(); g.arc(cx, cy, 16, 0, 6.29); g.fill();
 }
-// modellino RBMK: blocco di grafite con i canali azzurri e le barrette arancioni, bolle
-function makeRBMK(parent) {
-  const g = new THREE.Group(); parent.add(g);
-  mesh(new RoundedBoxGeometry(0.34, 0.26, 0.12, 2, 0.02), std(0x2b2d33, { roughness: 0.7 }), g);
-  for (let i = 0; i < 4; i++) { mesh(new THREE.BoxGeometry(0.035, 0.24, 0.01), basic(0x4aa8f0), g, V(-0.12 + i * 0.08, 0, 0.065)); mesh(new THREE.BoxGeometry(0.012, 0.22, 0.01), basic(0xff8a3a), g, V(-0.12 + i * 0.08, 0, 0.07)); }
-  const bol = Array.from({ length: 12 }, (_, i) => mesh(new THREE.SphereGeometry(0.011, 8, 6), basic(0xffffff), g, V(-0.12 + (i % 4) * 0.08, 0, 0.075)));
-  return { g, set(n, tn) { bol.forEach((b, i) => { const u = (tn * 0.7 + i * 0.29) % 1; b.position.y = -0.11 + u * 0.22; b.visible = i < n * 12; }); } };
+// pittogrammi piatti
+function pittRBMK(g, cx, cy, bolle, tn) {
+  g.fillStyle = '#2b2e35'; g.beginPath(); g.roundRect(cx - 120, cy - 62, 240, 124, 16); g.fill(); g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 3; g.stroke();
+  for (let i = 0; i < 5; i++) { const x = cx - 88 + i * 44; g.fillStyle = '#4aa8f0'; g.fillRect(x - 9, cy - 54, 18, 108); g.fillStyle = '#ff8a3a'; g.fillRect(x - 3, cy - 50, 6, 100);
+    for (let b = 0; b < 4; b++) if ((i * 4 + b) / 20 < bolle) { const y = cy + 50 - ((tn * 60 + b * 27 + i * 13) % 100); g.fillStyle = '#ffffff'; g.beginPath(); g.arc(x + (b % 2 ? 5 : -5), y, 4.5, 0, 6.29); g.fill(); } }
 }
-// freccia curva (arco di toro + punta), per l'anello
-function freccia(a0, r, mat, sp = 0.035, arco = 1.6) {
-  const g = new THREE.Group();
-  const m = mesh(new THREE.TorusGeometry(r, sp, 8, 32, arco), mat, g); m.rotation.z = a0;
-  const ap = a0 + arco, punta = mesh(new THREE.ConeGeometry(sp * 2.4, sp * 4.5, 16), mat, g, V(Math.cos(ap) * r, Math.sin(ap) * r, 0)); punta.rotation.z = ap;
-  return g;
+function pittVessel(g, cx, cy, bolle, tn) {
+  g.fillStyle = '#9fb0c8'; g.beginPath(); g.roundRect(cx - 62, cy - 70, 124, 140, 60); g.fill();
+  g.fillStyle = '#4aa8f0'; g.beginPath(); g.roundRect(cx - 44, cy - 50, 88, 100, 36); g.fill();
+  for (let i = 0; i < 4; i++) { g.fillStyle = '#ff8a3a'; g.fillRect(cx - 27 + i * 18 - 3, cy - 30, 6, 64); }
+  for (let b = 0; b < 8; b++) if (b / 8 < bolle) { const y = cy + 40 - ((tn * 50 + b * 19) % 80); g.fillStyle = '#ffffff'; g.beginPath(); g.arc(cx - 30 + (b % 4) * 20, y, 4.5, 0, 6.29); g.fill(); }
+}
+// tre frecce arancioni in cerchio, in senso antiorario (sullo schermo)
+function freccePittura(g, cx, cy, R, ang) {
+  g.strokeStyle = '#ff8a3a'; g.fillStyle = '#ff8a3a'; g.lineWidth = 16; g.lineCap = 'round';
+  for (let k = 0; k < 3; k++) { const s0 = -(ang + k * 2.094), s1 = s0 - 1.55;   // da s0 a s1 andando in senso antiorario
+    g.beginPath(); g.arc(cx, cy, R, s1, s0); g.stroke();
+    const px = cx + Math.cos(s1) * R, py = cy + Math.sin(s1) * R, tx = Math.sin(s1), ty = -Math.cos(s1);   // tangente verso cui va la freccia
+    g.beginPath(); g.moveTo(px + tx * 26, py + ty * 26); g.lineTo(px - ty * 20 - tx * 6, py + tx * 20 - ty * 6); g.lineTo(px + ty * 20 - tx * 6, py - tx * 20 - ty * 6); g.closePath(); g.fill(); }
+}
+function termometro(g, cx, cy, u) {
+  g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(cx - 16, cy - 80, 32, 130, 16); g.fill(); g.beginPath(); g.arc(cx, cy + 62, 30, 0, 6.29); g.fill();
+  g.fillStyle = '#e8403a'; g.beginPath(); g.arc(cx, cy + 62, 21, 0, 6.29); g.fill(); const hh = 20 + 105 * clamp01(u); g.fillRect(cx - 8, cy + 55 - hh, 16, hh);
+}
+function quadranteOrologio(g, cx, cy, R, ore, cronometro) {
+  if (cronometro) { g.fillStyle = '#dfe6f0'; g.fillRect(cx - 18, cy - R - 34, 36, 30); g.beginPath(); g.roundRect(cx - 34, cy - R - 48, 68, 20, 8); g.fill(); }
+  g.fillStyle = '#f4f7fc'; g.beginPath(); g.arc(cx, cy, R, 0, 6.29); g.fill(); g.strokeStyle = 'rgba(255,255,255,0.6)'; g.lineWidth = 6; g.stroke();
+  g.strokeStyle = '#0c1c4a'; for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2, r2 = R - (k % 3 ? 28 : 38); g.lineWidth = k % 3 ? 4 : 8; g.beginPath(); g.moveTo(cx + Math.sin(a) * (R - 14), cy - Math.cos(a) * (R - 14)); g.lineTo(cx + Math.sin(a) * r2, cy - Math.cos(a) * r2); g.stroke(); }
+  g.lineCap = 'round';
+  const lan = (a, l, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.sin(a) * l, cy - Math.cos(a) * l); g.stroke(); };
+  if (cronometro) lan(ore * Math.PI * 2, R - 22, 7, '#e8403a');
+  else { lan((ore / 12) * Math.PI * 2 + 0.4, R * 0.5, 12, '#0c1c4a'); lan(ore * Math.PI * 2, R * 0.78, 7, '#e8604a'); }
+  g.fillStyle = '#0c1c4a'; g.beginPath(); g.arc(cx, cy, 11, 0, 6.29); g.fill();
 }
 
 export function creaPrimoPiano12(I, hud) {
-  const icone = [];
-  // ---------------- titolo (B1)
-  const tit = new THREE.Group(); tit.position.set(0, 1.35, 0.5); hud.add(tit);
-  const t1 = scritta('Chernobyl', 0.5); t1.position.y = 0.33; tit.add(t1);
-  const t2 = scritta('26 aprile 1986 · ore 1.20', 0.2, '#ffd23a'); t2.position.y = -0.18; tit.add(t2);
-  // ---------------- lancette (B3, B5–B8)
-  // v5 (nota dell'autore): cerchi più grandi, modellino sopra e quadrante sotto senza toccarsi
-  const icR = I.icon(0.88, 1.98, 0.58); icone.push(icR);
-  const rb = makeRBMK(icR.c); rb.g.position.set(0, 0.24, 0); rb.g.rotation.set(0.25, -0.3, 0); rb.g.scale.setScalar(1.1);
-  const dR = makeDial(icR.c, 0.24); dR.g.position.set(0, -0.32, 0.05);
-  const icV = I.icon(-0.88, 1.98, 0.58); icone.push(icV);
-  const ve = makeVessel(icV.c); ve.g.position.set(0, 0.25, 0); ve.g.rotation.set(0.2, 0.3, 0); ve.g.scale.setScalar(0.78);
-  const dV = makeDial(icV.c, 0.24); dV.g.position.set(0, -0.32, 0.05);
+  // ---------------- titolo battuto a macchina (B1)
+  const tit = scheda(hud, 0, 1.38, 3.2, 1.2); tit.m.position.z = 0.6;
+  const RIGA1 = 'Chernobyl', RIGA2 = '26 aprile 1986 · ore 1.20';
+  const disegnaTitolo = (t) => { const { g, W, H } = tit; g.clearRect(0, 0, W, H);
+    const n1 = Math.floor(clamp01((t - 0.05) / 0.6) * RIGA1.length), n2 = Math.floor(clamp01((t - 0.8) / 1.3) * RIGA2.length);
+    const cur = Math.floor(t * 2.6) % 2 === 0;
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
+    const riga = (txt, n, size, y, col, conCursore) => { g.font = `700 ${size}px Macchina`; const full = g.measureText(txt).width, x0 = (W - full) / 2, s = txt.slice(0, n);
+      g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 22; g.shadowOffsetY = 6; g.lineWidth = size * 0.12; g.strokeStyle = '#0c1c4a'; g.strokeText(s, x0, y);
+      g.shadowColor = 'transparent'; g.fillStyle = col; g.fillText(s, x0, y);
+      if (conCursore && cur) { const xc = x0 + g.measureText(s).width + 6; g.fillStyle = col; g.fillRect(xc, y - size * 0.72, size * 0.5, size * 0.82); } };
+    riga(RIGA1, n1, 250, 300, '#ffffff', n2 === 0);
+    if (t > 0.8) riga(RIGA2, n2, 96, 470, '#ffd23a', n2 > 0);
+    tit.tx.needsUpdate = true; };
+  // ---------------- schede
+  const sR = scheda(hud, 0.9, 1.92, 1.18, 1.18), sL = scheda(hud, -0.9, 1.92, 1.18, 1.18);
   const pwr = track([[14.6, 0.55], [15.6, 0.55], [18.0, 0.2], [19.4, 0.2]]);
   const pwrB = track([[14.6, 0.1], [18.0, 0.8]]), rbB = track([[12.6, 0.15], [14.2, 0.15], [17.0, 0.8], [19.4, 0.8], [27.6, 0.15], [38.4, 0.15], [42.8, 0.75], [49.8, 0.9]]);
-  // ---------------- cronometro (B2): il minuto che serve ai diesel per partire
-  const icW = I.icon(-0.88, 1.98, 0.58); icone.push(icW); const crono = I.makeWatch(icW.c);
-  // ---------------- contatore delle barre (B5)
-  const icK = I.icon(-0.88, 1.98, 0.58); icone.push(icK);
-  const kc = document.createElement('canvas'); kc.width = 256; kc.height = 256; const kg = kc.getContext('2d');
-  const ktx = new THREE.CanvasTexture(kc); ktx.colorSpace = THREE.SRGBColorSpace;
-  mesh(new THREE.PlaneGeometry(0.6, 0.6), new THREE.MeshBasicMaterial({ map: ktx, transparent: true, depthWrite: false }), icK.c, V(0, 0, 0.05));
-  let kVal = -1;
-  const disegnaK = v => { if (v === kVal) return; kVal = v; kg.clearRect(0, 0, 256, 256);
-    // barra piccola grigia con la fascia gialla (una barra di controllo) a sinistra del numero
-    kg.fillStyle = '#50555e'; kg.fillRect(34, 40, 22, 120); kg.fillStyle = '#f2c230'; kg.fillRect(32, 52, 26, 12); kg.fillStyle = '#111216'; kg.fillRect(36, 160, 18, 26);
-    kg.font = '700 118px Poppins'; kg.textAlign = 'center'; kg.textBaseline = 'middle'; kg.fillStyle = v < 15 ? '#d8302a' : '#0c1c4a'; kg.fillText(String(v), 150, 104);
-    // scala 0–30 con la zona rossa sotto il 15 e il segno del valore
-    const x0 = 30, x1 = 226, y = 205, X = n => x0 + (x1 - x0) * n / 30;
-    kg.fillStyle = '#f6c8c4'; kg.fillRect(x0, y - 10, X(15) - x0, 20); kg.fillStyle = '#d6e6f8'; kg.fillRect(X(15), y - 10, x1 - X(15), 20);
-    kg.fillStyle = '#d8302a'; kg.fillRect(X(15) - 3, y - 20, 6, 40);
-    kg.fillStyle = '#0c1c4a'; kg.beginPath(); kg.moveTo(X(v), y - 14); kg.lineTo(X(v) - 13, y - 34); kg.lineTo(X(v) + 13, y - 34); kg.closePath(); kg.fill();
-    ktx.needsUpdate = true; };
   const conta = track([[28.0, 30], [31.4, 30], [34.4, 8]]);
-  // ---------------- anello vapore → potenza → calore (B6)
-  const icA = I.icon(-0.88, 1.98, 0.58); icone.push(icA);
-  const anello = new THREE.Group(); icA.c.add(anello);
-  const fM = std(0xff7a3a, { roughness: 0.4, emissive: 0xa03a10, emissiveIntensity: 0.3 });
-  [0.35, 0.35 + 2.094, 0.35 + 4.189].forEach(a => anello.add(freccia(a, 0.3, fM, 0.03, 1.55)));
-  const th = I.makeThermo(icA.c); th.g.scale.setScalar(0.62); th.g.position.set(-0.03, -0.01, 0.05);
   let giroA = 0, tPrec = null;
-  // ---------------- orologio che corre (B4, atomi)
-  const icO = I.icon(-0.88, 1.98, 0.54); icone.push(icO);
-  const quad = new THREE.Group(); icO.c.add(quad);
-  mesh(new THREE.CircleGeometry(0.28, 48), basic(0xf4f7fc), quad); mesh(new THREE.TorusGeometry(0.28, 0.03, 10, 48), edgeM, quad);
-  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, m = mesh(new THREE.BoxGeometry(0.016, i % 3 ? 0.03 : 0.06, 0.01), edgeM, quad, V(Math.sin(a) * 0.22, Math.cos(a) * 0.22, 0.01)); m.rotation.z = -a; }
-  const lanH = new THREE.Group(), lanM = new THREE.Group(); quad.add(lanH, lanM); lanH.position.z = 0.02; lanM.position.z = 0.025;
-  { const gh = new THREE.BoxGeometry(0.03, 0.13, 0.01); gh.translate(0, 0.065, 0); mesh(gh, basic(0x0c1c4a), lanH);
-    const gm = new THREE.BoxGeometry(0.02, 0.2, 0.01); gm.translate(0, 0.1, 0); mesh(gm, basic(0xe8604a), lanM); }
-  mesh(new THREE.CircleGeometry(0.025, 12), basic(0x0c1c4a), quad, V(0, 0, 0.03));
-  // ---------------- freccia verso i commenti (B13)
+  const mostra = (s, a) => { s.m.visible = a > 0.002; s.m.material.opacity = clamp01(a); s.m.scale.setScalar(0.92 + 0.08 * clamp01(a)); s.m.position.y = s.y - 0.06 * (1 - clamp01(a)); return s.m.visible; };
+  // ---------------- freccia verso «Segui»
   const frec = new THREE.Group(); hud.add(frec);
   { const sh = new THREE.Shape([[-0.38, 0.07], [0.08, 0.07], [0.08, 0.17], [0.32, 0], [0.08, -0.17], [0.08, -0.07], [-0.38, -0.07]].map(([x, y]) => new THREE.Vector2(x, y)));
-    mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.04, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 2 }), std(0xffffff, { roughness: 0.4, emissive: 0xffffff, emissiveIntensity: 0.25 }), frec);
-    const bordo = mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.02, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.05, bevelSegments: 1 }), basic(0x0c1c4a), frec, V(0, 0, -0.03)); }
-  // ---------------- lampo giallo (B9) davanti a tutto
+    mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.04, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 2 }), basic(0xffffff), frec);
+    mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.02, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.05, bevelSegments: 1 }), basic(0x0c1c4a), frec, V(0, 0, -0.03)); }
+  // ---------------- lampo giallo (B9)
   const giallo = mesh(new THREE.PlaneGeometry(8, 12), basic(0xffd66a, { transparent: true, opacity: 0, depthTest: false, depthWrite: false }), hud, V(0, 0.2, 2)); giallo.renderOrder = 999;
 
   function aggiorna(t, tn) {
-    // titolo
-    const ta = 1 - smooth(ramp(t, TITOLO[1] - 0.7, TITOLO[1]));
-    tit.visible = ta > 0.001; t1.material.opacity = t2.material.opacity = ta; tit.position.y = 1.35 + 0.08 * (1 - ta);
-    // lancette
-    const g = Math.max(...GAUGE.map(([a, b]) => pop(t, a, b, 0.35, 0.3)));
-    I.showIcon(icR, g); const P = t < 20 ? lerp(0.3, 0.62, smooth(ramp(t, 14.2, 17.2))) : potenza(t);
-    dR.set(P + (P > 0.98 ? 0.015 * Math.sin(tn * 40) : 0)); rb.set(rbB(t), tn); rb.g.rotation.y = -0.3 + 0.15 * Math.sin(tn * 0.8);
-    I.showIcon(icV, pop(t, ...VESSEL, 0.35, 0.3)); dV.set(pwr(t)); ve.set(pwrB(t), tn); ve.g.rotation.y = 0.3 + 0.15 * Math.sin(tn * 0.8);
-    // cronometro
-    I.showIcon(icW, pop(t, ...CRONO)); crono.set(smooth(ramp(t, CRONO[0] + 0.3, CRONO[1] - 0.2)));
-    // contatore
-    I.showIcon(icK, pop(t, ...CONTA)); disegnaK(Math.round(conta(t)));
-    // anello
-    I.showIcon(icA, pop(t, ...ANELLO));
-    const vel = lerp(1.0, 5.0, smooth(ramp(t, 38.4, 42.8)));
-    if (tPrec !== null) giroA += (tn - tPrec) * vel; tPrec = tn; anello.rotation.z = giroA;   // v5: senso antiorario, come le punte delle frecce
-    th.set(smooth(ramp(t, 38.6, 42.6)));
-    // orologio: 10 ore in 6,5 s
-    I.showIcon(icO, pop(t, ...OROLOGIO)); const ore = 10 * smooth(ramp(t, 20.3, 26.8));
-    lanH.rotation.z = -(ore / 12) * Math.PI * 2 - 0.4; lanM.rotation.z = -ore * Math.PI * 2;
-    // freccia
+    const ta = 1 - smooth(ramp(t, TITOLO[1] - 0.6, TITOLO[1]));
+    if (mostra(tit, ta)) { tit.m.scale.setScalar(1); tit.m.position.y = tit.y; disegnaTitolo(t); }
+    // scheda di destra: lancetta della potenza dell'RBMK
+    const aR = Math.max(...GAUGE.map(([a, b]) => pop(t, a, b, 0.35, 0.3)));
+    if (mostra(sR, aR)) { fondo(sR); const P = t < 20 ? lerp(0.3, 0.62, smooth(ramp(t, 14.2, 17.2))) : potenza(t);
+      sR.g.save(); sR.g.translate(sR.W / 2, 165); sR.g.scale(1.45, 1.45); pittRBMK(sR.g, 0, 0, rbB(t), tn); sR.g.restore(); quadrante(sR.g, sR.W / 2, 430, 140, P + (P > 0.98 ? 0.015 * Math.sin(tn * 40) : 0)); sR.tx.needsUpdate = true; }
+    // scheda di sinistra: una cosa per volta
+    const aV = pop(t, ...VESSEL, 0.35, 0.3), aW = pop(t, ...CRONO), aK = pop(t, ...CONTA), aA = pop(t, ...ANELLO), aO = pop(t, ...OROLOGIO);
+    if (tPrec !== null) giroA += (tn - tPrec) * lerp(1.0, 5.0, smooth(ramp(t, 38.4, 42.8))); tPrec = tn;
+    if (mostra(sL, Math.max(aV, aW, aK, aA, aO))) { const g = sL.g, cx = sL.W / 2; fondo(sL);
+      if (aV > 0) { g.save(); g.translate(cx, 175); g.scale(1.9, 1.9); pittVessel(g, 0, 0, pwrB(t), tn); g.restore(); quadrante(g, cx, 430, 140, pwr(t)); }
+      else if (aW > 0) quadranteOrologio(g, cx, 325, 200, smooth(ramp(t, CRONO[0] + 0.3, CRONO[1] - 0.2)), true);
+      else if (aO > 0) quadranteOrologio(g, cx, 302, 215, 10 * smooth(ramp(t, 20.3, 26.8)), false);
+      else if (aK > 0) { const v = Math.round(conta(t)); g.font = '700 200px Poppins'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = v < 15 ? '#ff5a4a' : '#ffffff'; g.fillText(String(v), cx, 250);
+        const x0 = 70, x1 = sL.W - 70, y = 460, X = n => x0 + (x1 - x0) * n / 30;
+        g.fillStyle = 'rgba(232,64,58,0.85)'; g.beginPath(); g.roundRect(x0, y - 14, X(15) - x0, 28, 14); g.fill(); g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.roundRect(X(15), y - 14, x1 - X(15), 28, 14); g.fill();
+        g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(X(v), y - 22); g.lineTo(X(v) - 16, y - 48); g.lineTo(X(v) + 16, y - 48); g.closePath(); g.fill(); g.fillRect(X(15) - 3, y - 22, 6, 44); }
+      else if (aA > 0) { freccePittura(g, cx, 302, 200, giroA); termometro(g, cx, 294, smooth(ramp(t, 38.6, 42.6))); }
+      sL.tx.needsUpdate = true; }
     const fa = pop(t, ...FRECCIA, 0.4, 0.4); frec.visible = fa > 0.001; frec.scale.setScalar(Math.max(0.001, fa));
-    frec.position.set(0.55 + 0.08 * Math.sin(tn * 5), -1.98, 0.6); frec.rotation.z = Math.PI;
-    // lampo giallo
+    frec.position.set(0.55 + 0.08 * Math.sin(tn * 5), -1.8, 0.6); frec.rotation.z = Math.PI;   // v6: un po' più in alto
     giallo.material.opacity = t > T_BOOM2 - 0.05 && t < T_BOOM2 + 1 ? 0.75 * Math.max(0, 1 - (t - T_BOOM2 + 0.05) / 0.8) : 0;
-    I.centerIcons(icone);
   }
-  // lampo bianco a tutto schermo: debole sul salto del coperchio (B8), più forte sulla seconda esplosione (B9)
   const lampo = t => Math.max(t > T_LID - 0.03 ? 0.5 * Math.max(0, 1 - (t - T_LID + 0.03) / 0.55) : 0, t > T_BOOM2 - 0.05 ? 0.55 * Math.max(0, 1 - (t - T_BOOM2 + 0.05) / 0.4) : 0);
   return { aggiorna, lampo };
 }

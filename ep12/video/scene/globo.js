@@ -19,7 +19,15 @@ export function creaGlobo() {
   geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   const supporto = new THREE.Group(); supporto.position.set(0, 0.9, 0); scene.add(supporto);
   const asse = new THREE.Group(); asse.rotation.z = 0.41; supporto.add(asse);
-  const globo = mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55 }), asse);
+  // v6 (nota dell'autore: «troppo pixeloso»): stessa forma delle terre ma disegnata su una texture 2048×1024 con i bordi sfumati
+  const tc = document.createElement('canvas'); tc.width = 2048; tc.height = 1024; const tg = tc.getContext('2d'), img = tg.createImageData(2048, 1024);
+  for (let j = 0; j < 1024; j++) { const lat = Math.PI / 2 - j / 1024 * Math.PI; for (let i = 0; i < 2048; i++) { const lon = i / 2048 * Math.PI * 2 - Math.PI;
+    const x = Math.cos(lat) * Math.sin(lon), y = Math.sin(lat), z = Math.cos(lat) * Math.cos(lon);
+    const n = Math.sin(x * 3.1 + 1.3) * Math.cos(y * 2.7 - 0.4) + Math.sin(z * 3.7 + y * 1.9) * 0.8 + Math.sin(x * 6.3 - z * 5.1) * 0.35;
+    const kT = smooth(clamp01((n - 0.5) / 0.06)), kC = smooth(clamp01((n - 0.43) / 0.05)) * (1 - kT), kM = 1 - kT - kC, p = (j * 2048 + i) * 4, prof = clamp01((0.45 - n) / 0.8);
+    img.data[p] = kM * lerp(70, 40, prof) + kC * 232 + kT * lerp(108, 86, clamp01((n - 0.55) * 2)); img.data[p + 1] = kM * lerp(150, 110, prof) + kC * 216 + kT * lerp(192, 160, clamp01((n - 0.55) * 2)); img.data[p + 2] = kM * lerp(232, 200, prof) + kC * 144 + kT * lerp(112, 90, clamp01((n - 0.55) * 2)); img.data[p + 3] = 255; } }
+  tg.putImageData(img, 0, 0); const gtx = new THREE.CanvasTexture(tc); gtx.colorSpace = THREE.SRGBColorSpace; gtx.anisotropy = 8;
+  const globo = mesh(new THREE.SphereGeometry(1, 96, 64), new THREE.MeshStandardMaterial({ map: gtx, roughness: 0.55 }), asse);
   const ottone = std(0xd8a848, { metalness: 0.6, roughness: 0.3 });
   const mer = mesh(new THREE.TorusGeometry(1.1, 0.03, 10, 64, Math.PI * 1.25), ottone, asse); mer.rotation.z = -Math.PI * 0.62;
   mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.6, 8), ottone, scene, V(0, -0.45, 0));
