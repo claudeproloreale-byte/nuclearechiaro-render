@@ -13,7 +13,7 @@ import { THREE, V, clamp01, smooth, ramp, lerp, pop, track, basic, mesh } from '
 import { potenza, T_LID } from './curve.js';
 import { T_BOOM2 } from './notte.js';
 
-export const TITOLO = [0, 3.2], GAUGE = [[12.6, 19.4], [27.9, 35.9], [38.1, 43.0], [46.2, 50.0], [50.3, 54.7]], VESSEL = [14.6, 19.4];
+export const TITOLO = [0, 3.9], GAUGE = [[16.2, 19.4], [27.9, 35.9], [38.1, 43.0], [46.2, 50.0], [50.3, 54.7]], BOLLE = [15.0, 19.4];   // v7: «BOLLE» con la freccia in su (sinistra) e «POTENZA» con la lancetta (destra)
 export const CRONO = [9.2, 12.2], CONTA = [28.0, 35.8], ANELLO = [38.1, 42.9], OROLOGIO = [19.9, 27.4], FRECCIA = [81.6, 84.9];
 const PX = 512;   // pixel per unità del primo piano
 
@@ -43,6 +43,15 @@ function quadrante(g, cx, cy, R, u) {
   g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 10; g.strokeStyle = '#ffffff'; g.lineCap = 'round'; g.lineWidth = 10;
   g.beginPath(); g.moveTo(cx - Math.cos(a) * 14, cy - Math.sin(a) * 14); g.lineTo(cx + Math.cos(a) * (R - 18), cy + Math.sin(a) * (R - 18)); g.stroke();
   g.shadowColor = 'transparent'; g.fillStyle = '#ffffff'; g.beginPath(); g.arc(cx, cy, 16, 0, 6.29); g.fill();
+}
+// parola in alto nella scheda (Poppins grassetto bianco)
+function etichetta(g, cx, cy, txt) { g.font = '700 82px Poppins'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffffff'; g.fillText(txt, cx, cy); }
+// grande freccia in su circondata da bolle che salgono (più bolle con u)
+function frecciaBolle(g, cx, cy, u, tn) {
+  for (let b = 0; b < 22; b++) { if (b / 22 > 0.25 + 0.75 * u) continue; const side = b % 2 ? 1 : -1, x = cx + side * (95 + (b * 37 % 60)), y = cy + 150 - ((tn * (70 + b * 3) + b * 41) % 300), r = 8 + (b * 13 % 12);
+    g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = 4; g.fillStyle = 'rgba(160,210,255,0.35)'; g.beginPath(); g.arc(x, y, r, 0, 6.29); g.fill(); g.stroke(); }
+  const h = 120 + 70 * u; g.fillStyle = '#4aa8f0'; g.strokeStyle = '#ffffff'; g.lineWidth = 6; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(cx, cy - h); g.lineTo(cx + 70, cy - h + 75); g.lineTo(cx + 28, cy - h + 75); g.lineTo(cx + 28, cy + 120); g.lineTo(cx - 28, cy + 120); g.lineTo(cx - 28, cy - h + 75); g.lineTo(cx - 70, cy - h + 75); g.closePath(); g.fill(); g.stroke();
 }
 // pittogrammi piatti
 function pittRBMK(g, cx, cy, bolle, tn) {
@@ -84,15 +93,15 @@ export function creaPrimoPiano12(I, hud) {
   const tit = scheda(hud, 0, 1.38, 3.2, 1.2); tit.m.position.z = 0.6;
   const RIGA1 = 'Chernobyl', RIGA2 = '26 aprile 1986 · ore 1.20';
   const disegnaTitolo = (t) => { const { g, W, H } = tit; g.clearRect(0, 0, W, H);
-    const n1 = Math.floor(clamp01((t - 0.05) / 0.6) * RIGA1.length), n2 = Math.floor(clamp01((t - 0.8) / 1.3) * RIGA2.length);
+    const n1 = Math.floor(clamp01((t - 0.05) / 0.95) * RIGA1.length), n2 = Math.floor(clamp01((t - 1.15) / 1.95) * RIGA2.length);   // v7: più lento
     const cur = Math.floor(t * 2.6) % 2 === 0;
     g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
     const riga = (txt, n, size, y, col, conCursore) => { g.font = `700 ${size}px Macchina`; const full = g.measureText(txt).width, x0 = (W - full) / 2, s = txt.slice(0, n);
       g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 22; g.shadowOffsetY = 6; g.lineWidth = size * 0.12; g.strokeStyle = '#0c1c4a'; g.strokeText(s, x0, y);
       g.shadowColor = 'transparent'; g.fillStyle = col; g.fillText(s, x0, y);
       if (conCursore && cur) { const xc = x0 + g.measureText(s).width + 6; g.fillStyle = col; g.fillRect(xc, y - size * 0.72, size * 0.5, size * 0.82); } };
-    riga(RIGA1, n1, 250, 300, '#ffffff', n2 === 0);
-    if (t > 0.8) riga(RIGA2, n2, 96, 470, '#ffd23a', n2 > 0);
+    riga(RIGA1, n1, 230, 300, '#ffffff', n2 === 0);
+    if (t > 1.15) riga(RIGA2, n2, 96, 470, '#ffd23a', n2 > 0);
     tit.tx.needsUpdate = true; };
   // ---------------- schede
   const sR = scheda(hud, 0.9, 1.92, 1.18, 1.18), sL = scheda(hud, -0.9, 1.92, 1.18, 1.18);
@@ -110,17 +119,17 @@ export function creaPrimoPiano12(I, hud) {
   const giallo = mesh(new THREE.PlaneGeometry(8, 12), basic(0xffd66a, { transparent: true, opacity: 0, depthTest: false, depthWrite: false }), hud, V(0, 0.2, 2)); giallo.renderOrder = 999;
 
   function aggiorna(t, tn) {
-    const ta = 1 - smooth(ramp(t, TITOLO[1] - 0.6, TITOLO[1]));
+    const ta = 1 - smooth(ramp(t, TITOLO[1] - 0.35, TITOLO[1]));
     if (mostra(tit, ta)) { tit.m.scale.setScalar(1); tit.m.position.y = tit.y; disegnaTitolo(t); }
     // scheda di destra: lancetta della potenza dell'RBMK
     const aR = Math.max(...GAUGE.map(([a, b]) => pop(t, a, b, 0.35, 0.3)));
-    if (mostra(sR, aR)) { fondo(sR); const P = t < 20 ? lerp(0.3, 0.62, smooth(ramp(t, 14.2, 17.2))) : potenza(t);
-      sR.g.save(); sR.g.translate(sR.W / 2, 165); sR.g.scale(1.45, 1.45); pittRBMK(sR.g, 0, 0, rbB(t), tn); sR.g.restore(); quadrante(sR.g, sR.W / 2, 430, 140, P + (P > 0.98 ? 0.015 * Math.sin(tn * 40) : 0)); sR.tx.needsUpdate = true; }
+    if (mostra(sR, aR)) { fondo(sR); const P = t < 20 ? lerp(0.3, 0.9, smooth(ramp(t, 16.6, 18.2))) : potenza(t);   // v7: nella B3 la lancetta va verso il rosso
+      sR.g.save(); sR.g.translate(sR.W / 2, 165); sR.g.scale(1.45, 1.45); sR.g.restore(); etichetta(sR.g, sR.W / 2, 120, 'POTENZA'); quadrante(sR.g, sR.W / 2, 400, 160, P + (P > 0.98 ? 0.015 * Math.sin(tn * 40) : 0)); sR.tx.needsUpdate = true; }
     // scheda di sinistra: una cosa per volta
-    const aV = pop(t, ...VESSEL, 0.35, 0.3), aW = pop(t, ...CRONO), aK = pop(t, ...CONTA), aA = pop(t, ...ANELLO), aO = pop(t, ...OROLOGIO);
+    const aV = pop(t, ...BOLLE, 0.35, 0.3), aW = pop(t, ...CRONO), aK = pop(t, ...CONTA), aA = pop(t, ...ANELLO), aO = pop(t, ...OROLOGIO);
     if (tPrec !== null) giroA += (tn - tPrec) * lerp(1.0, 5.0, smooth(ramp(t, 38.4, 42.8))); tPrec = tn;
     if (mostra(sL, Math.max(aV, aW, aK, aA, aO))) { const g = sL.g, cx = sL.W / 2; fondo(sL);
-      if (aV > 0) { g.save(); g.translate(cx, 175); g.scale(1.9, 1.9); pittVessel(g, 0, 0, pwrB(t), tn); g.restore(); quadrante(g, cx, 430, 140, pwr(t)); }
+      if (aV > 0) { etichetta(g, cx, 120, 'BOLLE'); frecciaBolle(g, cx, 375, smooth(ramp(t, 15.3, 17.0)), tn); }
       else if (aW > 0) quadranteOrologio(g, cx, 325, 200, smooth(ramp(t, CRONO[0] + 0.3, CRONO[1] - 0.2)), true);
       else if (aO > 0) quadranteOrologio(g, cx, 302, 215, 10 * smooth(ramp(t, 20.3, 26.8)), false);
       else if (aK > 0) { const v = Math.round(conta(t)); g.font = '700 200px Poppins'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = v < 15 ? '#ff5a4a' : '#ffffff'; g.fillText(String(v), cx, 250);

@@ -258,7 +258,7 @@ export function creaRbmk(renderer) {
     [37.9, [-8.6, -4.6, 19.5, -13.7, -7.0, 6.4]], [39.6, [-9.4, -5.2, 17.2, -13.7, -7.2, 6.4]], [41.2, [-2.9, -2.2, 33.4, -13.7, -7.2, 6.4]],
     [43.4, [3, 8, 56, 0, -1, 0]],
     [46.0, [8, 4, 31, 0, 0, 1]], [49.8, [6.5, 0.5, 26, 0, -1.2, 1]],
-    [50.3, [6.5, 0.8, 26, 0, -0.5, 1]], [51.0, [4, 1.0, 20, 1.2, 0, 1.6]], [51.9, [CZ.x - 1.2, 0.3, CZ.z + 1.2, CZ.x, 0.05, CZ.z]], [52.4, ZC], [54.05, [ZC[0] + 0.05, ZC[1] + 0.02, ZC[2] + 0.05, ZC[3], ZC[4], ZC[5]]],
+    [50.3, [6.5, 0.8, 26, 0, -0.5, 1]], [52.4, ZC],   // v7: un solo movimento, dritto verso il canale [54.05, [ZC[0] + 0.05, ZC[1] + 0.02, ZC[2] + 0.05, ZC[3], ZC[4], ZC[5]]],
     [54.06, [20, 20, 70, 0, 5, 0]], [55.6, [22, 22, 76, 0, 7, 0]],
     [58.3, [20, 22, 72, 0, 8, 0]], [61.5, [17, 21, 64, 0, 9, 0]]]);
   const BLU = new THREE.Color(0xbfd4e6), BIANCO = new THREE.Color(0xffffff), FUEL0 = new THREE.Color(0xa8a49c), FUEL1 = new THREE.Color(0xfff0c8);
@@ -355,7 +355,7 @@ export function creaRbmk(renderer) {
     if (tPrec !== null) angP += (tn - tPrec) * 9 * G; tPrec = tn;   // angolo integrato: rallenta senza tornare indietro
     // pompe aperte (trasparenti) nelle due inquadrature delle pompe: B2 (dal 9,4) e B6 (dal 38,2)
     const tr = Math.max(smooth(ramp(t, 9.4, 10.3)) * (1 - smooth(ramp(t, 11.2, 12.4))), smooth(ramp(t, 38.1, 38.8)) * (1 - smooth(ramp(t, 39.7, 40.8))));   // v5: si chiude piano mentre la camera si allontana
-    casM.opacity = casScM.opacity = 1 - 0.8 * tr; motM.opacity = 1 - 0.84 * tr; casM.depthWrite = casScM.depthWrite = motM.depthWrite = tr < 0.01;
+    casM.opacity = casScM.opacity = 1 - 0.8 * tr; motM.opacity = 1 - 0.84 * tr;    // v7: depthWrite sempre attivo (prima si spegneva all'improvviso e qualche pezzo spariva di colpo)
     acquaPM.opacity = 0.2 * tr;
     PUMPS.forEach((p, i) => {
       p.giunto.rotation.y = angP + i; p.dentro.visible = tr > 0.01; if (!p.dentro.visible) return;

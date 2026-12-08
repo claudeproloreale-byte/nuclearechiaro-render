@@ -44,11 +44,21 @@ function texPannello(tipo, seed) {
   g.fillStyle = '#7d877c'; g.fillRect(0, 780, 256, 52);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
-function texBanco(seed) {
-  const c = document.createElement('canvas'); c.width = 1024; c.height = 256; const g = c.getContext('2d');
-  g.fillStyle = '#a9b6a6'; g.fillRect(0, 0, 1024, 256); g.fillStyle = '#5c665c'; g.fillRect(0, 0, 1024, 14);
-  for (let r = 0; r < 4; r++) for (let k = 0; k < 30; k++) { const x = 20 + k * 33.5, y = 40 + r * 52, h = hash(seed + r * 37 + k);
-    if (h < 0.5) { g.fillStyle = '#1a1a1a'; g.beginPath(); g.ellipse(x, y + 8, 7, 11, 0, 0, 6.29); g.fill(); } else if (h < 0.75) { g.fillStyle = h < 0.6 ? '#f2eab8' : '#3c443c'; g.beginPath(); g.arc(x, y + 8, 7, 0, 6.29); g.fill(); g.strokeStyle = '#222'; g.stroke(); } else { g.fillStyle = '#e8e4d4'; g.fillRect(x - 12, y, 24, 10); } }
+// piano del banco (v7, nota dell'autore: «cerchi neri e rettangoli bianchi messi a caso»): moduli in fila, ognuno con la
+// targhetta, una fila di spie e due file di chiavi rotanti uguali; texture in scala (400 px per metro) così niente si deforma.
+// liberoX: dove sta il pulsante (in metri dal bordo sinistro), lì un riquadro vuoto
+function texBanco(w, liberoX = null) {
+  const PXM = 400, c = document.createElement('canvas'); c.width = Math.round(w * PXM); c.height = Math.round(0.62 * PXM); const g = c.getContext('2d'), W = c.width, Hh = c.height;
+  g.fillStyle = '#a9b6a6'; g.fillRect(0, 0, W, Hh); g.fillStyle = '#5c665c'; g.fillRect(0, 0, W, 10); g.fillRect(0, Hh - 10, W, 10);
+  const MOD = 0.4 * PXM;
+  for (let m = 0; m * MOD < W; m++) { const x0 = m * MOD;
+    if (liberoX !== null && Math.abs(x0 + MOD / 2 - liberoX * PXM) < MOD) continue;
+    g.strokeStyle = 'rgba(60,70,60,0.55)'; g.lineWidth = 2; g.strokeRect(x0 + 6, 18, MOD - 12, Hh - 36);
+    g.fillStyle = '#ece8da'; g.fillRect(x0 + 24, 30, MOD - 48, 16);
+    for (let k = 0; k < 5; k++) { const x = x0 + 28 + k * (MOD - 56) / 4;
+      g.fillStyle = hash(m * 7 + k) < 0.25 ? '#f4f0c8' : '#3c4a40'; g.beginPath(); g.arc(x, 70, 6, 0, 6.29); g.fill(); g.strokeStyle = '#222'; g.lineWidth = 1.5; g.stroke();
+      [112, 170].forEach((y, r) => { g.fillStyle = '#6a7268'; g.beginPath(); g.arc(x, y, 13, 0, 6.29); g.fill(); g.fillStyle = '#1c1c1c'; g.save(); g.translate(x, y); g.rotate((hash(m * 13 + k * 3 + r) < 0.5 ? -1 : 1) * 0.5); g.fillRect(-14, -4, 28, 8); g.restore(); }); } }
+  if (liberoX !== null) { const x = liberoX * PXM; g.fillStyle = '#9aa898'; g.fillRect(x - MOD + 10, 18, 2 * MOD - 20, Hh - 36); g.strokeStyle = 'rgba(60,70,60,0.7)'; g.lineWidth = 3; g.strokeRect(x - MOD + 10, 18, 2 * MOD - 20, Hh - 36); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 
@@ -107,11 +117,11 @@ export function creaSala(renderer) {
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(12, 8);
     mesh(new THREE.PlaneGeometry(16, 10), std(0xffffff, { map: t, roughness: 0.6 }), scene, V(0, 0, 1)).rotation.x = -Math.PI / 2; }
   // banco inclinato
-  const bancoTop = std(0xffffff, { map: texBanco(3), roughness: 0.55 }), bancoM = std(0xa3b0a0, { roughness: 0.6 });
+  const bancoM = std(0xa3b0a0, { roughness: 0.6 });
   [[0, ZW + 1.1, 5.6, 0], [-3.9, ZW + 2.35, 2.6, 0.72], [3.9, ZW + 2.35, 2.6, -0.72]].forEach(([cx, cz, w, ry]) => {
     const g = new THREE.Group(); g.position.set(cx, 0, cz); g.rotation.y = ry; scene.add(g);
     mesh(new RoundedBoxGeometry(w, 0.75, 0.7, 2, 0.02), bancoM, g, V(0, 0.375, 0));
-    const piano = mesh(new THREE.BoxGeometry(w, 0.04, 0.62), bancoTop, g, V(0, 0.86, -0.05)); piano.rotation.x = 0.32;
+    const piano = mesh(new THREE.BoxGeometry(w, 0.04, 0.62), [bancoM, bancoM, std(0xffffff, { map: texBanco(w, ry === 0 ? 0.45 + w / 2 : null), roughness: 0.55 }), bancoM, bancoM, bancoM], g, V(0, 0.86, -0.05)); piano.rotation.x = 0.32;
     mesh(new THREE.BoxGeometry(w, 0.05, 0.12), std(0x5c665c), g, V(0, 0.78, 0.3));
   });
   // pulsante di emergenza
@@ -127,7 +137,9 @@ export function creaSala(renderer) {
     g.font = '700 84px Poppins'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#1a1a1a'; g.fillText('SCRAM', 256, 70); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
     const targa = mesh(new THREE.PlaneGeometry(0.12, 0.03), new THREE.MeshBasicMaterial({ map: t }), puls, V(0, 0.006, 0.09)); targa.rotation.x = -Math.PI / 2; }
   const cop = new THREE.Group(); cop.position.set(0, 0.02, -0.07); puls.add(cop);
-  mesh(new RoundedBoxGeometry(0.13, 0.05, 0.13, 3, 0.012), new THREE.MeshStandardMaterial({ color: 0xdff0ff, transparent: true, opacity: 0.3, roughness: 0.05, depthWrite: false }), cop, V(0, 0.025, 0.065));
+  { const vetro = mesh(new RoundedBoxGeometry(0.13, 0.05, 0.13, 3, 0.012), new THREE.MeshStandardMaterial({ color: 0xbfe0ff, transparent: true, opacity: 0.42, roughness: 0.02, metalness: 0.3, depthWrite: false }), cop, V(0, 0.025, 0.065));   // v7: teca più visibile, con gli spigoli chiari
+    const sp = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(0.13, 0.05, 0.13)), new THREE.LineBasicMaterial({ color: 0xf4fbff, transparent: true, opacity: 0.9 })); sp.position.copy(vetro.position); cop.add(sp);
+    mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.13, 8), std(0xb4bcc6, { metalness: 0.8, roughness: 0.3 }), cop, V(0, 0, 0)).rotation.z = Math.PI / 2; }
   cop.rotation.x = -1.7;
   const pulsG = glow(0xff4030, puls, 0.25); pulsG.position.y = 0.06;
   // sedie
