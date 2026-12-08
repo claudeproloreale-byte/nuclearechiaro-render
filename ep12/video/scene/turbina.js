@@ -18,9 +18,10 @@ export function creaTurbina(renderer) {
   const sun = new THREE.DirectionalLight(0xfff0dc, 1.8); sun.position.set(10, 30, 20); scene.add(sun);
   // v4 (nota dell'autore): le casse diventano semitrasparenti (dal 5,8) e si vedono i rotori con le file di pale che girano
   const casM = std(0x9fb2c2, { metalness: 0.35, roughness: 0.45, transparent: true }), casScuro = std(0x7d909f, { metalness: 0.35, roughness: 0.5, transparent: true });
+  const lucEm = [];   // luci d'emergenza rosse che si accendono quando va via la corrente
   const ROTORI = [], paleM = std(0xd8dce2, { metalness: 0.85, roughness: 0.25 }), mozzoM = std(0x8a929c, { metalness: 0.8, roughness: 0.3 });
   // rotore: albero e stadi di pale (InstancedMesh); stadi = [[x, raggio mozzo, raggio punta]]
-  const rotore = (g, len, stadi) => { const r = new THREE.Group(); g.add(r); r.visible = false; ROTORI.push(r);
+  const rotore = (g, len, stadi) => { const r = new THREE.Group(); g.add(r); ROTORI.push(r);
     mesh(new THREE.CylinderGeometry(0.32, 0.32, len, 20), mozzoM, r).rotation.z = Math.PI / 2;
     const NP = 64, im = new THREE.InstancedMesh(new THREE.BoxGeometry(0.04, 1, 0.3), paleM, stadi.length * NP); r.add(im);
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(); let k = 0;
@@ -40,6 +41,7 @@ export function creaTurbina(renderer) {
   for (let i = 0; i < 12; i++) { const x = -36 + i * 6.5; bar(V(x, 26, -16), V(x, 26, 14), 0.25, travM, scene); bar(V(x, 24, -16), V(x, 24, 14), 0.15, travM, scene); }
   const lampM = basic(0xfff4dc), LAMPS = [];
   for (let i = 0; i < 12; i++) for (const z of [-8, 0, 8]) { const x = -36 + i * 6.5; mesh(new THREE.CylinderGeometry(0.5, 0.7, 0.3, 16), travM, scene, V(x, 23.6, z)); const d = mesh(new THREE.CircleGeometry(0.5, 16), lampM, scene, V(x, 23.44, z)); d.rotation.x = Math.PI / 2; const g = glow(0xfff0d0, scene, 3); g.position.set(x, 23.2, z); LAMPS.push(g); }
+  for (let i = 0; i < 8; i++) { const g = glow(0xff3a20, scene, 2.2); g.position.set(-30 + i * 8.5, 18, -15.6); g.material.opacity = 0; lucEm.push(g); }
   // carroponte
   const gru = new THREE.Group(); gru.position.set(6, 21, 0); scene.add(gru);
   [-1.2, 1.2].forEach(x => mesh(new THREE.BoxGeometry(1.0, 1.6, 30), giallo, gru, V(x, 0, -1)));
@@ -73,7 +75,6 @@ export function creaTurbina(renderer) {
     const rot = new THREE.Group(); g.add(rot);
     [-0.45, 0.45].forEach(dx => { const d = mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.3, 32), std(0xc8ccd0, { metalness: 0.7, roughness: 0.3 }), rot, V(dx, 0, 0)); d.rotation.z = Math.PI / 2;
       for (let b = 0; b < 10; b++) { const a = b / 10 * Math.PI * 2; mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.5, 8), std(0x3a3f45, { metalness: 0.6 }), rot, V(dx, Math.cos(a) * 0.75, Math.sin(a) * 0.75)).rotation.z = Math.PI / 2; } });
-    mesh(new THREE.BoxGeometry(0.3, 0.2, 1.9), std(0xd84a2a), rot, V(0, 1.0, 0));   // segno rosso: si vede girare
     const prot = mesh(new THREE.CylinderGeometry(1.25, 1.25, 2.2, 32, 1, true, Math.PI * 0.85, Math.PI * 1.3), giallo, g); prot.rotation.z = Math.PI / 2; prot.material.side = THREE.DoubleSide;
     GIUNTI.push(rot);
   });
@@ -87,15 +88,16 @@ export function creaTurbina(renderer) {
   function aggiorna(tn, t) {
     const c = CAM(t); camera.position.set(c[0] + Math.sin(tn * 0.3) * 0.05, c[1], c[2]); camera.lookAt(c[3], c[4], c[5]);
     // luce: alla perdita della corrente sfarfalla e resta bassa
-    const via = t > T_SPINA, flick = via && t < T_SPINA + 0.45 ? (Math.sin(tn * 70) > 0 ? 0.8 : 0.15) : 1, liv = via ? (t < T_SPINA + 0.45 ? flick : 0.32) : 1;
-    hemi.intensity = 0.15 + 0.75 * liv; sun.intensity = 0.25 + 1.55 * liv; scene.environmentIntensity = 0.12 + 0.38 * liv;
+    const via = t > T_SPINA, flick = via && t < T_SPINA + 0.45 ? (Math.sin(tn * 70) > 0 ? 0.8 : 0.15) : 1, liv = via ? (t < T_SPINA + 0.45 ? flick : 0.06) : 1;   // v5: senza corrente la sala diventa quasi buia
+    hemi.intensity = 0.06 + 0.84 * liv; sun.intensity = 0.05 + 1.75 * liv; scene.environmentIntensity = 0.04 + 0.46 * liv;
+    lucEm.forEach(g => { g.material.opacity = via && t > T_SPINA + 0.45 ? 0.85 * (0.75 + 0.25 * Math.sin(tn * 4)) : 0; });
     lampM.color.set(0xfff4dc).multiplyScalar(0.25 + 0.75 * liv); LAMPS.forEach(g => { g.material.opacity = 0.7 * liv; });
     // giri: angolo integrato (il giunto rallenta senza scatti)
     if (tPrec !== null) ang += (tn - tPrec) * 7 * giri(t); tPrec = tn;
     GIUNTI.forEach(r => { r.rotation.x = ang; });
     const tr = smooth(ramp(t, 5.8, 6.6));
-    casM.opacity = 1 - 0.8 * tr; casScuro.opacity = 1 - 0.8 * tr; casM.depthWrite = casScuro.depthWrite = tr < 0.01;
-    ROTORI.forEach(r => { r.visible = tr > 0.01; r.rotation.x = ang; });
+    casM.opacity = 1 - 0.8 * tr; casScuro.opacity = 1 - 0.8 * tr;   // v5: depthWrite sempre attivo e rotori sempre presenti: tutto diventa trasparente insieme, gradualmente
+    ROTORI.forEach(r => { r.rotation.x = ang; });
   }
   return { scene, camera, aggiorna };
 }

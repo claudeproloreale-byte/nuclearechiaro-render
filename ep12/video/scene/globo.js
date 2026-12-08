@@ -34,7 +34,7 @@ export function creaGlobo() {
   // salti: da un punto della superficie all'altro (angoli sulla parte visibile)
   const PUNTI = [[-0.6, 0.5], [0.5, 0.75], [0.1, 0.2], [-0.4, -0.1], [0.65, 0.15], [-0.1, 0.85], [0.45, -0.2], [-0.65, 0.3], [0.2, 0.55], [-0.3, 0.6]];
   const sup = ([a, e]) => V(Math.sin(a) * Math.cos(e) * 1.0, 0.9 + Math.sin(e) * 1.0, Math.cos(a) * Math.cos(e) * 1.0);
-  const CAM = track([[77.6, [0.0, 1.0, 9.6, 0, 0.75]], [83.6, [0.3, 1.0, 8.8, 0, 0.8]]]);
+  const CAM = track([[77.6, [0.0, 1.0, 9.6, 0, 0.75]], [86.8, [0.4, 1.0, 8.4, 0, 0.8]]]);
 
   function aggiorna(tn, t) {
     const cc = CAM(t); camera.position.set(cc[0] + Math.sin(tn * 0.3) * 0.03, cc[1], cc[2]); camera.lookAt(cc[3], cc[4], 0);
@@ -44,7 +44,7 @@ export function creaGlobo() {
     const pa = sup(a), pb = sup(b), p = pa.clone().lerp(pb, smooth(u)); const n = p.clone().sub(V(0, 0.9, 0)).normalize();
     p.addScaledVector(n, 0.38 + 0.55 * Math.sin(Math.PI * u));
     qm.position.copy(p); qm.lookAt(camera.position); qm.scale.setScalar(Math.max(0.001, vis * (1 - 0.12 * Math.sin(Math.PI * u * 2))));
-    qm.visible = vis > 0.01; qg.position.copy(p).add(V(0, 0, -0.05)); qg.material.opacity = 0.35 * vis;
+    qm.visible = false; qg.material.opacity = 0;   // v5: niente punto interrogativo (l'indovinello è stato tolto)
   }
   return { scene, camera, aggiorna };
 }

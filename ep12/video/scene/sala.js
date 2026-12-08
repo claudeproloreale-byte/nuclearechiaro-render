@@ -116,8 +116,16 @@ export function creaSala(renderer) {
   });
   // pulsante di emergenza
   const puls = new THREE.Group(); puls.position.set(0.45, 0.9, ZW + 1.02); puls.rotation.x = 0.32; scene.add(puls);
+  // v5 (nota dell'autore): pulsante più grande, con «AZ-5» scritto sopra e la targhetta «SCRAM» sotto
+  puls.scale.setScalar(1.9);
   mesh(new THREE.CylinderGeometry(0.06, 0.065, 0.015, 32), std(0xe8c030, { roughness: 0.5 }), puls, V(0, 0.012, 0));
-  const bottone = mesh(new THREE.CylinderGeometry(0.035, 0.038, 0.03, 32), std(0xd02a1a, { roughness: 0.35, emissive: 0x801008, emissiveIntensity: 0.2 }), puls, V(0, 0.03, 0));
+  const azTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#d02a1a'; g.fillRect(0, 0, 256, 256);
+    g.font = '700 74px Poppins'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffffff'; g.fillText('AZ-5', 128, 134); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const bottone = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.038, 0.03, 32), [std(0xd02a1a, { roughness: 0.35, emissive: 0x801008, emissiveIntensity: 0.2 }), std(0xffffff, { map: azTex, roughness: 0.35, emissive: 0x801008, emissiveIntensity: 0.15 }), std(0xd02a1a)]);
+  bottone.position.set(0, 0.03, 0); bottone.rotation.y = Math.PI; puls.add(bottone);
+  { const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#f2efe4'; g.fillRect(0, 0, 512, 128); g.strokeStyle = '#1a1a1a'; g.lineWidth = 8; g.strokeRect(4, 4, 504, 120);
+    g.font = '700 84px Poppins'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#1a1a1a'; g.fillText('SCRAM', 256, 70); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+    const targa = mesh(new THREE.PlaneGeometry(0.12, 0.03), new THREE.MeshBasicMaterial({ map: t }), puls, V(0, 0.006, 0.09)); targa.rotation.x = -Math.PI / 2; }
   const cop = new THREE.Group(); cop.position.set(0, 0.02, -0.07); puls.add(cop);
   mesh(new RoundedBoxGeometry(0.13, 0.05, 0.13, 3, 0.012), new THREE.MeshStandardMaterial({ color: 0xdff0ff, transparent: true, opacity: 0.3, roughness: 0.05, depthWrite: false }), cop, V(0, 0.025, 0.065));
   cop.rotation.x = -1.7;

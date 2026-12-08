@@ -15,7 +15,7 @@ import { potenza, T_LID } from './curve.js';
 import { T_BOOM2 } from './notte.js';
 
 export const TITOLO = [0, 3.2], GAUGE = [[12.6, 19.4], [27.9, 35.9], [38.1, 43.0], [46.2, 50.0], [50.3, 54.7]], VESSEL = [14.6, 19.4];
-export const CRONO = [9.2, 12.2], CONTA = [28.0, 35.8], ANELLO = [38.1, 42.9], OROLOGIO = [19.9, 27.4], FRECCIA = [84.0, 87.8];
+export const CRONO = [9.2, 12.2], CONTA = [28.0, 35.8], ANELLO = [38.1, 42.9], OROLOGIO = [19.9, 27.4], FRECCIA = [81.6, 84.9];   // v5: indica il tasto «Segui» (in basso a sinistra, accanto al nome)
 const edgeM = std(0x2f5fb0, { roughness: 0.5 });
 
 // testo su canvas con il contorno (stile dei sottotitoli e della copertina)
@@ -72,18 +72,19 @@ export function creaPrimoPiano12(I, hud) {
   const t1 = scritta('Chernobyl', 0.5); t1.position.y = 0.33; tit.add(t1);
   const t2 = scritta('26 aprile 1986 · ore 1.20', 0.2, '#ffd23a'); t2.position.y = -0.18; tit.add(t2);
   // ---------------- lancette (B3, B5–B8)
-  const icR = I.icon(0.85, 2.02, 0.46); icone.push(icR);
-  const rb = makeRBMK(icR.c); rb.g.position.set(0, 0.13, 0); rb.g.rotation.set(0.25, -0.3, 0);
-  const dR = makeDial(icR.c, 0.22); dR.g.position.set(0, -0.2, 0.05);
-  const icV = I.icon(-0.85, 2.02, 0.46); icone.push(icV);
-  const ve = makeVessel(icV.c); ve.g.position.set(0, 0.13, 0); ve.g.rotation.set(0.2, 0.3, 0);
-  const dV = makeDial(icV.c, 0.22); dV.g.position.set(0, -0.2, 0.05);
+  // v5 (nota dell'autore): cerchi più grandi, modellino sopra e quadrante sotto senza toccarsi
+  const icR = I.icon(0.88, 1.98, 0.58); icone.push(icR);
+  const rb = makeRBMK(icR.c); rb.g.position.set(0, 0.24, 0); rb.g.rotation.set(0.25, -0.3, 0); rb.g.scale.setScalar(1.1);
+  const dR = makeDial(icR.c, 0.24); dR.g.position.set(0, -0.32, 0.05);
+  const icV = I.icon(-0.88, 1.98, 0.58); icone.push(icV);
+  const ve = makeVessel(icV.c); ve.g.position.set(0, 0.25, 0); ve.g.rotation.set(0.2, 0.3, 0); ve.g.scale.setScalar(0.78);
+  const dV = makeDial(icV.c, 0.24); dV.g.position.set(0, -0.32, 0.05);
   const pwr = track([[14.6, 0.55], [15.6, 0.55], [18.0, 0.2], [19.4, 0.2]]);
   const pwrB = track([[14.6, 0.1], [18.0, 0.8]]), rbB = track([[12.6, 0.15], [14.2, 0.15], [17.0, 0.8], [19.4, 0.8], [27.6, 0.15], [38.4, 0.15], [42.8, 0.75], [49.8, 0.9]]);
   // ---------------- cronometro (B2): il minuto che serve ai diesel per partire
-  const icW = I.icon(-0.85, 2.02, 0.46); icone.push(icW); const crono = I.makeWatch(icW.c);
+  const icW = I.icon(-0.88, 1.98, 0.58); icone.push(icW); const crono = I.makeWatch(icW.c);
   // ---------------- contatore delle barre (B5)
-  const icK = I.icon(-0.85, 2.02, 0.46); icone.push(icK);
+  const icK = I.icon(-0.88, 1.98, 0.58); icone.push(icK);
   const kc = document.createElement('canvas'); kc.width = 256; kc.height = 256; const kg = kc.getContext('2d');
   const ktx = new THREE.CanvasTexture(kc); ktx.colorSpace = THREE.SRGBColorSpace;
   mesh(new THREE.PlaneGeometry(0.6, 0.6), new THREE.MeshBasicMaterial({ map: ktx, transparent: true, depthWrite: false }), icK.c, V(0, 0, 0.05));
@@ -100,14 +101,14 @@ export function creaPrimoPiano12(I, hud) {
     ktx.needsUpdate = true; };
   const conta = track([[28.0, 30], [31.4, 30], [34.4, 8]]);
   // ---------------- anello vapore → potenza → calore (B6)
-  const icA = I.icon(-0.85, 2.02, 0.46); icone.push(icA);
+  const icA = I.icon(-0.88, 1.98, 0.58); icone.push(icA);
   const anello = new THREE.Group(); icA.c.add(anello);
   const fM = std(0xff7a3a, { roughness: 0.4, emissive: 0xa03a10, emissiveIntensity: 0.3 });
   [0.35, 0.35 + 2.094, 0.35 + 4.189].forEach(a => anello.add(freccia(a, 0.3, fM, 0.03, 1.55)));
   const th = I.makeThermo(icA.c); th.g.scale.setScalar(0.62); th.g.position.set(-0.03, -0.01, 0.05);
   let giroA = 0, tPrec = null;
   // ---------------- orologio che corre (B4, atomi)
-  const icO = I.icon(-0.85, 2.02, 0.42); icone.push(icO);
+  const icO = I.icon(-0.88, 1.98, 0.54); icone.push(icO);
   const quad = new THREE.Group(); icO.c.add(quad);
   mesh(new THREE.CircleGeometry(0.28, 48), basic(0xf4f7fc), quad); mesh(new THREE.TorusGeometry(0.28, 0.03, 10, 48), edgeM, quad);
   for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, m = mesh(new THREE.BoxGeometry(0.016, i % 3 ? 0.03 : 0.06, 0.01), edgeM, quad, V(Math.sin(a) * 0.22, Math.cos(a) * 0.22, 0.01)); m.rotation.z = -a; }
@@ -139,14 +140,14 @@ export function creaPrimoPiano12(I, hud) {
     // anello
     I.showIcon(icA, pop(t, ...ANELLO));
     const vel = lerp(1.0, 5.0, smooth(ramp(t, 38.4, 42.8)));
-    if (tPrec !== null) giroA += (tn - tPrec) * vel; tPrec = tn; anello.rotation.z = -giroA;
+    if (tPrec !== null) giroA += (tn - tPrec) * vel; tPrec = tn; anello.rotation.z = giroA;   // v5: senso antiorario, come le punte delle frecce
     th.set(smooth(ramp(t, 38.6, 42.6)));
     // orologio: 10 ore in 6,5 s
     I.showIcon(icO, pop(t, ...OROLOGIO)); const ore = 10 * smooth(ramp(t, 20.3, 26.8));
     lanH.rotation.z = -(ore / 12) * Math.PI * 2 - 0.4; lanM.rotation.z = -ore * Math.PI * 2;
     // freccia
     const fa = pop(t, ...FRECCIA, 0.4, 0.4); frec.visible = fa > 0.001; frec.scale.setScalar(Math.max(0.001, fa));
-    frec.position.set(0.95 + 0.08 * Math.sin(tn * 5), -0.95, 0.6);
+    frec.position.set(0.55 + 0.08 * Math.sin(tn * 5), -1.98, 0.6); frec.rotation.z = Math.PI;
     // lampo giallo
     giallo.material.opacity = t > T_BOOM2 - 0.05 && t < T_BOOM2 + 1 ? 0.75 * Math.max(0, 1 - (t - T_BOOM2 + 0.05) / 0.8) : 0;
     I.centerIcons(icone);
