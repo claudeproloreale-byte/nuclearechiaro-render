@@ -1,0 +1,12 @@
+# file intermedi rifatti da audio/build_audio.sh e video/run_render.sh
+audio/__pycache__/
+audio/voce_in.wav
+audio/voice_edit.wav
+audio/voice_lim.wav
+audio/music10.wav
+audio/sfx10.wav
+audio/gancio10_*.wav
+audio/mix_pre.wav
+audio/solo_*.wav
+audio/t_*.wav
+video/ep10_muto.mp4
