@@ -2,6 +2,7 @@
 # titolo «CHERNOBYL» nello stile del canale (Poppins grassetto, contorno blu scuro e ombra), nella fascia visibile anche nella
 # griglia 3:4 del profilo (da 240 a 1680 px). Variante con FONT=serif: carattere con grazie del titolo del video.
 # uso: python3 make_cover12.py sfondo.jpg copertina.jpg Y0 [riga piccola sopra]
+# v2 (scelta dell'autore): titolo su due righe, «CHERNOBYL» bianca e «L'INCIDENTE» gialla (TITOLO2=1)
 import sys, os
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance
 src, out, y0, *sopra = sys.argv[1:]
@@ -19,5 +20,7 @@ def line(txt, y, size, fill, stroke):
     return size
 y = int(y0)
 if sopra: s = line(sopra[0], y, 96, WHITE, 10); y += int(s * 1.25)
-line('CHERNOBYL', y, 230, YEL, 16)
+if os.environ.get('TITOLO2'):
+    s = line('CHERNOBYL', y, 190, WHITE, 17); y += int(s * 1.15); line("L'INCIDENTE", y, 225, YEL, 16)
+else: line('CHERNOBYL', y, 230, YEL, 16)
 im.save(out, quality=94)
