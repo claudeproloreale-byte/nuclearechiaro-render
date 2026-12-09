@@ -104,7 +104,7 @@ export function creaPrimoPiano12(I, hud) {
     if (t > 1.15) riga(RIGA2, n2, 96, 470, '#ffd23a', n2 > 0);
     tit.tx.needsUpdate = true; };
   // ---------------- schede
-  const sR = scheda(hud, 0.9, 1.92, 1.18, 1.18), sL = scheda(hud, -0.9, 1.92, 1.18, 1.18);
+  const sR = scheda(hud, -0.9, 1.92, 1.18, 1.18), sL = scheda(hud, 0.9, 1.92, 1.18, 1.18);   // v9 (note dell'autore): la POTENZA a sinistra, l'altra scheda a destra
   const pwr = track([[14.6, 0.55], [15.6, 0.55], [18.0, 0.2], [19.4, 0.2]]);
   const pwrB = track([[14.6, 0.1], [18.0, 0.8]]), rbB = track([[12.6, 0.15], [14.2, 0.15], [17.0, 0.8], [19.4, 0.8], [27.6, 0.15], [38.4, 0.15], [42.8, 0.75], [49.8, 0.9]]);
   const conta = track([[28.0, 30], [31.4, 30], [34.4, 8]]);
@@ -132,11 +132,12 @@ export function creaPrimoPiano12(I, hud) {
       if (aV > 0) { etichetta(g, cx, 120, 'BOLLE'); frecciaBolle(g, cx, 375, smooth(ramp(t, 15.3, 17.0)), tn); }
       else if (aW > 0) quadranteOrologio(g, cx, 325, 200, smooth(ramp(t, CRONO[0] + 0.3, CRONO[1] - 0.2)), true);
       else if (aO > 0) quadranteOrologio(g, cx, 302, 215, 10 * smooth(ramp(t, 20.3, 26.8)), false);
-      else if (aK > 0) { const v = Math.round(conta(t)); g.font = '700 200px Poppins'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = v < 15 ? '#ff5a4a' : '#ffffff'; g.fillText(String(v), cx, 250);
-        const x0 = 70, x1 = sL.W - 70, y = 460, X = n => x0 + (x1 - x0) * n / 30;
+      else if (aK > 0) { const v = Math.round(conta(t)); etichetta(g, cx, 120, 'BARRE');   // v9: la scritta, come «POTENZA»
+        g.font = '700 170px Poppins'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = v < 15 ? '#ff5a4a' : '#ffffff'; g.fillText(String(v), cx, 300);
+        const x0 = 70, x1 = sL.W - 70, y = 480, X = n => x0 + (x1 - x0) * n / 30;
         g.fillStyle = 'rgba(232,64,58,0.85)'; g.beginPath(); g.roundRect(x0, y - 14, X(15) - x0, 28, 14); g.fill(); g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.roundRect(X(15), y - 14, x1 - X(15), 28, 14); g.fill();
         g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(X(v), y - 22); g.lineTo(X(v) - 16, y - 48); g.lineTo(X(v) + 16, y - 48); g.closePath(); g.fill(); g.fillRect(X(15) - 3, y - 22, 6, 44); }
-      else if (aA > 0) { freccePittura(g, cx, 302, 200, giroA); termometro(g, cx, 294, smooth(ramp(t, 42.0, 42.8))); }
+      else if (aA > 0) { freccePittura(g, cx, 302, 200, giroA); g.save(); g.translate(cx, 294); g.scale(1.2, 1.2); termometro(g, 0, 0, smooth(ramp(t, 42.0, 42.8))); g.restore(); }   // v9: termometro un po' più grande
       sL.tx.needsUpdate = true; }
     const fa = pop(t, ...FRECCIA, 0.4, 0.4); frec.visible = fa > 0.001; frec.scale.setScalar(Math.max(0.001, fa));
     frec.position.set(0.55 + 0.08 * Math.sin(tn * 5), -1.8, 0.6); frec.rotation.z = Math.PI;   // v6: un po' più in alto

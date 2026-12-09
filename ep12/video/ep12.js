@@ -21,7 +21,7 @@ import { creaPrimoPiano12 } from './scene/primopiano12.js';
 
 await document.fonts.load('700 64px Poppins'); await document.fonts.load('700 64px Macchina');
 const renderer = creaRenderer(); renderer.localClippingEnabled = true;
-const MONDI = { notte: creaNotte(), sala: creaSala(renderer), imp: creaRbmk(renderer), turb: creaTurbina(renderer), atomi: creaAtomi12(), prip: creaPripyat(), globo: creaGlobo() };
+const MONDI = { notte: creaNotte(), sala: creaSala(renderer), imp: creaRbmk(renderer), turb: creaTurbina(renderer), atomi: creaAtomi12(), prip: creaPripyat(renderer), globo: creaGlobo() };
 const { hud, hudCam } = creaPrimoPiano();
 const I = creaIcone(hud), PP = creaPrimoPiano12(I, hud);
 const P = creaPalco(renderer, hud, hudCam, MONDI.notte.scene, MONDI.notte.camera);

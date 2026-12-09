@@ -29,6 +29,7 @@ export function creaTurbina(renderer) {
       for (let b = 0; b < NP; b++) { const a = b / NP * Math.PI * 2, rm = (ri + ro) / 2;   // pala radiale, girata di 0,5 rad sul suo asse
         q.setFromEuler(e.set(a, 0, 0)).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0.5, 0)));
         m.compose(V(x, Math.cos(a) * rm, Math.sin(a) * rm), q, V(1, ro - ri, 1)); im.setMatrixAt(k++, m); } });
+    r.traverse(o => { o.renderOrder = -1; });   // v9: i rotori (trasparenti mentre compaiono) si disegnano prima delle casse: niente sfarfallio
     return r; };
   const genM = std(0x86ad92, { metalness: 0.3, roughness: 0.45 }), giallo = std(0xe8c030, { roughness: 0.5 }), acciaio = std(0xb4bcc6, { metalness: 0.75, roughness: 0.35 });
   // pavimento della sala macchine (piastrelle) e muri con le finestre
