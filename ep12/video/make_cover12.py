@@ -21,6 +21,6 @@ def line(txt, y, size, fill, stroke):
 y = int(y0)
 if sopra: s = line(sopra[0], y, 96, WHITE, 10); y += int(s * 1.25)
 if os.environ.get('TITOLO2'):
-    s = line('CHERNOBYL', y, 190, WHITE, 17); y += int(s * 1.15); line("L'INCIDENTE", y, 225, YEL, 16)
+    s = line('CHERNOBYL', y, 190, WHITE, 17); y += int(s * 1.15); line("L'INCIDENTE", y, int(os.environ.get('SIZE2', 225)), YEL, 14)
 else: line('CHERNOBYL', y, 230, YEL, 16)
 im.save(out, quality=94)
