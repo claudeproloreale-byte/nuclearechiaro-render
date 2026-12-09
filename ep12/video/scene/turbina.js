@@ -55,7 +55,7 @@ export function creaTurbina(renderer) {
   const corpo = (x, len, r, mat) => { const g = new THREE.Group(); g.position.set(x, AY, 0); scene.add(g);
     mesh(new THREE.BoxGeometry(len, 1.4, r * 2.1), mat, g, V(0, -0.7, 0));
     const c = mesh(new THREE.CylinderGeometry(r, r, len, 48, 1, false, 0, Math.PI), mat, g); c.rotation.z = Math.PI / 2; c.rotation.y = Math.PI / 2;
-    [-len / 2, len / 2].forEach(xx => { const f = mesh(new THREE.CylinderGeometry(r + 0.15, r + 0.15, 0.3, 48, 1, false, 0, Math.PI), casScuro, g, V(xx, 0, 0)); f.rotation.z = Math.PI / 2; f.rotation.y = Math.PI / 2; });
+    [-len / 2, len / 2].forEach(xx => { const f = mesh(new THREE.CylinderGeometry(r + 0.04, r + 0.04, 0.3, 48, 1, false, 0, Math.PI), mat, g, V(xx, 0, 0)); f.rotation.z = Math.PI / 2; f.rotation.y = Math.PI / 2; });   // v18 (nota dell'autore): flange dello stesso colore della cassa, non più cerchi scuri sporgenti
     for (let k = 0; k < 12; k++) mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.25, 8), casScuro, g, V(-len / 2 + 0.3 + k * (len - 0.6) / 11, 0.05, r * 1.02));
     return g; };
   rotore(corpo(-24, 6, 1.8, casM), 6.4, Array.from({ length: 9 }, (_, k) => [-2.4 + k * 0.6, 0.55, 0.85 + k * 0.08]));

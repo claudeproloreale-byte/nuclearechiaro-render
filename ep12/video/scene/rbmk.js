@@ -280,7 +280,7 @@ export function creaRbmk(renderer) {
     const shake = t > T_LID && t < 58.5 ? 0.35 * Math.sin(tn * 41) * Math.exp(-(t - T_LID) * 0.9) : (t > 51.6 && t < 54.05 ? 0.002 * Math.sin(tn * 37) : 0);
     // v17 (nota dell'autore: «far vibrare tutto, per far capire che è instabile»): tremore che cresce dalla fine dell'effetto
     // domino (nel canale) e poi dalle barre che scendono fino al coperchio
-    const vib = t < 43 ? 0.005 * smooth(ramp(t, 42.0, 42.8)) : (t < T_LID ? lerp(0.03, 0.22, smooth(ramp(t, 46.0, T_LID))) * (t > 46 ? 1 : 0) : 0);
+    const vib = t < 43 ? 0.005 * smooth(ramp(t, 42.0, 42.8)) : 0;   // v18 (nota dell'autore): il tremore resta solo nell'effetto domino
     const vx = vib * (Math.sin(tn * 37) + 0.6 * Math.sin(tn * 59 + 1.3)), vy = vib * (Math.sin(tn * 43 + 0.7) + 0.5 * Math.sin(tn * 71)), vz = vib * Math.sin(tn * 31 + 2.1);
     camera.position.set(c[0] + Math.sin(tn * 0.25) * 0.08 + shake + vx, c[1] + Math.sin(tn * 0.2) * 0.05 + shake * 0.7 + vy, c[2] + vz); camera.lookAt(c[3] + vx * 0.6, c[4] + vy * 0.6, c[5]);
     const Pw = potenza(t), Vd = vuoto(t), G = giri(t), vap = smooth(ramp(t, 51.8, 53.6)), ul0 = t - T_LID;

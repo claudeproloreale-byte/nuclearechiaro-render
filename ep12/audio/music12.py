@@ -135,7 +135,12 @@ lampo(w(19.6))
 for i in range(5): put(sfx, w(20.4 + 1.2 * i), lp(noise(0.12), 500) * np.exp(-tt(0.12) * 30), 0.04, pan=-0.4 + 0.2 * i)   # neutroni assorbiti
 # B5: la potenza crolla, le barre tolte una alla volta
 lampo(w(27.6))
-sweep(w(28.4), w(29.7) - w(28.4), 300, 90, 0.02)
+# v18 (nota dell'autore): la potenza che crolla si sente: ronzio elettrico che si spegne scendendo di tono, poi un tonfo sordo
+def spegnimento(t0, t1, amp):
+    d = t1 - t0; u = tt(d); f = 180 * (40 / 180) ** (u / d) ; ph = 2 * np.pi * np.cumsum(f) / SR
+    x = np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.3 * np.sin(3 * ph) + 0.15 * bp(noise(d)[:len(u)], 200, 1500)
+    put(sfx, t0, x * np.minimum(1, u / 0.15) * (1 - u / d) ** 0.7, amp)
+spegnimento(w(28.3), w(29.9), 0.26); tonfo(w(29.85), 0.2)
 for g in range(4): put(sfx, w(31.4 + g * 0.85), snap(), 0.05, pan=-0.3 + 0.2 * g); tonfo(w(31.4 + g * 0.85) + 0.05, 0.05)
 # B6: 1:23, le pompe che rallentano, le bolle che aumentano
 lampo(w(36.05)); lampo(w(37.9))

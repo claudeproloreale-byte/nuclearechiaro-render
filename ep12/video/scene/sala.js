@@ -156,7 +156,7 @@ export function creaSala(renderer) {
 
   function aggiorna(tn, t) {
     const c = CAM(tn);
-    const vib = t > 43.0 && t < 46.2 ? 0.012 : 0;   // v17: anche la sala trema (situazione instabile)
+    const vib = 0;   // v18: in sala niente tremore (nota dell'autore)
     const vx = vib * (Math.sin(tn * 41) + 0.6 * Math.sin(tn * 63 + 1.1)), vy = vib * (Math.sin(tn * 47 + 0.5) + 0.5 * Math.sin(tn * 73));
     camera.position.set(c[0] + Math.sin(tn * 0.3) * 0.01 + vx, c[1] + Math.sin(tn * 0.23) * 0.008 + vy, c[2]); camera.lookAt(c[3] + vx * 0.5, c[4] + vy * 0.5, c[5]);
     scriviOra(t < 20 ? '1:20' : '1:23');
