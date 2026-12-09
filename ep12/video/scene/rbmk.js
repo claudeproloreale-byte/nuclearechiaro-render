@@ -12,6 +12,7 @@ import { THREE, W, H, V, clamp01, smooth, ramp, lerp, hash, track, setSeed, rnd,
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { ambiente, calcestruzzo, pannelli, facciaGrafite, facciaPiastra, facciaAcqua, facciaSabbia } from './materiali.js';
 import { potenza, vuoto, giri, inserimento, T_LID, T_H2 } from './curve.js';
+import { fwarp } from '../tempi.js';
 
 const R_CORE = 5.9, Y_CORE = 3.5, P = 0.25;
 const TH0 = Math.PI / 4, THL = Math.PI * 1.5;           // settore rimasto: da +45° a +315° (lo spicchio tolto è verso +z)
@@ -272,7 +273,12 @@ export function creaRbmk(renderer) {
 
   let angP = 0, tPrec = null;
   function aggiorna(tn, t) {
-    const dbg = new URLSearchParams(location.search).get('cam'), c = dbg ? dbg.split(',').map(Number) : CAM(t), shake = t > T_LID && t < 58.5 ? 0.35 * Math.sin(tn * 41) * Math.exp(-(t - T_LID) * 0.9) : (t > 51.6 && t < 54.05 ? 0.002 * Math.sin(tn * 37) : 0);
+    const dbg = new URLSearchParams(location.search).get('cam');
+    let c = dbg ? dbg.split(',').map(Number) : CAM(t);
+    // v15 (nota dell'autore: lo zoom nel canale andava a scatti): fra 41,45 e 41,95 la camera segue il tempo del video,
+    // così la velocità non cambia dove cambia la pendenza della WARP
+    if (!dbg && t > 41.45 && t < 41.95) { const a = fwarp(41.45), b = fwarp(41.95), u = smooth(clamp01((tn - a) / (b - a))), A = CAM(41.45), Bz = CAM(41.95); c = A.map((x, i) => lerp(x, Bz[i], u)); }
+    const shake = t > T_LID && t < 58.5 ? 0.35 * Math.sin(tn * 41) * Math.exp(-(t - T_LID) * 0.9) : (t > 51.6 && t < 54.05 ? 0.002 * Math.sin(tn * 37) : 0);
     camera.position.set(c[0] + Math.sin(tn * 0.25) * 0.08 + shake, c[1] + Math.sin(tn * 0.2) * 0.05 + shake * 0.7, c[2]); camera.lookAt(c[3], c[4], c[5]);
     const Pw = potenza(t), Vd = vuoto(t), G = giri(t), vap = smooth(ramp(t, 51.8, 53.6)), ul0 = t - T_LID;
     fuelM.emissiveIntensity = 0.15 + 0.6 * Pw + 0.5 * ramp(t, 51, 52.5);   // v13: meno abbagliante ora che non c'è lo zoom fuelM.color.copy(FUEL0).lerp(FUEL1, ramp(t, 51.5, 54));

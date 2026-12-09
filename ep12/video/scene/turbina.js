@@ -98,7 +98,7 @@ export function creaTurbina(renderer) {
     GIUNTI.forEach(r => { r.rotation.x = ang; });
     const tr = smooth(ramp(t, 5.8, 6.6));
     casM.opacity = 1 - 0.8 * tr; casScuro.opacity = 1 - 0.8 * tr;   // v5: depthWrite sempre attivo e rotori sempre presenti: tutto diventa trasparente insieme, gradualmente
-    ROTORI.forEach(r => { r.rotation.x = ang; r.visible = tr > 0.01; }); paleM.opacity = mozzoM.opacity = tr;   // v10: depthWrite sempre attivo anche sui rotori (prima scattava a 0,95 e faceva sparire di colpo parti delle casse)
+    const trR = smooth(ramp(tr, 0.3, 1)); ROTORI.forEach(r => { r.rotation.x = ang; r.visible = trR > 0.01; }); paleM.opacity = mozzoM.opacity = trR;   // v15: i rotori compaiono solo quando la cassa è già un po' trasparente   // v10: depthWrite sempre attivo anche sui rotori (prima scattava a 0,95 e faceva sparire di colpo parti delle casse)
   }
   return { scene, camera, aggiorna };
 }

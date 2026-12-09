@@ -91,14 +91,14 @@ function quadranteOrologio(g, cx, cy, R, ore, cronometro) {
 export function creaPrimoPiano12(I, hud) {
   // ---------------- titolo battuto a macchina (B1)
   const tit = scheda(hud, 0, 1.38, 3.2, 1.2); tit.m.position.z = 0.6;
-  const RIGA1 = 'Chernobyl', RIGA2 = '26 aprile 1986 · ore 1.20';
+  const RIGA1 = 'Chernobyl', RIGA2 = '26 aprile 1986 · h 1:20';   // v15 (nota dell'autore)
   const disegnaTitolo = (t) => { const { g, W, H } = tit; g.clearRect(0, 0, W, H);
     const n1 = Math.floor(clamp01((t - 0.05) / 0.95) * RIGA1.length), n2 = Math.floor(clamp01((t - 1.15) / 1.95) * RIGA2.length);   // v7: più lento
     const cur = Math.floor(t * 2.6) % 2 === 0;
     g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
     const riga = (txt, n, size, y, col, conCursore) => { g.font = `700 ${size}px Macchina`; const full = g.measureText(txt).width, x0 = (W - full) / 2, s = txt.slice(0, n);
       g.shadowColor = 'rgba(0,0,0,0.7)'; g.shadowBlur = 26; g.shadowOffsetY = 4; g.lineWidth = size * 0.05; g.strokeStyle = 'rgba(12,28,74,0.8)'; g.strokeText(s, x0, y);   // v10: carattere più sobrio (Liberation Mono), contorno sottile
-      g.shadowColor = 'transparent'; g.fillStyle = col; g.fillText(s, x0, y); g.lineWidth = size * 0.035; g.strokeStyle = col; g.strokeText(s, x0, y);   // v13: DejaVu Sans Mono grassetto, ispessito
+      g.shadowColor = 'transparent'; g.fillStyle = col; g.fillText(s, x0, y);   // v15: carattere con grazie in grassetto (Liberation Serif), più ufficiale
       if (conCursore && cur) { const xc = x0 + g.measureText(s).width + 6; g.fillStyle = col; g.fillRect(xc, y - size * 0.1, size * 0.5, size * 0.1); } };
     riga(RIGA1, n1, 230, 300, '#ffffff', n2 === 0);
     if (t > 1.15) riga(RIGA2, n2, 96, 470, '#ffd23a', n2 > 0);

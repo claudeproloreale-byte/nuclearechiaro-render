@@ -45,7 +45,7 @@ BLK = [('b1', 0.3, 5.8, [0, 1]), ('b3', 6.3, 15.3, [2]), ('b4', 15.8, 24.3, [3, 
        ('b15', 74.8, 83.8, [20]), ('b9', 84.3, 90.8, [21, 22]), ('b14', 91.3, 95.8, [23]), ('b10', 96.3, 103.3, [24, 25, 26]), ('b12', 103.8, 110.8, [27, 28])]
 INTRA = 0.7; PB = 0.85; INIZIO = 0.3; CODA = 2.3   # dalla fine dell'ultima battuta alla fine del video (freccia, poi paesaggio pulito)
 # pause più lunghe dove l'animazione ne ha bisogno: prima della sala con il pulsante (lampo) e dopo il salto del coperchio
-PAUSA = {'mxg63sg22s6hk0': 1.2, 'b15': 1.8}
+PAUSA = {'mxg63sg22s6hk0': 1.2, 'b15': 1.8, 'b10': 3.0}   # v15: prima dell'ultima battuta qualche secondo di sola musica (nota dell'autore)
 starts = [None] * len(PH); BAT = {}
 t = INIZIO
 for bid, _, _, idx in BLK:

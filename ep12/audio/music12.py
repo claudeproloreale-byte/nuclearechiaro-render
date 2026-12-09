@@ -64,6 +64,35 @@ def esplosione(t0, amp=1.0, dur=2.5):   # colpo grave, rombo, detriti (senza cam
     put(sfx, t0, lp(noise(dur), 120) * np.exp(-tt(dur) * 2.2), 0.7 * amp)
     put(sfx, t0, lp(noise(0.5), 400) * np.exp(-tt(0.5) * 9), 0.4 * amp)
     put(sfx, t0, battito(1.0), 0.8 * amp)
+# v15 (richiesta dell'autore): turbina e pompe si sentono, e le due esplosioni sono più forti.
+def uw(tv):   # tempo del video -> tempo di scaletta
+    for (o0, n0), (o1, n1) in zip(WARP, WARP[1:]):
+        if tv <= n1: return o0 + (o1 - o0) * (tv - n0) / (n1 - n0)
+    return WARP[-1][0]
+GIRI = [[0, 1], [7.3, 1], [11.6, 0.4], [12.2, 0.4], [27.6, 1], [38.05, 1], [39.5, 0.25], [50, 0.25]]   # come curve.js
+def giri(ts):
+    for (a0, g0), (a1, g1) in zip(GIRI, GIRI[1:]):
+        if ts <= a1: u = (ts - a0) / (a1 - a0); u = u * u * (3 - 2 * u); return g0 + (g1 - g0) * u
+    return GIRI[-1][1]
+def macchina(t0s, t1s, f0, armoniche, fischio, flusso, amp, att=0.25, rel=0.35):
+    """rumore di una macchina che gira: ronzio (f0·giri con armoniche), fischio delle pale, soffio; segue i giri della scena"""
+    v0, v1 = w(t0s), w(t1s); n = int((v1 - v0) * SR); tv = v0 + np.arange(n) / SR
+    g = np.interp(tv, np.linspace(v0, v1, 400), [giri(uw(x)) for x in np.linspace(v0, v1, 400)])
+    ph = 2 * np.pi * np.cumsum(f0 * g) / SR; x = np.zeros(n)
+    for k, a in armoniche: x += a * np.sin(k * ph)
+    x += fischio[1] * np.sin(fischio[0] * ph) * (0.6 + 0.4 * g)
+    x += flusso * bp(noise((v1 - v0) + 0.01)[:n], 250, 2500) * g
+    u = tv - v0; x *= np.minimum(1, u / att) * np.minimum(1, (v1 - v0 - u) / rel) * (0.35 + 0.65 * g)
+    put(sfx, v0, x, amp)
+macchina(5.1, 8.75, 50, [(1, 0.5), (2, 0.35), (3, 0.2), (6, 0.1)], (14, 0.12), 0.25, 0.3)      # B2: la turbina (3000 giri al minuto), poi rallenta
+macchina(8.6, 12.5, 25, [(1, 0.3), (2, 0.45), (4, 0.25), (8, 0.1)], (12, 0.15), 0.45, 0.26)     #     le pompe aperte, rallentano con lei
+macchina(37.9, 41.0, 25, [(1, 0.3), (2, 0.45), (4, 0.25), (8, 0.1)], (12, 0.15), 0.45, 0.28)    # B6: le pompe che rallentano
+def esplosione_forte(t0, amp=1.0, dur=4.0):   # colpo, rombo lungo, scoppio, detriti che ricadono
+    put(sfx, t0, lp(noise(dur), 90) * np.exp(-tt(dur) * 1.3), 1.0 * amp)
+    put(sfx, t0, lp(noise(0.9), 350) * np.exp(-tt(0.9) * 5), 0.7 * amp)
+    put(sfx, t0, bp(noise(0.25), 800, 5000) * np.exp(-tt(0.25) * 16), 0.35 * amp)
+    put(sfx, t0, battito(1.3), 1.0 * amp); put(sfx, t0 + 0.12, battito(0.8), 0.6 * amp)
+    for i in range(18): put(sfx, t0 + 0.4 + i * 0.12 + float(rng.uniform(0, 0.08)), bp(noise(0.08), 400, 3000) * np.exp(-tt(0.08) * 40), 0.08 * amp * (1 - i / 22), pan=float(rng.uniform(-0.7, 0.7)))
 # B1: notte, il titolo battuto a macchina (stessi tempi del titolo in primopiano12.js), la sala con l'orologio
 fruscio(0.0, w(3.9), 150, 900, 0.015, 0.8, 0.8)
 for i in range(9): tasto(w(0.05 + 0.95 * i / 9), 0.16, pan=-0.2 + 0.05 * i)
@@ -71,9 +100,7 @@ for i in range(25): tasto(w(1.15 + 1.95 * i / 25), 0.13, pan=-0.3 + 0.025 * i)
 put(sfx, w(3.9), whoosh(0.35, 400, 150), 0.03)
 # B2: la turbina, la corrente che va via, la turbina che rallenta
 lampo(w(5.1))
-sweep(w(5.3), w(7.0) - w(5.3), 110, 112, 0.018, shape=0.3)                                                     # ronzio della sala macchine
 tonfo(w(7.0), 0.14); put(sfx, w(7.0), bp(noise(0.5), 2000, 6000) * np.exp(-tt(0.5) * 18), 0.03)                # la corrente va via
-sweep(w(7.1), w(11.6) - w(7.1), 110, 55, 0.022)                                                                # la turbina rallenta
 lampo(w(8.6))
 # B3: le bolle e la lancetta
 fruscio(w(15.0), w(19.4) - w(15.0), 400, 2200, 0.012)
@@ -86,7 +113,6 @@ sweep(w(28.4), w(29.7) - w(28.4), 300, 90, 0.02)
 for g in range(4): put(sfx, w(31.4 + g * 0.85), snap(), 0.05, pan=-0.3 + 0.2 * g); tonfo(w(31.4 + g * 0.85) + 0.05, 0.05)
 # B6: 1:23, le pompe che rallentano, le bolle che aumentano
 lampo(w(36.05)); lampo(w(37.9))
-sweep(w(38.0), w(39.6) - w(38.0), 180, 70, 0.025)                                                              # le pompe rallentano
 fruscio(w(41.4), w(50.3) - w(41.4), 300, 2600, 0.016, 1.5, 0.3)                                                # ebollizione che cresce
 # B7: nel canale, l'effetto domino
 fruscio(w(41.95), w(42.8) - w(41.95), 500, 4000, 0.02, 1.0, 0.3)
@@ -98,10 +124,10 @@ sweep(w(46.3), w(49.8) - w(46.3), 140, 95, 0.02)                                
 # B9–B10: la potenza che va a fondo scala, il vapore, il coperchio
 sweep(w(50.4), w(51.6) - w(50.4), 120, 600, 0.025, shape=0.8)                                                  # potenza x100
 fruscio(w(51.8), w(54.6) - w(51.8), 1500, 7000, 0.02, 0.5, 0.05)                                               # i canali si riempiono di vapore
-esplosione(w(54.6), 1.0)                                                                                       # il coperchio salta
+esplosione_forte(w(54.6), 1.0, 4.0)                                                                           # il coperchio salta
 for i in range(8): put(sfx, w(54.6) + 0.15 + i * 0.11, lp(noise(0.12), 700) * np.exp(-tt(0.12) * 30), 0.04, pan=float(rng.uniform(-0.6, 0.6)))   # detriti
 # B11–B12: l'idrogeno, la seconda esplosione, la grafite che brucia
-lampo(w(61.5)); esplosione(w(61.55), 0.8, 2.0)
+lampo(w(61.5)); esplosione_forte(w(61.55), 0.9, 3.5)
 fruscio(w(65.3), w(69.8) - w(65.3), 200, 1400, 0.012, 1.0, 1.0)                                                # la grafite che brucia
 # B13: Pripyat, gli autobus, oggi
 lampo(w(70.1))
