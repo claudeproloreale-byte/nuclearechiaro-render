@@ -7,6 +7,7 @@
 import { THREE, V, smooth, ramp, lerp, track, setSeed, rnd, std, basic, mesh, gradientBg, addFade } from '/comune/base.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { ambiente } from './materiali.js';
+import { rt, fwarp } from '../tempi.js';
 
 export const OGGI = [76.1, 77.4];
 
@@ -157,14 +158,16 @@ export function creaPripyat(renderer) {
     if (s < L1 + LC) { const a = (s - L1) / (RR + 2.5); return { p: V(RC.x + Math.cos(a) * (RR + 2.5), 0, RC.z - Math.sin(a) * (RR + 2.5)), dir: a }; }
     return { p: V(RC.x - (s - L1 - LC), 0, -40 - (RR + 2.5)), dir: Math.PI / 2 };
   };
-  const PERC = t => 118 + (t - 70.1) * 19.5;   // v12: con la voce la scena va 1,2 volte più veloce: circa 23 m/s nel video   // v10: partono più indietro (il primo all altezza della ruota); l ultimo sparisce prima di «oggi»   // metri percorsi dal primo autobus
+  // v17 (nota dell'autore: gli autobus partivano lenti e poi acceleravano): velocità costante nel tempo del video, scelta perché
+  // l'ultimo sia dietro la torre (235 m) quando comincia «oggi»
+  const V0 = fwarp(70.1), V1 = fwarp(OGGI[0]), PERC = tn => 118 + (tn - V0) * (235 - 118) / (V1 - V0);
 
-  const CAM = track([[70.1, [30, 26, 122, -8, 12, -30]], [77.6, [27, 24, 112, -9, 13, -34]]]);
+  const CAM = track(rt([[70.1, [30, 26, 122, -8, 12, -30]], [77.6, [27, 24, 112, -9, 13, -34]]]));
   const C0 = [new THREE.Color(0x9ba6b4), new THREE.Color(0xdfe3e8)], C1 = [new THREE.Color(0x8e98a4), new THREE.Color(0xcfd3d8)];
   const bianco = new THREE.Color(0xffffff), grigio = new THREE.Color(0xa8a49c), pratoOggi = new THREE.Color(0x6e8450), prato0 = new THREE.Color(0x7b8c62);
 
   function aggiorna(tn, t) {
-    const c = CAM(t);
+    const c = CAM(tn);
     camera.position.set(c[0], c[1], c[2]); camera.lookAt(c[3], c[4], c[5]);
     const k = smooth(ramp(t, ...OGGI));
     bg.uniforms.top.value.copy(C0[0]).lerp(C1[0], k); bg.uniforms.bottom.value.copy(C0[1]).lerp(C1[1], k);
@@ -174,7 +177,7 @@ export function creaPripyat(renderer) {
     const ang = 0.05 * Math.min(t, OGGI[0]) ; giro.rotation.z = ang;
     CAB.forEach(({ c, a }) => c.position.set(Math.cos(a + ang) * 13, Math.sin(a + ang) * 13, 0));
     // autobus in colonna: percorrono il viale, svoltano a sinistra e spariscono dietro i palazzi
-    const s1 = PERC(t);
+    const s1 = PERC(tn);
     BUS.forEach(b => { const s = s1 + b.s0, { p, dir } = lungoPercorso(Math.max(0, s));
       b.g.position.copy(p); b.g.rotation.y = dir; b.g.visible = s > 0 && t < OGGI[0] + 0.2; });
   }

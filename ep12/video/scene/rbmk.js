@@ -12,7 +12,7 @@ import { THREE, W, H, V, clamp01, smooth, ramp, lerp, hash, track, setSeed, rnd,
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { ambiente, calcestruzzo, pannelli, facciaGrafite, facciaPiastra, facciaAcqua, facciaSabbia } from './materiali.js';
 import { potenza, vuoto, giri, inserimento, T_LID, T_H2 } from './curve.js';
-import { fwarp } from '../tempi.js';
+import { fwarp, rt } from '../tempi.js';
 
 const R_CORE = 5.9, Y_CORE = 3.5, P = 0.25;
 const TH0 = Math.PI / 4, THL = Math.PI * 1.5;           // settore rimasto: da +45° a +315° (lo spicchio tolto è verso +z)
@@ -250,7 +250,7 @@ export function creaRbmk(renderer) {
   // v3: inquadrature del reattore più larghe (si vede che è il reattore e come è collegato a separatori e pompe);
   // pompe aperte nella B2 e nella B6; nella B8 zoom su un canale, poi stacco sull'inquadratura larga per l'esplosione
   const ZC = [CZ.x - 0.8, 0.15, CZ.z + 0.8, CZ.x, 0.05, CZ.z];
-  const CAM = track([
+  const CAM = track(rt([
     // v5 (nota dell'autore): niente zoom indietro di colpo dalle pompe: la camera si allontana piano in 3,6 s
     [8.6, [-8.6, -4.6, 19.5, -13.7, -7.0, 6.4]], [11.0, [-9.4, -5.2, 17.2, -13.7, -7.2, 6.4]],
     // v6 (nota dell'autore): movimento semplice: la camera indietreggia dalla pompa, poi gira e inquadra il reattore da davanti
@@ -267,19 +267,22 @@ export function creaRbmk(renderer) {
     // v13: niente più zoom nel canale nella B10 (ora è nella B7): i canali diventano bianchi di vapore nell'inquadratura larga,
     // poi la camera si allontana mentre salta il coperchio
     [50.3, [6.5, 0.8, 26, 0, -0.5, 1]], [53.9, [9, 5, 38, 0, 0.5, 0.5]], [55.6, [22, 22, 76, 0, 7, 0]],
-    [58.3, [20, 22, 72, 0, 8, 0]], [61.5, [17, 21, 64, 0, 9, 0]]]);
+    [58.3, [20, 22, 72, 0, 8, 0]], [61.5, [17, 21, 64, 0, 9, 0]]]));   // v17 (note dell'autore: partenze di colpo e scatti): le chiavi della camera passano per la WARP e la camera segue il tempo del video
   const BLU = new THREE.Color(0xbfd4e6), BIANCO = new THREE.Color(0xffffff), FUEL0 = new THREE.Color(0xa8a49c), FUEL1 = new THREE.Color(0xfff0c8);
   const _m = new THREE.Matrix4(), _p = new THREE.Vector3(), _s = new THREE.Vector3(), _q = new THREE.Quaternion();
 
   let angP = 0, tPrec = null;
   function aggiorna(tn, t) {
     const dbg = new URLSearchParams(location.search).get('cam');
-    let c = dbg ? dbg.split(',').map(Number) : CAM(t);
+    let c = dbg ? dbg.split(',').map(Number) : CAM(tn);
     // v15 (nota dell'autore: lo zoom nel canale andava a scatti): fra 41,45 e 41,95 la camera segue il tempo del video,
     // così la velocità non cambia dove cambia la pendenza della WARP
-    if (!dbg && t > 41.45 && t < 41.95) { const a = fwarp(41.45), b = fwarp(41.95), u = smooth(clamp01((tn - a) / (b - a))), A = CAM(41.45), Bz = CAM(41.95); c = A.map((x, i) => lerp(x, Bz[i], u)); }
     const shake = t > T_LID && t < 58.5 ? 0.35 * Math.sin(tn * 41) * Math.exp(-(t - T_LID) * 0.9) : (t > 51.6 && t < 54.05 ? 0.002 * Math.sin(tn * 37) : 0);
-    camera.position.set(c[0] + Math.sin(tn * 0.25) * 0.08 + shake, c[1] + Math.sin(tn * 0.2) * 0.05 + shake * 0.7, c[2]); camera.lookAt(c[3], c[4], c[5]);
+    // v17 (nota dell'autore: «far vibrare tutto, per far capire che è instabile»): tremore che cresce dalla fine dell'effetto
+    // domino (nel canale) e poi dalle barre che scendono fino al coperchio
+    const vib = t < 43 ? 0.005 * smooth(ramp(t, 42.0, 42.8)) : (t < T_LID ? lerp(0.03, 0.22, smooth(ramp(t, 46.0, T_LID))) * (t > 46 ? 1 : 0) : 0);
+    const vx = vib * (Math.sin(tn * 37) + 0.6 * Math.sin(tn * 59 + 1.3)), vy = vib * (Math.sin(tn * 43 + 0.7) + 0.5 * Math.sin(tn * 71)), vz = vib * Math.sin(tn * 31 + 2.1);
+    camera.position.set(c[0] + Math.sin(tn * 0.25) * 0.08 + shake + vx, c[1] + Math.sin(tn * 0.2) * 0.05 + shake * 0.7 + vy, c[2] + vz); camera.lookAt(c[3] + vx * 0.6, c[4] + vy * 0.6, c[5]);
     const Pw = potenza(t), Vd = vuoto(t), G = giri(t), vap = smooth(ramp(t, 51.8, 53.6)), ul0 = t - T_LID;
     fuelM.emissiveIntensity = 0.15 + 0.6 * Pw + 0.5 * ramp(t, 51, 52.5);   // v13: meno abbagliante ora che non c'è lo zoom fuelM.color.copy(FUEL0).lerp(FUEL1, ramp(t, 51.5, 54));
     coreL.intensity = 4 + 14 * Pw + 10 * ramp(t, 51, 53);

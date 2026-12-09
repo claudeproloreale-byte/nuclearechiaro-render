@@ -8,6 +8,7 @@ import { THREE, W, H, V, clamp01, smooth, ramp, lerp, hash, track, std, basic, m
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { ambiente, calcestruzzo, pannelli } from './materiali.js';
 import { giri, T_SPINA } from './curve.js';
+import { rt } from '../tempi.js';
 
 export function creaTurbina(renderer) {
   const scene = new THREE.Scene();
@@ -83,11 +84,11 @@ export function creaTurbina(renderer) {
   [-13.5, -4.5, 4.5, 13.5].forEach((x, i) => tube(pipeCurve([V(-22, AY + 2.2, -0.8), V(-22, AY + 6.5 + i * 0.15, -0.8 - i * 0.3), V(x - 1.2, AY + 6.5 + i * 0.15, -0.8 - i * 0.3), V(x - 1.2, AY + 3.5, -1.4)]), 0.55, acciaio, scene, 60));
   for (let x = -27; x <= 30; x += 1.5) { bar(V(x, 1.2, 4.6), V(x, 2.3, 4.6), 0.04, giallo, scene); }
   bar(V(-27, 2.3, 4.6), V(30, 2.3, 4.6), 0.05, giallo, scene);
-  const CAM = track([[5.1, [34, 17, 52, -2, 3, 0]], [6.6, [24, 12, 36, -5, 2.6, 0]], [8.6, [16, 8.5, 24, -6.5, 2.4, 0]]]);
+  const CAM = track(rt([[5.1, [34, 17, 52, -2, 3, 0]], [8.6, [16, 8.5, 24, -6.5, 2.4, 0]]]));   // v17 (note dell'autore: partenze di colpo e scatti): le chiavi della camera passano per la WARP e la camera segue il tempo del video (un solo movimento)
   let ang = 0, tPrec = null;
 
   function aggiorna(tn, t) {
-    const c = CAM(t); camera.position.set(c[0] + Math.sin(tn * 0.3) * 0.05, c[1], c[2]); camera.lookAt(c[3], c[4], c[5]);
+    const c = CAM(tn); camera.position.set(c[0] + Math.sin(tn * 0.3) * 0.05, c[1], c[2]); camera.lookAt(c[3], c[4], c[5]);
     // luce: alla perdita della corrente sfarfalla e resta bassa
     const via = t > T_SPINA, flick = via && t < T_SPINA + 0.45 ? (Math.sin(tn * 70) > 0 ? 0.8 : 0.15) : 1, liv = via ? (t < T_SPINA + 0.45 ? flick : 0.06) : 1;   // v5: senza corrente la sala diventa quasi buia
     hemi.intensity = 0.06 + 0.84 * liv; sun.intensity = 0.05 + 1.75 * liv; scene.environmentIntensity = 0.04 + 0.46 * liv;

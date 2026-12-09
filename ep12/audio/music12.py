@@ -98,10 +98,21 @@ def esplosione_vera(t0, amp=1.0, dur=4.5):   # v16: scoppio a banda larga che si
     ph = 2 * np.pi * np.cumsum(28 + 40 * np.exp(-u * 3)) / SR; put(sfx, t0, np.sin(ph) * np.exp(-u * 1.1), 0.9 * amp)   # onda grave
     put(sfx, t0 + 0.05, lp(noise(dur), 140) * np.minimum(1, u / 0.3) * np.exp(-u * 0.8), 1.1 * amp)                    # rombo
     for i in range(22): put(sfx, t0 + 0.5 + i * 0.13 + float(rng.uniform(0, 0.1)), bp(noise(0.1), 300, 2500) * np.exp(-tt(0.1) * 35), 0.07 * amp * (1 - i / 26), pan=float(rng.uniform(-0.7, 0.7)))
-def allarme(t0, t1, amp):   # sirena d'allarme grave a due toni, lontana, che entra piano
-    d = t1 - t0; u = tt(d); f = np.where((u % 1.2) < 0.6, 330.0, 262.0)
-    x = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)); x = lp(lp(x, 900), 1200)
-    put(sfx, t0, x * np.minimum(1, u / 1.2) * np.minimum(1, (d - u) / 0.4), amp, pan=-0.2)
+def esplosione_lontana(t0, amp=1.0, dur=6.0, distanza=0.0):   # v17: esplosione senza toni (niente «palloncino»)
+    """crepitio iniziale, corpo grave saturato, sub, ruggito che rimbomba, echi (all'aperto) e detriti"""
+    n = int(dur * SR); u = np.arange(n) / SR
+    crack = hp(noise(0.03), 300) * np.exp(-tt(0.03) * 90)
+    corpo = lp(lp(noise(dur), 500 - 300 * distanza), 700) * np.minimum(1, u / 0.006) * np.exp(-u * 2.4)
+    sub = lp(lp(noise(dur), 55), 70) * np.minimum(1, u / 0.02) * np.exp(-u * 0.9) * 6.0
+    mod = 0.6 + 0.4 * lp(np.abs(noise(dur)), 6) / 0.5
+    ruggito = bp(noise(dur), 90, 1300 - 700 * distanza) * np.minimum(1, u / 0.04) * np.exp(-u * 1.3) * mod
+    x = np.tanh(1.8 * (corpo / (np.abs(corpo).max() + 1e-9) + 0.6 * ruggito / (np.abs(ruggito).max() + 1e-9))) + 0.9 * sub / (np.abs(sub).max() + 1e-9)
+    y = x.copy()
+    for d, g in [(0.38, 0.35), (0.85, 0.22), (1.5, 0.13), (2.3, 0.07)]:   # echi dagli edifici
+        k = int(d * SR); y[k:] += g * lp(x[:n - k], 600)
+    put(sfx, t0, y / (np.abs(y).max() + 1e-9), amp)
+    put(sfx, t0, crack / (np.abs(crack).max() + 1e-9), 0.5 * amp * (1 - 0.6 * distanza))
+    for i in range(26): put(sfx, t0 + 0.6 + i * 0.12 + float(rng.uniform(0, 0.1)), bp(noise(0.09), 400, 3500) * np.exp(-tt(0.09) * 40), 0.06 * amp * (1 - i / 30), pan=float(rng.uniform(-0.7, 0.7)))
 def esplosione_forte(t0, amp=1.0, dur=4.0):   # colpo, rombo lungo, scoppio, detriti che ricadono
     put(sfx, t0, lp(noise(dur), 90) * np.exp(-tt(dur) * 1.3), 1.0 * amp)
     put(sfx, t0, lp(noise(0.9), 350) * np.exp(-tt(0.9) * 5), 0.7 * amp)
@@ -132,7 +143,7 @@ fruscio(w(41.4), w(50.3) - w(41.4), 300, 2600, 0.016, 1.5, 0.3)                 
 # B7: nel canale, l'effetto domino
 fruscio(w(41.95), w(42.8) - w(41.95), 500, 4000, 0.02, 1.0, 0.3)
 # B8: il pulsante, le barre che scendono
-allarme(w(42.45), w(46.3), 0.05)   # v16: fine dell'effetto domino e sala: allarme (la situazione è grave)
+# v17: tolto l'allarme (nota dell'autore): l'instabilità ora si vede (tutto trema)
 lampo(w(43.1))
 put(sfx, w(44.35), lp(noise(0.06), 900) * np.exp(-tt(0.06) * 60), 0.14); tonfo(w(44.35), 0.08)                  # il pulsante
 lampo(w(46.0))
@@ -140,10 +151,10 @@ sweep(w(46.3), w(49.8) - w(46.3), 140, 95, 0.02)                                
 # B9–B10: la potenza che va a fondo scala, il vapore, il coperchio
 sweep(w(50.4), w(51.6) - w(50.4), 120, 600, 0.025, shape=0.8)                                                  # potenza x100
 fruscio(w(51.8), w(54.6) - w(51.8), 1500, 7000, 0.02, 0.5, 0.05)                                               # i canali si riempiono di vapore
-esplosione_vera(w(54.6), 1.0, 5.0)                                                                           # il coperchio salta
+esplosione_lontana(w(54.6), 1.5, 6.0, 0.0)                                                                           # il coperchio salta
 for i in range(8): put(sfx, w(54.6) + 0.15 + i * 0.11, lp(noise(0.12), 700) * np.exp(-tt(0.12) * 30), 0.04, pan=float(rng.uniform(-0.6, 0.6)))   # detriti
 # B11–B12: l'idrogeno, la seconda esplosione, la grafite che brucia
-lampo(w(61.5)); esplosione_vera(w(61.55), 0.95, 4.5)   # v16: «sembra un palloncino»: ora scoppio vero
+lampo(w(61.5)); esplosione_lontana(w(61.55), 1.5, 6.0, 0.4)   # v17: vista da fuori, più lontana e con gli echi
 fruscio(w(65.3), w(69.8) - w(65.3), 200, 1400, 0.012, 1.0, 1.0)                                                # la grafite che brucia
 # B13: Pripyat, gli autobus, oggi
 lampo(w(70.1))

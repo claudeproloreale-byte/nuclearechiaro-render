@@ -9,6 +9,7 @@ import { THREE, W, H, V, clamp01, smooth, ramp, lerp, hash, track, setSeed, std,
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { ambiente } from './materiali.js';
 import { inserimento } from './curve.js';
+import { rt } from '../tempi.js';
 
 export const T_PREME = 44.35;
 const VERDINO = '#b7c3b4';
@@ -148,14 +149,16 @@ export function creaSala(renderer) {
     mesh(new RoundedBoxGeometry(0.46, 0.08, 0.46, 2, 0.03), sedileM, g, V(0, 0.48, 0)); mesh(new RoundedBoxGeometry(0.44, 0.5, 0.06, 2, 0.03), sedileM, g, V(0, 0.8, 0.22));
     mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.4, 8), sediaM, g, V(0, 0.26, 0));
     for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2; const m = mesh(new THREE.BoxGeometry(0.3, 0.03, 0.04), sediaM, g, V(Math.cos(a) * 0.15, 0.05, Math.sin(a) * 0.15)); m.rotation.y = -a; } });
-  const CAM = track([[3.9, [2.6, 1.65, 4.2, -0.6, 1.75, ZW]], [5.1, [2.4, 1.65, 3.7, -0.5, 1.8, ZW]],
+  const CAM = track(rt([[3.9, [2.6, 1.65, 4.2, -0.6, 1.75, ZW]], [5.1, [2.4, 1.65, 3.7, -0.5, 1.8, ZW]],
     [36.0, [-2.6, 1.65, 4.2, 0.6, 1.75, ZW]], [37.9, [-2.4, 1.65, 3.7, 0.5, 1.8, ZW]],
-    [43.1, [1.1, 1.75, 0.2, 0.4, 1.0, ZW + 0.9]], [46.0, [0.95, 1.6, -0.3, 0.42, 0.95, ZW + 0.95]]]);
+    [43.1, [1.1, 1.75, 0.2, 0.4, 1.0, ZW + 0.9]], [46.0, [0.95, 1.6, -0.3, 0.42, 0.95, ZW + 0.95]]]));   // v17 (note dell'autore: partenze di colpo e scatti): le chiavi della camera passano per la WARP e la camera segue il tempo del video
   const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3(1, 1, 1);
 
   function aggiorna(tn, t) {
-    const c = CAM(t);
-    camera.position.set(c[0] + Math.sin(tn * 0.3) * 0.01, c[1] + Math.sin(tn * 0.23) * 0.008, c[2]); camera.lookAt(c[3], c[4], c[5]);
+    const c = CAM(tn);
+    const vib = t > 43.0 && t < 46.2 ? 0.012 : 0;   // v17: anche la sala trema (situazione instabile)
+    const vx = vib * (Math.sin(tn * 41) + 0.6 * Math.sin(tn * 63 + 1.1)), vy = vib * (Math.sin(tn * 47 + 0.5) + 0.5 * Math.sin(tn * 73));
+    camera.position.set(c[0] + Math.sin(tn * 0.3) * 0.01 + vx, c[1] + Math.sin(tn * 0.23) * 0.008 + vy, c[2]); camera.lookAt(c[3] + vx * 0.5, c[4] + vy * 0.5, c[5]);
     scriviOra(t < 20 ? '1:20' : '1:23');
     clkG.material.opacity = 0.22 + 0.05 * Math.sin(tn * 2);
     const dopo = smooth(ramp(t, T_PREME + 0.2, T_PREME + 3));
