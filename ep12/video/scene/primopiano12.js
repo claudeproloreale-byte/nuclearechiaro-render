@@ -119,7 +119,7 @@ export function creaPrimoPiano12(I, hud) {
   const giallo = mesh(new THREE.PlaneGeometry(8, 12), basic(0xffd66a, { transparent: true, opacity: 0, depthTest: false, depthWrite: false }), hud, V(0, 0.2, 2)); giallo.renderOrder = 999;
 
   function aggiorna(t, tn) {
-    const ta = 1 - smooth(ramp(t, TITOLO[1] - 0.35, TITOLO[1]));
+    const ta = t < 0 ? 0 : 1 - smooth(ramp(t, TITOLO[1] - 0.35, TITOLO[1]));   // per la copertina (t < 0) niente titolo né cursore
     if (mostra(tit, ta)) { tit.m.scale.setScalar(1); tit.m.position.y = tit.y; disegnaTitolo(t); }
     // scheda di destra: lancetta della potenza dell'RBMK
     const bolleSx = t < 19.75;   /* v13: la scheda dell'orologio (dal 19,9) compare subito a destra */   // v10 (nota dell'autore): nella B3 BOLLE a sinistra e POTENZA a destra; dalla B5 in poi POTENZA a sinistra
