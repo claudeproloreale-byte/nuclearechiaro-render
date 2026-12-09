@@ -14,7 +14,7 @@ import { potenza, T_LID } from './curve.js';
 import { T_BOOM2 } from './notte.js';
 
 export const TITOLO = [0, 3.9], GAUGE = [[16.2, 19.4], [27.9, 35.9], [41.4, 43.0], [46.2, 50.0], [50.3, 54.7]], BOLLE = [15.0, 19.4];   // v7: «BOLLE» con la freccia in su (sinistra) e «POTENZA» con la lancetta (destra)
-export const CRONO = [9.2, 12.2], CONTA = [28.0, 35.8], ANELLO = [41.95, 42.9], OROLOGIO = [19.9, 27.4], FRECCIA = [81.6, 84.9];
+export const CRONO = [9.2, 12.2], CONTA = [28.0, 35.8], ANELLO = [41.95, 42.9], OROLOGIO = [19.9, 27.4], FRECCIA = [81.6, 85.3]   /* v12: con la voce resta fino al paesaggio pulito */;
 const PX = 512;   // pixel per unità del primo piano
 
 // scheda: piano con una texture canvas da ridisegnare

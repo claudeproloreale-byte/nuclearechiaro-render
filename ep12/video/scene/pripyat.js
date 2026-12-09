@@ -148,7 +148,7 @@ export function creaPripyat(renderer) {
     ombra(mesh(new RoundedBoxGeometry(2.46, 0.35, 10.3, 2, 0.15), tettoBus, corpo, V(0, 3.1, 0)));
     [[-1.0, 3.3], [1.0, 3.3], [-1.0, -3.0], [1.0, -3.0]].forEach(([x, z]) => { const r = ombra(mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.35, 18), gommaM, g, V(x * 1.08, 0.5, z))); r.rotation.z = Math.PI / 2;
       const c = mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.37, 12), cerchioM, g, V(x * 1.08, 0.5, z)); c.rotation.z = Math.PI / 2; });
-    return { g, s0: -i * 14 };
+    return { g, s0: -i * 12 };
   });
   // percorso degli autobus: corsia di destra del viale (x = 2,5) verso -z, poi curva a sinistra e via lungo z = -54 (corsia z = -56,5)
   const L1 = 110 - (-40), LC = Math.PI / 2 * (RR + 2.5);
@@ -157,7 +157,7 @@ export function creaPripyat(renderer) {
     if (s < L1 + LC) { const a = (s - L1) / (RR + 2.5); return { p: V(RC.x + Math.cos(a) * (RR + 2.5), 0, RC.z - Math.sin(a) * (RR + 2.5)), dir: a }; }
     return { p: V(RC.x - (s - L1 - LC), 0, -40 - (RR + 2.5)), dir: Math.PI / 2 };
   };
-  const PERC = t => 110 + (t - 70.1) * 22;   // v10: partono più indietro (il primo all altezza della ruota); l ultimo sparisce prima di «oggi»   // metri percorsi dal primo autobus
+  const PERC = t => 118 + (t - 70.1) * 19.5;   // v12: con la voce la scena va 1,2 volte più veloce: circa 23 m/s nel video   // v10: partono più indietro (il primo all altezza della ruota); l ultimo sparisce prima di «oggi»   // metri percorsi dal primo autobus
 
   const CAM = track([[70.1, [30, 26, 122, -8, 12, -30]], [77.6, [27, 24, 112, -9, 13, -34]]]);
   const C0 = [new THREE.Color(0x9ba6b4), new THREE.Color(0xdfe3e8)], C1 = [new THREE.Color(0x8e98a4), new THREE.Color(0xcfd3d8)];
