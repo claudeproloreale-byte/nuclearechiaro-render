@@ -18,9 +18,17 @@ def w(tau):
         if tau <= o1: return n0 + (n1 - n0) * (tau - o0) / (o1 - o0)
     return W[-1][1]
 TF = w(85.3)
-MUSICA = -16.0
-mg = db(MUSICA) * db(-5.0) * db(-12.5) * db(-5.0 * env) * db(4.5 * np.clip((t - (TF - 0.6)) / 0.5, 0, 1))
-M = m * mg[:, None]; S = s * db(-3.5); V = np.stack([v, v], 1)
+# v13 (richiesta dell'autore: «molto importante, una musica grave in sottofondo»): non più quasi impercettibile come dalla
+# puntata 9. La musica sta SOTTO_VOCE dB sotto la voce (loudness integrata), scende di 4 dB quando si parla e sale alla fine.
+def lufs(x):
+    sf.write('tmp_l.wav', x, sr)
+    o = subprocess.run(['ffmpeg', '-i', 'tmp_l.wav', '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', o)[-1])
+SOTTO_VOCE = 13.0
+V = np.stack([v, v], 1); LV, LM = lufs(V), lufs(m)
+mg = db(LV - SOTTO_VOCE - LM) * db(-4.0 * env) * db(3.0 * np.clip((t - (TF - 0.6)) / 0.5, 0, 1))
+M = m * mg[:, None]; S = s * db(-3.5)
+print('voce %.1f LUFS, musica %.1f LUFS -> %.1f' % (LV, LM, LV - SOTTO_VOCE))
 sf.write('mix_pre.wav', M + S + V, sr, )
 out = subprocess.run(['ffmpeg', '-i', 'mix_pre.wav', '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
 L = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', out)[-1])

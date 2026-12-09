@@ -1,0 +1,650 @@
+[
+[
+0.0,
+1.52,
+"È la notte del",
+0
+],
+[
+1.52,
+3.72,
+"26 aprile 1986",
+0
+],
+[
+3.99,
+4.6,
+"Nella centrale di",
+1
+],
+[
+4.6,
+5.09,
+"Chernobyl devono",
+1
+],
+[
+5.09,
+6.41,
+"effettuare un test",
+1
+],
+[
+6.96,
+7.96,
+"Vogliono",
+2
+],
+[
+7.96,
+8.86,
+"verificare che",
+2
+],
+[
+8.86,
+9.66,
+"in caso di blackout",
+2
+],
+[
+9.66,
+10.47,
+"la turbina riesca ad",
+2
+],
+[
+10.47,
+11.2,
+"alimentare le pompe",
+2
+],
+[
+11.2,
+12.57,
+"abbastanza a lungo",
+2
+],
+[
+12.57,
+13.45,
+"prima che i generatori",
+2
+],
+[
+13.45,
+13.94,
+"di emergenza",
+2
+],
+[
+13.94,
+15.1,
+"entrino in funzione",
+2
+],
+[
+15.65,
+16.5,
+"Il reattore è un",
+3
+],
+[
+16.5,
+17.51,
+"modello sovietico",
+3
+],
+[
+17.51,
+19.65,
+"chiamato RBMK",
+3
+],
+[
+19.65,
+20.45,
+"e ha un difetto",
+3
+],
+[
+20.71,
+21.58,
+"a bassa potenza",
+4
+],
+[
+21.58,
+22.76,
+"se l'acqua bolle",
+4
+],
+[
+22.76,
+23.72,
+"la reazione accelera",
+4
+],
+[
+23.72,
+24.89,
+"invece di rallentare",
+4
+],
+[
+25.44,
+26.13,
+"Il test era già",
+5
+],
+[
+26.13,
+27.52,
+"stato rimandato",
+5
+],
+[
+27.62,
+28.23,
+"per 10 ore il",
+6
+],
+[
+28.23,
+29.21,
+"reattore era rimasto",
+6
+],
+[
+29.21,
+30.39,
+"a metà potenza",
+6
+],
+[
+30.39,
+31.06,
+"e intanto si era",
+6
+],
+[
+31.06,
+32.3,
+"accumulato lo xeno",
+6
+],
+[
+32.3,
+32.94,
+"un frammento della",
+6
+],
+[
+32.94,
+33.51,
+"fissione che si",
+6
+],
+[
+33.51,
+34.58,
+"mangia i neutroni",
+6
+],
+[
+35.13,
+35.7,
+"A mezzanotte e",
+7
+],
+[
+35.7,
+36.52,
+"mezza la potenza",
+7
+],
+[
+36.52,
+38.02,
+"crolla quasi a zero",
+7
+],
+[
+38.02,
+38.63,
+"e con lo xeno non",
+7
+],
+[
+38.63,
+40.25,
+"riesce più a risalire",
+7
+],
+[
+40.63,
+41.56,
+"Per rialzarla tolgono",
+8
+],
+[
+41.56,
+42.13,
+"quasi tutte le",
+8
+],
+[
+42.13,
+43.46,
+"barre di controllo",
+8
+],
+[
+43.46,
+45.23,
+"ne restano meno di 10",
+8
+],
+[
+45.23,
+45.74,
+"Il minimo",
+8
+],
+[
+45.74,
+46.87,
+"consentito era 15",
+8
+],
+[
+47.42,
+48.39,
+"È l'1:23",
+9
+],
+[
+48.39,
+49.48,
+"il test parte",
+9
+],
+[
+49.7,
+51.22,
+"Le pompe rallentano",
+10
+],
+[
+51.33,
+52.15,
+"Ora l'acqua passa più",
+11
+],
+[
+52.15,
+52.92,
+"tempo a contatto con",
+11
+],
+[
+52.92,
+53.89,
+"le barre di uranio",
+11
+],
+[
+53.89,
+54.45,
+"e bolle troppo",
+11
+],
+[
+54.45,
+55.42,
+"velocemente",
+11
+],
+[
+55.97,
+57.05,
+"Si innesca un effetto",
+12
+],
+[
+57.05,
+58.5,
+"domino inarrestabile",
+12
+],
+[
+58.5,
+58.98,
+"più vapore fa",
+12
+],
+[
+58.98,
+60.19,
+"salire la potenza",
+12
+],
+[
+60.19,
+61.39,
+"che genera più calore",
+12
+],
+[
+61.45,
+61.94,
+"che a sua volta",
+13
+],
+[
+61.94,
+62.59,
+"produce ancora",
+13
+],
+[
+62.59,
+63.35,
+"più vapore",
+13
+],
+[
+64.25,
+65.07,
+"Premono il pulsante",
+14
+],
+[
+65.07,
+66.1,
+"di emergenza",
+14
+],
+[
+66.18,
+66.91,
+"Le barre scendono",
+15
+],
+[
+66.91,
+67.97,
+"tutte insieme",
+15
+],
+[
+67.97,
+68.65,
+"ma hanno un difetto",
+15
+],
+[
+68.65,
+69.3,
+"che non era stato",
+15
+],
+[
+69.3,
+70.18,
+"considerato",
+15
+],
+[
+70.73,
+71.49,
+"la punta è fatta",
+16
+],
+[
+71.49,
+72.31,
+"di grafite",
+16
+],
+[
+72.31,
+72.88,
+"è un moderatore",
+16
+],
+[
+72.88,
+73.7,
+"neutronico",
+16
+],
+[
+73.7,
+73.92,
+"che quindi",
+16
+],
+[
+73.92,
+74.41,
+"fa accelerare",
+16
+],
+[
+74.41,
+75.15,
+"esponenzialmente",
+16
+],
+[
+75.15,
+76.21,
+"la reazione",
+16
+],
+[
+76.76,
+77.82,
+"In un istante",
+17
+],
+[
+77.82,
+78.63,
+"la potenza sale",
+17
+],
+[
+78.63,
+79.84,
+"di 100 volte",
+17
+],
+[
+79.84,
+80.42,
+"L'acqua diventa",
+17
+],
+[
+80.42,
+81.45,
+"vapore di colpo e",
+17
+],
+[
+81.45,
+82.23,
+"si espande in modo",
+17
+],
+[
+82.23,
+82.83,
+"così violento da",
+17
+],
+[
+82.83,
+83.76,
+"sollevare il coperchio",
+17
+],
+[
+83.76,
+85.14,
+"da 1000 tonnellate",
+17
+],
+[
+86.64,
+88.07,
+"Pochi secondi dopo",
+18
+],
+[
+88.07,
+88.67,
+"una seconda",
+18
+],
+[
+88.67,
+89.58,
+"esplosione",
+18
+],
+[
+89.76,
+90.34,
+"Questa volta la",
+19
+],
+[
+90.34,
+91.33,
+"causa è l'idrogeno",
+19
+],
+[
+91.33,
+92.18,
+"nato dal vapore sul",
+19
+],
+[
+92.18,
+93.14,
+"metallo rovente",
+19
+],
+[
+93.69,
+94.22,
+"Nessuna delle due",
+20
+],
+[
+94.22,
+95.76,
+"esplosioni è atomica",
+20
+],
+[
+95.76,
+96.97,
+"Ma ora il reattore",
+20
+],
+[
+96.97,
+97.59,
+"è aperto e la",
+20
+],
+[
+97.59,
+98.05,
+"grafite brucia",
+20
+],
+[
+98.05,
+98.82,
+"ininterrottamente",
+20
+],
+[
+98.82,
+99.68,
+"per 10 giorni",
+20
+],
+[
+100.23,
+101.57,
+"Muoiono 30 operai",
+21
+],
+[
+101.86,
+102.46,
+"Pripyat",
+22
+],
+[
+102.46,
+103.8,
+"49.000 abitanti",
+22
+],
+[
+103.8,
+104.77,
+"viene evacuata",
+22
+],
+[
+105.17,
+106.03,
+"Ad oggi è anche",
+23
+],
+[
+106.03,
+106.88,
+"disabitata",
+23
+],
+[
+107.43,
+108.26,
+"Nel prossimo video",
+24
+],
+[
+108.26,
+108.85,
+"parliamo delle",
+24
+],
+[
+108.85,
+109.6,
+"conseguenze globali",
+24
+],
+[
+109.6,
+110.8,
+"di questo incidente",
+24
+],
+[
+111.0,
+112.33,
+"Seguimi per scoprirle!",
+25
+]
+]

@@ -13,7 +13,7 @@ import { THREE, V, clamp01, smooth, ramp, lerp, pop, track, basic, mesh } from '
 import { potenza, T_LID } from './curve.js';
 import { T_BOOM2 } from './notte.js';
 
-export const TITOLO = [0, 3.9], GAUGE = [[16.2, 19.4], [27.9, 35.9], [41.4, 43.0], [46.2, 50.0], [50.3, 54.7]], BOLLE = [15.0, 19.4];   // v7: «BOLLE» con la freccia in su (sinistra) e «POTENZA» con la lancetta (destra)
+export const TITOLO = [0, 3.9], GAUGE = [[15.0, 19.4], [27.9, 35.9], [41.4, 43.0], [46.2, 50.0], [50.3, 54.7]], BOLLE = [15.0, 19.4];   // v7: «BOLLE» con la freccia in su (sinistra) e «POTENZA» con la lancetta (destra)
 export const CRONO = [9.2, 12.2], CONTA = [28.0, 35.8], ANELLO = [41.95, 42.9], OROLOGIO = [19.9, 27.4], FRECCIA = [81.6, 85.3]   /* v12: con la voce resta fino al paesaggio pulito */;
 const PX = 512;   // pixel per unità del primo piano
 
@@ -98,7 +98,7 @@ export function creaPrimoPiano12(I, hud) {
     g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
     const riga = (txt, n, size, y, col, conCursore) => { g.font = `700 ${size}px Macchina`; const full = g.measureText(txt).width, x0 = (W - full) / 2, s = txt.slice(0, n);
       g.shadowColor = 'rgba(0,0,0,0.7)'; g.shadowBlur = 26; g.shadowOffsetY = 4; g.lineWidth = size * 0.05; g.strokeStyle = 'rgba(12,28,74,0.8)'; g.strokeText(s, x0, y);   // v10: carattere più sobrio (Liberation Mono), contorno sottile
-      g.shadowColor = 'transparent'; g.fillStyle = col; g.fillText(s, x0, y);
+      g.shadowColor = 'transparent'; g.fillStyle = col; g.fillText(s, x0, y); g.lineWidth = size * 0.035; g.strokeStyle = col; g.strokeText(s, x0, y);   // v13: DejaVu Sans Mono grassetto, ispessito
       if (conCursore && cur) { const xc = x0 + g.measureText(s).width + 6; g.fillStyle = col; g.fillRect(xc, y - size * 0.1, size * 0.5, size * 0.1); } };
     riga(RIGA1, n1, 230, 300, '#ffffff', n2 === 0);
     if (t > 1.15) riga(RIGA2, n2, 96, 470, '#ffd23a', n2 > 0);
@@ -122,7 +122,7 @@ export function creaPrimoPiano12(I, hud) {
     const ta = 1 - smooth(ramp(t, TITOLO[1] - 0.35, TITOLO[1]));
     if (mostra(tit, ta)) { tit.m.scale.setScalar(1); tit.m.position.y = tit.y; disegnaTitolo(t); }
     // scheda di destra: lancetta della potenza dell'RBMK
-    const bolleSx = t < 20;   // v10 (nota dell'autore): nella B3 BOLLE a sinistra e POTENZA a destra; dalla B5 in poi POTENZA a sinistra
+    const bolleSx = t < 19.75;   /* v13: la scheda dell'orologio (dal 19,9) compare subito a destra */   // v10 (nota dell'autore): nella B3 BOLLE a sinistra e POTENZA a destra; dalla B5 in poi POTENZA a sinistra
     sR.m.position.x = bolleSx ? 0.9 : -0.9; sL.m.position.x = bolleSx ? -0.9 : 0.9;
     const aR = Math.max(...GAUGE.map(([a, b]) => pop(t, a, b, 0.35, 0.3)));
     if (mostra(sR, aR)) { fondo(sR); const P = t < 20 ? lerp(0.3, 0.9, smooth(ramp(t, 16.6, 18.2))) : potenza(t);   // v7: nella B3 la lancetta va verso il rosso

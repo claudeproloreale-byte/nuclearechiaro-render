@@ -1,99 +1,118 @@
-# Puntata 12 — musica ed effetti sonori sintetizzati (strumenti del canale in strumenti12.py: 100 bpm, do maggiore, kalimba).
-# Tempi delle scene (scaletta della v7, come nel codice video) convertiti con warp12.json. Tono serio: quasi tutta musica
-# sospesa (still), tensione che sale dalla B6 al pulsante, silenzio dopo il coperchio, chiusura calma sul mappamondo.
-# La musica standard è quasi impercettibile (mix12.py, -16 dB).
+# Puntata 12 — musica ed effetti sonori sintetizzati. Tempi delle scene (scaletta della v7, come nel codice video) convertiti
+# con warp12.json.
+# v13 (note dell'autore sulla v12): «molto importante: una musica grave in sottofondo» -> niente kalimba: archi scuri in re minore,
+# pedale grave, violoncello; tensione dalla B6 al pulsante (battito che accelera), impatto e silenzio dopo il coperchio, chiusura
+# elegiaca. «Alle transizioni la campanella non è adatta alla gravità»: niente campanelli in tutta la puntata (lampi = soffio grave).
+# «L'effetto delle lettere è troppo basso»: tasti della macchina da scrivere più forti e più pieni.
 from strumenti12 import *
 
-B = lambda k: k * BAR
-def sezione(k, kind, ch, i):
-    if kind == 'still': still(B(k), ch, 0.2)
-    elif kind == 'calm': calm(B(k), ch, 0.26)
-    elif kind == 'rise': rise(B(k), ch, 0.28, (0.6 + 0.1 * (i % 2), 0.9 + 0.1 * (i % 2)))
-SEZ = [(0.0, 'still', ['Am', 'F', 'Dm', 'Em']),          # B1–B3: la notte, la turbina, il reattore
-       (19.6, 'still', ['Dm', 'Am', 'F', 'Em']),         # B4: lo xeno
-       (27.6, 'still', ['Am', 'F', 'C', 'G']),           # B5: le barre tolte
-       (36.05, 'rise', ['Am', 'F', 'Dm', 'Em']),         # B6–B9: il test, l'effetto domino, il pulsante, la punta di grafite
-       (54.6, None, None),                               # B10: dopo il salto del coperchio, silenzio
-       (58.3, 'still', ['Dm', 'Am', 'F', 'Em']),         # B11–B12: la seconda esplosione, la grafite che brucia
-       (70.1, 'still', ['Am', 'F', 'C', 'G']),           # B13: Pripyat
-       (77.6, 'calm', ['F', 'C', 'G', 'Am'])]            # B14: il mappamondo, «Seguimi»
+# accordi (re minore): note degli archi, basso del pedale
+A = {'Dm': ([50, 53, 57, 62], 38), 'Bb': ([46, 50, 53, 58], 34), 'Gm': ([43, 50, 55, 58], 31), 'A': ([45, 49, 52, 57], 33),
+     'F': ([48, 53, 57, 60], 29), 'C': ([48, 52, 55, 60], 36), 'Dm6': ([50, 53, 57, 59], 38)}
+CH = 2 * BAR   # 4,8 s per accordo
+def blocco(t0, t1, prog, amp=0.5, cut=1500, ped=0.35):
+    k = 0; t = t0
+    while t < t1 - 0.5:
+        d = min(CH, t1 - t); ms, b = A[prog[k % len(prog)]]
+        put(mus, t, archi(ms, d, 1.4, 1.6, cut), amp); put(mus, t, bordone(b, d, 1.5, 1.8), ped)
+        t += CH; k += 1
+def melodia(t0, note, amp=0.35, pan=-0.2):   # note = [(midi, durata in s)]
+    t = t0
+    for m, d in note:
+        if m: put(mus, t, violoncello(m, d * 0.95), amp, pan)
+        t += d
+# B1–B3: la notte, la turbina, il reattore
+blocco(0.0, w(19.6), ['Dm', 'Bb', 'Gm', 'A'], 0.42, 1200, 0.3)
+melodia(w(8.6), [(50, 2.4), (53, 2.4), (52, 2.4), (50, 3.6)], 0.26)
+# B4–B5: lo xeno, le barre tolte
+blocco(w(19.6), w(36.05), ['Dm', 'Gm', 'Bb', 'A'], 0.46, 1400, 0.32)
+melodia(w(27.6), [(57, 2.4), (55, 2.4), (53, 2.4), (52, 4.0)], 0.28)
+# B6–B9: il test, l'effetto domino, il pulsante, la punta di grafite: tensione che sale
+T0, T1 = w(36.05), w(54.6)
+blocco(T0, T1, ['Dm', 'Dm6', 'Bb', 'A'], 0.5, 1700, 0.42)
+t = T0
+while t < T1 - 0.2:   # battito che accelera (da 66 a 132 al minuto)
+    u = (t - T0) / (T1 - T0); bpm = 66 + 66 * u ** 1.3
+    put(mus, t, battito(), 0.55 + 0.35 * u); put(mus, t + 0.18, battito(0.6), 0.35 + 0.2 * u)
+    t += 60 / bpm
+DR = T1 - w(50.4); put(mus, w(50.4), lp(noise(DR), 900) * (tt(DR) / DR) ** 2.5, 0.25)          # soffio che sale fino al coperchio
+put(mus, w(50.4), archi([62, 65, 69], DR, DR * 0.8, 0.2, 2600), 0.3)                            # archi acuti che salgono
+# B10–B12: il coperchio, la seconda esplosione, la grafite che brucia: dopo l'impatto solo il pedale, poi archi bassi
+put(mus, T1, bordone(26, w(58.3) - T1, 0.05, 2.5), 0.5)
+blocco(w(58.3), w(70.1), ['Gm', 'Dm', 'Bb', 'A'], 0.4, 1000, 0.35)
+# B13: Pripyat — elegia
+blocco(w(70.1), w(77.6), ['Dm', 'Bb', 'F', 'A'], 0.42, 1500, 0.3)
+melodia(w(70.3), [(62, 1.6), (60, 1.6), (58, 1.6), (57, 3.2)], 0.3, 0.2)
+# B14: il mappamondo, «Seguimi»; accordo finale
 TF = w(85.3)
-kend = int(TF / BAR)
-for n, (ts, kind, chs) in enumerate(SEZ):
-    if kind is None: continue
-    k0 = int(round(w(ts) / BAR)); k1 = int(round(w(SEZ[n + 1][0]) / BAR)) if n + 1 < len(SEZ) else kend
-    for i, k in enumerate(range(k0, k1)): sezione(k, kind, chs[i % len(chs)], i)
-put(mus, TF, pad([45, 52, 57, 60, 64], 0.5, 0.02, 1.4), 0.32)                     # accordo finale (la minore)
-for i, m in enumerate([57, 60, 64, 69, 72]): put(mus, TF + i * 0.04, kal(m, 1.6, 1.0), 0.24, pan=-0.4 + i * 0.2)
-put(mus, TF, bass(33, 1.2), 0.4)
+blocco(w(77.6), TF, ['Gm', 'A'], 0.4, 1500, 0.3)
+put(mus, TF, archi([50, 53, 57, 62], 1.0, 0.3, 2.2, 1500), 0.5); put(mus, TF, bordone(38, 1.0, 0.2, 2.2), 0.4)
 
-# ---------------- effetti: uno discreto per evento visivo
-def lampo(t0):
-    put(sfx, t0 - 0.2, whoosh(0.4, 600, 2600, shape='rise'), 0.04); put(sfx, t0, chime(midi(91), 1.0), 0.03); put(sfx, t0 + 0.03, chime(midi(96), 0.8), 0.018)
+# ---------------- effetti: uno discreto per evento visivo, niente campanelli
+def lampo(t0):   # passaggio fra le scene: soffio grave
+    put(sfx, t0 - 0.35, whoosh(0.55, 180, 700, shape='rise'), 0.05); put(sfx, t0, lp(noise(0.5), 160) * np.exp(-tt(0.5) * 8), 0.05)
 def tonfo(t0, amp=0.1, pan=0.0):
     put(sfx, t0, lp(noise(0.3), 200) * np.exp(-tt(0.3) * 12), amp, pan); put(sfx, t0, bp(noise(0.08), 600, 1800) * np.exp(-tt(0.08) * 50), amp * 0.3, pan)
-def tasto(t0, amp=0.05, pan=0.0):   # tasto della macchina da scrivere
-    put(sfx, t0, bp(noise(0.03), 1800, 6000) * np.exp(-tt(0.03) * 140), amp, pan); put(sfx, t0 + 0.004, lp(noise(0.05), 600) * np.exp(-tt(0.05) * 60), amp * 0.6, pan)
+def tasto(t0, amp=0.16, pan=0.0):   # tasto della macchina da scrivere: battuta metallica e colpo sul rullo
+    put(sfx, t0, bp(noise(0.035), 1500, 5000) * np.exp(-tt(0.035) * 110), amp, pan)
+    put(sfx, t0 + 0.003, lp(noise(0.07), 500) * np.exp(-tt(0.07) * 45), amp * 0.9, pan)
+    put(sfx, t0 + 0.002, bp(noise(0.02), 3000, 8000) * np.exp(-tt(0.02) * 200), amp * 0.4, pan)
 def fruscio(t0, dur, lo, hi, amp, att=0.4, rel=0.4):   # rumore che entra ed esce piano
     x = bp(noise(dur), lo, hi); u = tt(dur)
     put(sfx, t0, x * np.minimum(1, u / att) * np.minimum(1, (dur - u) / rel), amp)
+def esplosione(t0, amp=1.0, dur=2.5):   # colpo grave, rombo, detriti (senza campanelli)
+    put(sfx, t0, lp(noise(dur), 120) * np.exp(-tt(dur) * 2.2), 0.7 * amp)
+    put(sfx, t0, lp(noise(0.5), 400) * np.exp(-tt(0.5) * 9), 0.4 * amp)
+    put(sfx, t0, battito(1.0), 0.8 * amp)
 # B1: notte, il titolo battuto a macchina (stessi tempi del titolo in primopiano12.js), la sala con l'orologio
 fruscio(0.0, w(3.9), 150, 900, 0.015, 0.8, 0.8)
-for i in range(9): tasto(w(0.05 + 0.95 * i / 9), 0.05, pan=-0.2 + 0.05 * i)
-for i in range(25): tasto(w(1.15 + 1.95 * i / 25), 0.04, pan=-0.3 + 0.025 * i)
-put(sfx, w(3.9), whoosh(0.35, 900, 300), 0.03)
-put(sfx, w(4.2), chime(midi(81), 0.6), 0.02)                                                                   # l'orologio 1:20
+for i in range(9): tasto(w(0.05 + 0.95 * i / 9), 0.16, pan=-0.2 + 0.05 * i)
+for i in range(25): tasto(w(1.15 + 1.95 * i / 25), 0.13, pan=-0.3 + 0.025 * i)
+put(sfx, w(3.9), whoosh(0.35, 400, 150), 0.03)
 # B2: la turbina, la corrente che va via, la turbina che rallenta
 lampo(w(5.1))
 sweep(w(5.3), w(7.0) - w(5.3), 110, 112, 0.018, shape=0.3)                                                     # ronzio della sala macchine
-tonfo(w(7.0), 0.12); put(sfx, w(7.0), bp(noise(0.5), 2000, 6000) * np.exp(-tt(0.5) * 18), 0.03)                # la corrente va via
+tonfo(w(7.0), 0.14); put(sfx, w(7.0), bp(noise(0.5), 2000, 6000) * np.exp(-tt(0.5) * 18), 0.03)                # la corrente va via
 sweep(w(7.1), w(11.6) - w(7.1), 110, 55, 0.022)                                                                # la turbina rallenta
 lampo(w(8.6))
-# B3: le bolle e la lancetta (il confronto)
+# B3: le bolle e la lancetta
 fruscio(w(15.0), w(19.4) - w(15.0), 400, 2200, 0.012)
-sweep(w(16.6), w(18.2) - w(16.6), 300, 600, 0.012)
 # B4: lo xeno
 lampo(w(19.6))
-for i in range(5): put(sfx, w(20.4 + 1.2 * i), pop(900, 500, 0.08), 0.03, pan=-0.4 + 0.2 * i)                # neutroni assorbiti
-put(sfx, w(19.9), chime(midi(84), 1.2), 0.02)                                                                  # l'orologio corre
-# B5: la potenza crolla, le barre tolte una alla volta, il contatore
+for i in range(5): put(sfx, w(20.4 + 1.2 * i), lp(noise(0.12), 500) * np.exp(-tt(0.12) * 30), 0.04, pan=-0.4 + 0.2 * i)   # neutroni assorbiti
+# B5: la potenza crolla, le barre tolte una alla volta
 lampo(w(27.6))
-sweep(w(28.4), w(29.7) - w(28.4), 500, 160, 0.02)
-for g in range(4): put(sfx, w(31.4 + g * 0.85), snap(), 0.05, pan=-0.3 + 0.2 * g); put(sfx, w(31.4 + g * 0.85) + 0.05, pop(600, 900, 0.06), 0.03)
+sweep(w(28.4), w(29.7) - w(28.4), 300, 90, 0.02)
+for g in range(4): put(sfx, w(31.4 + g * 0.85), snap(), 0.05, pan=-0.3 + 0.2 * g); tonfo(w(31.4 + g * 0.85) + 0.05, 0.05)
 # B6: 1:23, le pompe che rallentano, le bolle che aumentano
-lampo(w(36.05)); put(sfx, w(36.4), chime(midi(81), 0.6), 0.02)                                                 # l'orologio 1:23
-lampo(w(37.9))
+lampo(w(36.05)); lampo(w(37.9))
 sweep(w(38.0), w(39.6) - w(38.0), 180, 70, 0.025)                                                              # le pompe rallentano
 fruscio(w(41.4), w(50.3) - w(41.4), 300, 2600, 0.016, 1.5, 0.3)                                                # ebollizione che cresce
-# B7: l'effetto domino (l'anello gira sempre più veloce, il termometro sale)
-sweep(w(41.95), w(42.8) - w(41.95), 200, 520, 0.014, shape=0.6)
+# B7: nel canale, l'effetto domino
+fruscio(w(41.95), w(42.8) - w(41.95), 500, 4000, 0.02, 1.0, 0.3)
 # B8: il pulsante, le barre che scendono
 lampo(w(43.1))
-put(sfx, w(44.35), lp(noise(0.06), 900) * np.exp(-tt(0.06) * 60), 0.12); put(sfx, w(44.35), chime(midi(76), 0.7), 0.03)   # il pulsante
+put(sfx, w(44.35), lp(noise(0.06), 900) * np.exp(-tt(0.06) * 60), 0.14); tonfo(w(44.35), 0.08)                  # il pulsante
 lampo(w(46.0))
 sweep(w(46.3), w(49.8) - w(46.3), 140, 95, 0.02)                                                               # le barre scendono
-# B9–B10: la punta di grafite, la potenza che va a fondo scala, il vapore, il coperchio
-sweep(w(47.7), w(49.8) - w(47.7), 260, 340, 0.01)
-sweep(w(50.4), w(51.6) - w(50.4), 200, 900, 0.025, shape=0.8)                                                  # potenza x100
-fruscio(w(51.8), w(54.06) - w(51.8), 1500, 7000, 0.02, 0.5, 0.05)                                              # il canale si riempie di vapore
-boom(w(54.6), 0.9)                                                                                             # il coperchio salta
+# B9–B10: la potenza che va a fondo scala, il vapore, il coperchio
+sweep(w(50.4), w(51.6) - w(50.4), 120, 600, 0.025, shape=0.8)                                                  # potenza x100
+fruscio(w(51.8), w(54.6) - w(51.8), 1500, 7000, 0.02, 0.5, 0.05)                                               # i canali si riempiono di vapore
+esplosione(w(54.6), 1.0)                                                                                       # il coperchio salta
 for i in range(8): put(sfx, w(54.6) + 0.15 + i * 0.11, lp(noise(0.12), 700) * np.exp(-tt(0.12) * 30), 0.04, pan=float(rng.uniform(-0.6, 0.6)))   # detriti
-# B11–B12: l'idrogeno, la seconda esplosione, la grafite che brucia, i dieci giorni
-for i in range(10): put(sfx, w(58.6 + 0.28 * i), pop(1400, 2200, 0.05), 0.015, pan=float(rng.uniform(-0.4, 0.4)))   # bollicine d'idrogeno
-lampo(w(61.5)); boom(w(61.55), 0.8, big=False)
-put(sfx, w(61.6), lp(noise(w(65.0) - w(61.6)), 300) * np.exp(-tt(w(65.0) - w(61.6)) * 1.2), 0.05)            # eco lunga
+# B11–B12: l'idrogeno, la seconda esplosione, la grafite che brucia
+lampo(w(61.5)); esplosione(w(61.55), 0.8, 2.0)
 fruscio(w(65.3), w(69.8) - w(65.3), 200, 1400, 0.012, 1.0, 1.0)                                                # la grafite che brucia
 # B13: Pripyat, gli autobus, oggi
 lampo(w(70.1))
 fruscio(w(70.3), w(75.8) - w(70.3), 60, 300, 0.03, 0.8, 1.5)                                                   # motori degli autobus
-sweep(w(76.1), w(77.4) - w(76.1), 300, 220, 0.008)                                                             # oggi
 # B14: il mappamondo, la freccia verso «Segui»
 lampo(w(77.6))
-put(sfx, w(81.6), pop(700, 1400, 0.08), 0.08, pan=0.4)
+put(sfx, w(81.6), whoosh(0.3, 300, 900), 0.04, pan=0.4)
 
-ir = rng.standard_normal((int(1.1 * SR), 2)) * np.exp(-tt(1.1) * 5.5)[:, None]; ir = hp(ir.T, 300).T; ir /= np.sqrt((ir ** 2).sum(0))
+ir = rng.standard_normal((int(1.6 * SR), 2)) * np.exp(-tt(1.6) * 3.5)[:, None]; ir = hp(ir.T, 150).T; ir /= np.sqrt((ir ** 2).sum(0))
 def verb(x, wet): return x + wet * np.stack([fftconvolve(x[:, c], ir[:, c])[:N] for c in (0, 1)], 1)
-mus = verb(mus, 0.22); sfx = verb(sfx, 0.18)
+mus = verb(mus, 0.3); sfx = verb(sfx, 0.12)
 endf = np.clip((TOTAL - np.arange(N) / SR) / 0.5, 0, 1)[:, None]
 sf.write('music12.wav', mus * endf, SR); sf.write('sfx12.wav', sfx * endf, SR)
 print('picchi', np.abs(mus).max(), np.abs(sfx).max(), 'accordo finale', round(TF, 2))

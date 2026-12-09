@@ -89,3 +89,26 @@ def still(t0, ch, amp=0.2):  # battuta sospesa: pad scuro e tre note lente
     for i, m in enumerate([0, 2, 1]): put(mus, t0 + 0.3 + i * 0.75, kal(ts[m] + 12, 1.8, 0.6), amp, pan=-0.3 + i * 0.3)
 def rise(t0, ch, amp=0.32, c=(0.6, 1.1)):  # battuta che sale (attesa)
     b, ts = CH[ch]; put(mus, t0, pad(ts + [b + 12], BAR, 0.4, 0.5), 0.22); arp(t0, ch, amp, up=True, cres=c); put(mus, t0, bass(b + (12 if b < 40 else 0), 2.0), 0.26)
+
+# ---------------- v13: strumenti gravi per la puntata 12 (richiesta dell'autore: «una musica grave in sottofondo»)
+def saw(f, dur, vib=0.0, vf=5.0):   # dente di sega a banda limitata, con vibrato facoltativo
+    t = tt(dur); ph = np.cumsum(f * (1 + vib * np.sin(2 * np.pi * vf * t))) / SR + rng.uniform(0, 1)
+    return 2 * (ph % 1.0) - 1   # dente di sega semplice (le frequenze alte le tagliano i filtri)
+def archi(ms, dur, att=1.2, rel=1.5, cut=1600):   # sezione d'archi scura: dente di sega desintonizzato, filtrata
+    t = tt(dur + rel); x = np.zeros_like(t)
+    for m in ms:
+        for d in (-6, 0, 6): x += saw(midi(m) * 2 ** (d / 1200), dur + rel, 0.003, 4.6 + d / 10)
+    env = np.minimum(1, t / att) * np.where(t > dur, np.exp(-(t - dur) / (rel / 3)), 1)
+    return lp(lp(x, cut), cut) * env / (3 * len(ms))
+def violoncello(m, dur, att=0.35, rel=0.8):   # nota lunga con vibrato, scura
+    t = tt(dur + rel); x = saw(midi(m), dur + rel, 0.005, 5.2)
+    env = np.minimum(1, t / att) * np.where(t > dur, np.exp(-(t - dur) / (rel / 3)), 1)
+    return lp(lp(x, 1100), 1400) * env * 0.5
+def bordone(m, dur, att=2.0, rel=2.0):   # pedale grave: sinusoide più dente di sega molto filtrato
+    t = tt(dur + rel); f = midi(m)
+    x = 0.8 * np.sin(2 * np.pi * f * t) + 0.5 * lp(saw(f, dur + rel), 260)
+    env = np.minimum(1, t / att) * np.where(t > dur, np.exp(-(t - dur) / (rel / 3)), 1)
+    return x * env * 0.6
+def battito(amp=1.0):   # colpo sordo, come un cuore lontano
+    t = tt(0.45); ph = 2 * np.pi * np.cumsum(38 + 40 * np.exp(-t * 20)) / SR
+    return (np.sin(ph) * np.exp(-t * 9) + 0.3 * lp(noise(0.45), 120) * np.exp(-t * 14)) * amp

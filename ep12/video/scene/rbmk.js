@@ -253,15 +253,19 @@ export function creaRbmk(renderer) {
     // v5 (nota dell'autore): niente zoom indietro di colpo dalle pompe: la camera si allontana piano in 3,6 s
     [8.6, [-8.6, -4.6, 19.5, -13.7, -7.0, 6.4]], [11.0, [-9.4, -5.2, 17.2, -13.7, -7.2, 6.4]],
     // v6 (nota dell'autore): movimento semplice: la camera indietreggia dalla pompa, poi gira e inquadra il reattore da davanti
-    [12.8, [-2.9, -2.2, 33.4, -13.7, -7.2, 6.4]], [15.2, [3, 8, 56, 0, -1, 0]], [18.8, [2.5, 5, 44, 0, -0.5, 0.5]],
+    // v13 (nota dell'autore: movimento troppo lento): un solo movimento, più rapido, dalla pompa alla vista del reattore
+    [11.6, [-9.4, -5.2, 17.2, -13.7, -7.2, 6.4]], [13.4, [3, 8, 56, 0, -1, 0]], [15.2, [3, 8, 56, 0, -1, 0]], [18.8, [2.5, 5, 44, 0, -0.5, 0.5]],
     // v6: zoom velocissimo dentro un canale prima del lampo verso gli atomi
     [19.6, [CZ.x - 0.3, 0.08, CZ.z + 0.3, CZ.x, 0.05, CZ.z]],
     [27.6, [14, 16, 48, 0, 1.5, 0.5]], [30.6, [9, 7, 33, 0, 1.2, 1]], [35.9, [7.5, 6, 29, 0, 1.2, 1]],
     [37.9, [-8.6, -4.6, 19.5, -13.7, -7.0, 6.4]], [39.6, [-9.4, -5.2, 17.2, -13.7, -7.2, 6.4]],
-    [41.4, [3, 8, 56, 0, -1, 0]],   // v9: un solo movimento, senza fermarsi a metà [43.1, [2.5, 6.5, 50, 0, -0.8, 0.3]],
+    [41.4, [3, 8, 56, 0, -1, 0]],   // v9: un solo movimento, senza fermarsi a metà
+    // v13 (nota dell'autore): sulle bolle che aumentano la camera entra nel canale e ci resta per tutto l'effetto domino
+    [41.45, [3, 8, 56, 0, -1, 0]], [41.95, ZC], [42.8, [CZ.x - 0.62, 0.12, CZ.z + 0.62, CZ.x, 0.05, CZ.z]],
     [46.0, [8, 4, 31, 0, 0, 1]], [49.8, [6.5, 0.5, 26, 0, -1.2, 1]],
-    [50.3, [6.5, 0.8, 26, 0, -0.5, 1]], [52.4, ZC],   // v7: un solo movimento, dritto verso il canale [54.05, [ZC[0] + 0.05, ZC[1] + 0.02, ZC[2] + 0.05, ZC[3], ZC[4], ZC[5]]],
-    [54.06, [20, 20, 70, 0, 5, 0]], [55.6, [22, 22, 76, 0, 7, 0]],
+    // v13: niente più zoom nel canale nella B10 (ora è nella B7): i canali diventano bianchi di vapore nell'inquadratura larga,
+    // poi la camera si allontana mentre salta il coperchio
+    [50.3, [6.5, 0.8, 26, 0, -0.5, 1]], [53.9, [9, 5, 38, 0, 0.5, 0.5]], [55.6, [22, 22, 76, 0, 7, 0]],
     [58.3, [20, 22, 72, 0, 8, 0]], [61.5, [17, 21, 64, 0, 9, 0]]]);
   const BLU = new THREE.Color(0xbfd4e6), BIANCO = new THREE.Color(0xffffff), FUEL0 = new THREE.Color(0xa8a49c), FUEL1 = new THREE.Color(0xfff0c8);
   const _m = new THREE.Matrix4(), _p = new THREE.Vector3(), _s = new THREE.Vector3(), _q = new THREE.Quaternion();
@@ -271,13 +275,13 @@ export function creaRbmk(renderer) {
     const dbg = new URLSearchParams(location.search).get('cam'), c = dbg ? dbg.split(',').map(Number) : CAM(t), shake = t > T_LID && t < 58.5 ? 0.35 * Math.sin(tn * 41) * Math.exp(-(t - T_LID) * 0.9) : (t > 51.6 && t < 54.05 ? 0.002 * Math.sin(tn * 37) : 0);
     camera.position.set(c[0] + Math.sin(tn * 0.25) * 0.08 + shake, c[1] + Math.sin(tn * 0.2) * 0.05 + shake * 0.7, c[2]); camera.lookAt(c[3], c[4], c[5]);
     const Pw = potenza(t), Vd = vuoto(t), G = giri(t), vap = smooth(ramp(t, 51.8, 53.6)), ul0 = t - T_LID;
-    fuelM.emissiveIntensity = 0.15 + 0.6 * Pw + 1.2 * ramp(t, 51, 52.5); fuelM.color.copy(FUEL0).lerp(FUEL1, ramp(t, 51.5, 54));
-    coreL.intensity = 4 + 18 * Pw + 30 * ramp(t, 51, 53);
+    fuelM.emissiveIntensity = 0.15 + 0.6 * Pw + 0.5 * ramp(t, 51, 52.5);   // v13: meno abbagliante ora che non c'è lo zoom fuelM.color.copy(FUEL0).lerp(FUEL1, ramp(t, 51.5, 54));
+    coreL.intensity = 4 + 14 * Pw + 10 * ramp(t, 51, 53);
     // v10: il nocciolo si arrossa con la potenza (dalla B6 in poi)
     const caldo = t > 38 ? smooth(Math.min(1, Math.max(0, (Pw - 0.14) / 0.3))) : 0;
     grafTaglio.emissiveIntensity = grafLato.emissiveIntensity = 1.5 * caldo; coreL.color.setRGB(1, lerp(0.54, 0.3, caldo), lerp(0.23, 0.08, caldo));
     // v10: bagliori più tenui, e si spengono piano mentre la camera entra nel canale (prima sparivano di colpo)
-    const zf = Math.max(smooth(ramp(t, 50.6, 51.55)) * (t < 54.06 ? 1 : 0), smooth(ramp(t, 19.0, 19.25)) * (t < 19.7 ? 1 : 0));
+    const zf = Math.max(smooth(ramp(t, 41.5, 41.84)) * (t < 42.95 ? 1 : 0), smooth(ramp(t, 19.0, 19.25)) * (t < 19.7 ? 1 : 0));
     coreGl.forEach((g, i) => { g.material.opacity = (1 - zf) * (0.04 + 0.14 * Pw * (0.85 + 0.15 * Math.sin(tn * 4 + i))); });
     const fondo = smooth(ramp(t, 47.4, 49.6)) * (t < 52 ? 1 : 1 - ramp(t, 52, 54));
     fondoGl.forEach((g, i) => { g.material.opacity = (1 - zf) * 0.42 * fondo * (0.85 + 0.15 * Math.sin(tn * 6 + i)); });
@@ -303,15 +307,15 @@ export function creaRbmk(renderer) {
     });
     dispI.instanceMatrix.needsUpdate = absI.instanceMatrix.needsUpdate = true;
     // ---- zoom sul canale (B8): spengo bagliori e bolle grandi che coprirebbero il primo piano
-    canZ.visible = (t > 51.2 && t < 54.06) || (t > 18.9 && t < 19.7);
-    const zoom = (t > 51.6 && t < 54.06) || (t > 19.25 && t < 19.7);
+    canZ.visible = (t > 41.55 && t < 42.95) || (t > 18.9 && t < 19.7);   // v13: zoom nel canale nella B7 (effetto domino)
+    const zoom = (t > 41.85 && t < 42.95) || (t > 19.25 && t < 19.7);
     bubs.visible = !zoom; coreGl.forEach(g => { g.visible = !zoom; }); fondoGl.forEach(g => { g.visible = !zoom; });
     if (zf > 0) { coreL.intensity = lerp(coreL.intensity, 2, zf); fuelM.emissiveIntensity = lerp(fuelM.emissiveIntensity, 0.3, zf); }
     if (ul0 > 0) { const k = smooth(ramp(ul0, 0.5, 3)); fuelM.color.copy(FUEL1).lerp(new THREE.Color(0xff8a3a), k); fuelM.emissiveIntensity = lerp(1.6, 0.9, k); coreL.intensity = lerp(40, 18, k); tubeM.color.set(0x8a6a5a); tubeM.opacity = 0.35; }
     monc.visible = ul0 > 0;
     if (canZ.visible) {
-      const nasc = smooth(ramp(t, 52.1, 53.2)), vz = smooth(ramp(t, 53.1, 53.9));
-      barZM.emissiveIntensity = 0.15 + 0.6 * ramp(t, 52.5, 54);
+      const nasc = t < 30 ? 0 : 0.25 + 0.75 * smooth(ramp(t, 41.9, 42.7)), vz = 0;   // v13: nella B7 le bolle aumentano sempre di più
+      barZM.emissiveIntensity = 0.15 + 0.5 * (t < 30 ? 0 : ramp(t, 41.95, 42.8));
       BZ.forEach((b, k) => { const on = b.k < 0.08 + 0.92 * nasc, cresc = 1 + 1.6 * nasc, y = b.y0 + ((tn * b.sp * (1 + 2 * nasc) + b.k * 3) % 1.2) - 0.1;
         _p.set(b.x * (1 + 0.3 * nasc * Math.sin(tn * 5 + k)), y, b.z * (1 + 0.3 * nasc * Math.cos(tn * 4 + k))); _s.setScalar(on ? b.r * cresc : 1e-5); _m.compose(_p, _q, _s); bolZ.setMatrixAt(k, _m); });
       bolZ.instanceMatrix.needsUpdate = true; vapZM.opacity = 0.75 * vz; acquaZM.opacity = 0.35 * (1 - vz);
