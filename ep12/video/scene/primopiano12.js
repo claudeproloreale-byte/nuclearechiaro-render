@@ -14,7 +14,7 @@ import { potenza, T_LID } from './curve.js';
 import { T_BOOM2 } from './notte.js';
 
 export const TITOLO = [0, 3.9], GAUGE = [[16.2, 19.4], [27.9, 35.9], [41.4, 43.0], [46.2, 50.0], [50.3, 54.7]], BOLLE = [15.0, 19.4];   // v7: «BOLLE» con la freccia in su (sinistra) e «POTENZA» con la lancetta (destra)
-export const CRONO = [9.2, 12.2], CONTA = [28.0, 35.8], ANELLO = [41.9, 42.9], OROLOGIO = [19.9, 27.4], FRECCIA = [81.6, 84.9];
+export const CRONO = [9.2, 12.2], CONTA = [28.0, 35.8], ANELLO = [41.95, 42.9], OROLOGIO = [19.9, 27.4], FRECCIA = [81.6, 84.9];
 const PX = 512;   // pixel per unità del primo piano
 
 // scheda: piano con una texture canvas da ridisegnare
@@ -128,7 +128,7 @@ export function creaPrimoPiano12(I, hud) {
     if (mostra(sR, aR)) { fondo(sR); const P = t < 20 ? lerp(0.3, 0.9, smooth(ramp(t, 16.6, 18.2))) : potenza(t);   // v7: nella B3 la lancetta va verso il rosso
       sR.g.save(); sR.g.translate(sR.W / 2, 165); sR.g.scale(1.45, 1.45); sR.g.restore(); etichetta(sR.g, sR.W / 2, 120, 'POTENZA'); quadrante(sR.g, sR.W / 2, 400, 160, P + (P > 0.98 ? 0.015 * Math.sin(tn * 40) : 0)); sR.tx.needsUpdate = true; }
     // scheda di sinistra: una cosa per volta
-    const aV = pop(t, ...BOLLE, 0.35, 0.3), aW = pop(t, ...CRONO), aK = pop(t, ...CONTA), aA = pop(t, ...ANELLO), aO = pop(t, ...OROLOGIO);
+    const aV = pop(t, ...BOLLE, 0.35, 0.3), aW = pop(t, ...CRONO), aK = pop(t, ...CONTA), aA = pop(t, ...ANELLO, 0.05, 0.1), aO = pop(t, ...OROLOGIO);
     if (tPrec !== null) giroA += (tn - tPrec) * lerp(1.0, 5.0, smooth(ramp(t, 41.9, 42.8))); tPrec = tn;
     if (mostra(sL, Math.max(aV, aW, aK, aA, aO))) { const g = sL.g, cx = sL.W / 2; fondo(sL);
       if (aV > 0) { etichetta(g, cx, 120, 'BOLLE'); frecciaBolle(g, cx, 375, smooth(ramp(t, 15.3, 17.0)), tn); }

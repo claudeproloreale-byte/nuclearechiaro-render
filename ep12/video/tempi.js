@@ -19,9 +19,15 @@ export const EXIT = 85.3, END = 86.8;
 // v9: l'autore ha spostato la frase sulla punta di grafite nella B8: B7 7,5 s, B8 15 s (video 107,3 s).
 //   B6: dalle pompe al reattore un solo movimento 43,0–45,6 · B7: pulsante fino a 57,8, barre che scendono
 //   B8: punta di grafite 63,3–68,5 · potenza che sale e zoom nel canale 69,0–74,9 · coperchio a 76,0
-export const WARP = [[0, 0], [4.8, 4.8], [5.3, 5.3], [11.8, 13.3], [12.3, 13.8], [36.3, 37.8], [37.9, 40.0], [39.6, 43.0], [41.4, 45.6],
-  [42.8, 54.8], [43.1, 55.1], [43.3, 55.3], [46.0, 57.8], [47.7, 63.3], [49.8, 68.5], [50.3, 69.0], [52.4, 72.0], [54.05, 74.9], [54.6, 76.0],
-  [57.8, 78.3], [58.3, 78.8], [86.8, 107.3]];
+// v11: l'autore ha riscritto le battute B1–B6 e diviso la B6 in due (B6 + «effetto domino», nuova B7). Durate in scaletta:
+// B1 5,5 · B2 9 · B3 8,5 · B4 8 · B5 9 · B6 9 · B7 8 (anello vapore → potenza → calore) · le altre come prima. Video 112,8 s.
+//   B1: il titolo si batte alla stessa velocità, poi resta più a lungo · B6: sala 1:23 fino a 45,0, pompe che rallentano
+//   fino a 47,5, verso il reattore fino a 50,1, bolle · B7 (52,3–60,3): anello, lancetta e nocciolo che si arrossa
+//   B8 (pulsante) dal 60,8 · punta di grafite 68,8–74,0 · zoom nel canale 74,5–80,4 · coperchio a 81,5
+export const WARP = [[0, 0], [3.1, 3.1], [4.8, 5.8], [5.3, 6.3], [11.8, 15.3], [12.3, 15.8], [19.3, 24.3], [19.8, 24.8], [27.3, 32.8],
+  [27.8, 33.3], [35.8, 42.3], [36.3, 42.8], [37.9, 45.0], [39.6, 47.5], [41.4, 50.1], [41.95, 52.3],
+  [42.8, 60.3], [43.1, 60.6], [43.3, 60.8], [46.0, 63.3], [47.7, 68.8], [49.8, 74.0], [50.3, 74.5], [52.4, 77.5], [54.05, 80.4], [54.6, 81.5],
+  [57.8, 83.8], [58.3, 84.3], [86.8, 112.8]];
 export const { unwarp, fwarp, rt } = creaWarp(WARP, END);
 
 // mondi: [tempo, mondo, forza del lampo chiaro, durata del lampo]
