@@ -9,6 +9,7 @@ Versione corta e operativa. Identità, piano editoriale, pubblicazione e storia 
 - Apertura calma, un'informazione alla volta; schemi riassuntivi a schermo qualche secondo; zoom lenti, senza scatti.
 
 ## Scritte e sottotitoli
+- **Refusi nei testi dell'autore (voce della scaletta, battute): correggerli sempre**, senza chiedere (scelta dell'autore, 09/12/2026): accenti (È, è, già), parole sbagliate («su espande» → «si espande»), congiunzioni mancanti («prima i generatori» → «prima che i generatori»). Si corregge nella scaletta dell'app e nella versione; nel resoconto si elencano le correzioni fatte. Non si cambiano lo stile né le scelte di parole.
 - Unica scritta nel video: i sottotitoli impressi (eccezioni: targhette "Uranio 235/238", "Plutonio 239" della puntata 4; "Barra di Uranio" della puntata 5, che esce dall'inquadratura con lo zoom e poi svanisce; "Uranio 235" e "Uranio 238" della puntata 6, per circa 2 s all'inizio della B7).
 - Testo effettivamente pronunciato. Punteggiatura normale; a fine riga si tolgono `. , : ;`, le «» sempre; restano `?` `!` e la punteggiatura in mezzo alla riga. Numeri in cifre.
 - Poppins grassetto bianco, contorno `#0c1c4a`, una riga di 22 caratteri al massimo, centro al 79,5% dell'altezza. Mascotte grande e icone non scendono sulla riga.
