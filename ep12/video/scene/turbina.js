@@ -34,7 +34,7 @@ export function creaTurbina(renderer) {
     return r; };
   const genM = std(0x86ad92, { metalness: 0.3, roughness: 0.45 }), giallo = std(0xe8c030, { roughness: 0.5 }), acciaio = std(0xb4bcc6, { metalness: 0.75, roughness: 0.35 });
   // pavimento della sala macchine (piastrelle) e muri con le finestre
-  { const m = mesh(new THREE.PlaneGeometry(90, 60), std(0xffffff, { map: pannelli('#9a978c', 16, [12, 8]), roughness: 0.7 }), scene, V(0, 0, -5)); m.rotation.x = -Math.PI / 2; }
+  { const m = mesh(new THREE.PlaneGeometry(90, 160), std(0xffffff, { map: pannelli('#9a978c', 16, [12, 21]), roughness: 0.7 }), scene, V(0, 0, 45)); m.rotation.x = -Math.PI / 2; }   // v19: pavimento più lungo verso la camera (in basso a sinistra si vedeva il vuoto)
   mesh(new THREE.PlaneGeometry(90, 30), std(0xffffff, { map: pannelli('#b9bab2', 12, [9, 3]), roughness: 0.9 }), scene, V(0, 15, -16));
   const finM = basic(0x1e2836);
   for (let i = 0; i < 14; i++) mesh(new THREE.PlaneGeometry(4.5, 7), finM, scene, V(-38 + i * 6, 14, -15.95));
@@ -55,7 +55,7 @@ export function creaTurbina(renderer) {
   const corpo = (x, len, r, mat) => { const g = new THREE.Group(); g.position.set(x, AY, 0); scene.add(g);
     mesh(new THREE.BoxGeometry(len, 1.4, r * 2.1), mat, g, V(0, -0.7, 0));
     const c = mesh(new THREE.CylinderGeometry(r, r, len, 48, 1, false, 0, Math.PI), mat, g); c.rotation.z = Math.PI / 2; c.rotation.y = Math.PI / 2;
-    [-len / 2, len / 2].forEach(xx => { const f = mesh(new THREE.CylinderGeometry(r + 0.04, r + 0.04, 0.3, 48, 1, false, 0, Math.PI), mat, g, V(xx, 0, 0)); f.rotation.z = Math.PI / 2; f.rotation.y = Math.PI / 2; });   // v18 (nota dell'autore): flange dello stesso colore della cassa, non più cerchi scuri sporgenti
+    // v19 (nota dell'autore): tolte le flange alle estremità delle casse (si sovrapponevano all'albero)
     for (let k = 0; k < 12; k++) mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.25, 8), casScuro, g, V(-len / 2 + 0.3 + k * (len - 0.6) / 11, 0.05, r * 1.02));
     return g; };
   rotore(corpo(-24, 6, 1.8, casM), 6.4, Array.from({ length: 9 }, (_, k) => [-2.4 + k * 0.6, 0.55, 0.85 + k * 0.08]));
