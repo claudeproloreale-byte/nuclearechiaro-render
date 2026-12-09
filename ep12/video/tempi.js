@@ -12,7 +12,13 @@ export const ORDINE = Object.keys(B);
 // paesaggio pulito da EXIT alla fine
 export const EXIT = 85.3, END = 86.8;
 // senza voce la WARP è l'identità; con la voce arriverà da audio/voice_ep12.py
-export const WARP = [[0, 0], [END, END]];
+// v8: l'autore ha allungato le battute B2, B6, B7, B8 (spiegazioni in più): le scene restano sui tempi di scaletta della v7
+// e la WARP [t scaletta v7, t video] le stira. B2 8 s, B6 17 s, B7 11 s, B8 9 s: il video passa da 86,8 a 104,8 s.
+//   B6: 1:23 in sala fino a 40,0 · pompe (rallentano) fino a 43,0 · indietro e verso il reattore fino a 46,5 · bolle e anello fino a 54,8
+//   B7: pulsante fino a 58,0 · barre che scendono, punta di grafite dal 60,0 · B8: zoom nel canale 66,8–71,5, piastra a 72,6
+export const WARP = [[0, 0], [4.8, 4.8], [5.3, 5.3], [11.8, 13.3], [12.3, 13.8], [36.3, 37.8], [37.9, 40.0], [39.6, 43.0], [40.4, 44.5], [41.4, 46.5],
+  [42.8, 54.8], [43.1, 55.1], [43.3, 55.3], [46.0, 58.0], [46.7, 60.0], [49.8, 66.3], [50.3, 66.8], [52.4, 69.2], [54.05, 71.5], [54.6, 72.6],
+  [57.8, 75.8], [58.3, 76.3], [86.8, 104.8]];
 export const { unwarp, fwarp, rt } = creaWarp(WARP, END);
 
 // mondi: [tempo, mondo, forza del lampo chiaro, durata del lampo]

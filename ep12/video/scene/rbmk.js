@@ -255,8 +255,8 @@ export function creaRbmk(renderer) {
     // v6: zoom velocissimo dentro un canale prima del lampo verso gli atomi
     [19.6, [CZ.x - 0.3, 0.08, CZ.z + 0.3, CZ.x, 0.05, CZ.z]],
     [27.6, [14, 16, 48, 0, 1.5, 0.5]], [30.6, [9, 7, 33, 0, 1.2, 1]], [35.9, [7.5, 6, 29, 0, 1.2, 1]],
-    [37.9, [-8.6, -4.6, 19.5, -13.7, -7.0, 6.4]], [39.6, [-9.4, -5.2, 17.2, -13.7, -7.2, 6.4]], [41.2, [-2.9, -2.2, 33.4, -13.7, -7.2, 6.4]],
-    [43.4, [3, 8, 56, 0, -1, 0]],
+    [37.9, [-8.6, -4.6, 19.5, -13.7, -7.0, 6.4]], [39.6, [-9.4, -5.2, 17.2, -13.7, -7.2, 6.4]], [40.4, [-2.9, -2.2, 33.4, -13.7, -7.2, 6.4]],
+    [41.4, [3, 8, 56, 0, -1, 0]], [43.1, [2.5, 6.5, 50, 0, -0.8, 0.3]],
     [46.0, [8, 4, 31, 0, 0, 1]], [49.8, [6.5, 0.5, 26, 0, -1.2, 1]],
     [50.3, [6.5, 0.8, 26, 0, -0.5, 1]], [52.4, ZC],   // v7: un solo movimento, dritto verso il canale [54.05, [ZC[0] + 0.05, ZC[1] + 0.02, ZC[2] + 0.05, ZC[3], ZC[4], ZC[5]]],
     [54.06, [20, 20, 70, 0, 5, 0]], [55.6, [22, 22, 76, 0, 7, 0]],
@@ -284,7 +284,7 @@ export function creaRbmk(renderer) {
     // barre: con l'inserimento d = 0 la punta di grafite sta in mezzo al nocciolo (−2,25 … +2,25) e l'assorbitore sopra
     // accensione delle barre quando vengono nominate: B5 (30,8–35,9) e B7 (45,2–49,9); punta di grafite nella B7 (46,7–49,9)
     const accB = Math.max(smooth(ramp(t, 30.8, 31.4)) * (1 - smooth(ramp(t, 35.6, 36.0))), smooth(ramp(t, 45.2, 45.7)) * (1 - smooth(ramp(t, 49.6, 50.0))) * (1 - 0.5 * smooth(ramp(t, 46.7, 47.2))));
-    const accP = smooth(ramp(t, 46.7, 47.3)) * (1 - smooth(ramp(t, 49.6, 50.0)));
+    const accP = smooth(ramp(t, 47.7, 48.2)) * (1 - smooth(ramp(t, 49.6, 50.0)));
     absM.emissiveIntensity = 1.3 * accB; dispM.emissiveIntensity = 1.6 * accP * (0.85 + 0.15 * Math.sin(tn * 8));
     rodL.forEach((l, k) => {
       const d = INS[gruppo(l)](t), yTip = 2.25 - d * 6.5;   // cima della punta di grafite
@@ -354,7 +354,7 @@ export function creaRbmk(renderer) {
     h2Glow.material.opacity = 0.45 * smooth(ramp(t, 59.5, 61.4)) * (t < 61.6 ? 1 : 0);
     if (tPrec !== null) angP += (tn - tPrec) * 9 * G; tPrec = tn;   // angolo integrato: rallenta senza tornare indietro
     // pompe aperte (trasparenti) nelle due inquadrature delle pompe: B2 (dal 9,4) e B6 (dal 38,2)
-    const tr = Math.max(smooth(ramp(t, 9.4, 10.3)) * (1 - smooth(ramp(t, 11.2, 12.4))), smooth(ramp(t, 38.1, 38.8)) * (1 - smooth(ramp(t, 39.7, 40.8))));   // v5: si chiude piano mentre la camera si allontana
+    const tr = Math.max(smooth(ramp(t, 9.4, 10.3)) * (1 - smooth(ramp(t, 11.2, 12.4))), (t >= 37.9 ? 1 : 0) * (1 - smooth(ramp(t, 39.7, 40.8))));   // v8: nella B6 le pompe sono già aperte quando compaiono   // v5: si chiude piano mentre la camera si allontana
     casM.opacity = casScM.opacity = 1 - 0.8 * tr; motM.opacity = 1 - 0.84 * tr;    // v7: depthWrite sempre attivo (prima si spegneva all'improvviso e qualche pezzo spariva di colpo)
     acquaPM.opacity = 0.2 * tr;
     PUMPS.forEach((p, i) => {

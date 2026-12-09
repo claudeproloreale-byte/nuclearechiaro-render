@@ -19,7 +19,7 @@ export function creaTurbina(renderer) {
   // v4 (nota dell'autore): le casse diventano semitrasparenti (dal 5,8) e si vedono i rotori con le file di pale che girano
   const casM = std(0x9fb2c2, { metalness: 0.35, roughness: 0.45, transparent: true }), casScuro = std(0x7d909f, { metalness: 0.35, roughness: 0.5, transparent: true });
   const lucEm = [];   // luci d'emergenza rosse che si accendono quando va via la corrente
-  const ROTORI = [], paleM = std(0xd8dce2, { metalness: 0.85, roughness: 0.25 }), mozzoM = std(0x8a929c, { metalness: 0.8, roughness: 0.3 });
+  const ROTORI = [], paleM = std(0xd8dce2, { metalness: 0.85, roughness: 0.25, transparent: true, opacity: 0 }), mozzoM = std(0x8a929c, { metalness: 0.8, roughness: 0.3, transparent: true, opacity: 0 });   // v8: i rotori compaiono insieme alla trasparenza delle casse
   // rotore: albero e stadi di pale (InstancedMesh); stadi = [[x, raggio mozzo, raggio punta]]
   const rotore = (g, len, stadi) => { const r = new THREE.Group(); g.add(r); ROTORI.push(r);
     mesh(new THREE.CylinderGeometry(0.32, 0.32, len, 20), mozzoM, r).rotation.z = Math.PI / 2;
@@ -97,7 +97,7 @@ export function creaTurbina(renderer) {
     GIUNTI.forEach(r => { r.rotation.x = ang; });
     const tr = smooth(ramp(t, 5.8, 6.6));
     casM.opacity = 1 - 0.8 * tr; casScuro.opacity = 1 - 0.8 * tr;   // v5: depthWrite sempre attivo e rotori sempre presenti: tutto diventa trasparente insieme, gradualmente
-    ROTORI.forEach(r => { r.rotation.x = ang; });
+    ROTORI.forEach(r => { r.rotation.x = ang; r.visible = tr > 0.01; }); paleM.opacity = mozzoM.opacity = tr; paleM.depthWrite = mozzoM.depthWrite = tr > 0.95;
   }
   return { scene, camera, aggiorna };
 }

@@ -13,8 +13,8 @@ import { THREE, V, clamp01, smooth, ramp, lerp, pop, track, basic, mesh } from '
 import { potenza, T_LID } from './curve.js';
 import { T_BOOM2 } from './notte.js';
 
-export const TITOLO = [0, 3.9], GAUGE = [[16.2, 19.4], [27.9, 35.9], [38.1, 43.0], [46.2, 50.0], [50.3, 54.7]], BOLLE = [15.0, 19.4];   // v7: «BOLLE» con la freccia in su (sinistra) e «POTENZA» con la lancetta (destra)
-export const CRONO = [9.2, 12.2], CONTA = [28.0, 35.8], ANELLO = [38.1, 42.9], OROLOGIO = [19.9, 27.4], FRECCIA = [81.6, 84.9];
+export const TITOLO = [0, 3.9], GAUGE = [[16.2, 19.4], [27.9, 35.9], [41.4, 43.0], [46.2, 50.0], [50.3, 54.7]], BOLLE = [15.0, 19.4];   // v7: «BOLLE» con la freccia in su (sinistra) e «POTENZA» con la lancetta (destra)
+export const CRONO = [9.2, 12.2], CONTA = [28.0, 35.8], ANELLO = [41.9, 42.9], OROLOGIO = [19.9, 27.4], FRECCIA = [81.6, 84.9];
 const PX = 512;   // pixel per unità del primo piano
 
 // scheda: piano con una texture canvas da ridisegnare
@@ -127,7 +127,7 @@ export function creaPrimoPiano12(I, hud) {
       sR.g.save(); sR.g.translate(sR.W / 2, 165); sR.g.scale(1.45, 1.45); sR.g.restore(); etichetta(sR.g, sR.W / 2, 120, 'POTENZA'); quadrante(sR.g, sR.W / 2, 400, 160, P + (P > 0.98 ? 0.015 * Math.sin(tn * 40) : 0)); sR.tx.needsUpdate = true; }
     // scheda di sinistra: una cosa per volta
     const aV = pop(t, ...BOLLE, 0.35, 0.3), aW = pop(t, ...CRONO), aK = pop(t, ...CONTA), aA = pop(t, ...ANELLO), aO = pop(t, ...OROLOGIO);
-    if (tPrec !== null) giroA += (tn - tPrec) * lerp(1.0, 5.0, smooth(ramp(t, 38.4, 42.8))); tPrec = tn;
+    if (tPrec !== null) giroA += (tn - tPrec) * lerp(1.0, 5.0, smooth(ramp(t, 41.9, 42.8))); tPrec = tn;
     if (mostra(sL, Math.max(aV, aW, aK, aA, aO))) { const g = sL.g, cx = sL.W / 2; fondo(sL);
       if (aV > 0) { etichetta(g, cx, 120, 'BOLLE'); frecciaBolle(g, cx, 375, smooth(ramp(t, 15.3, 17.0)), tn); }
       else if (aW > 0) quadranteOrologio(g, cx, 325, 200, smooth(ramp(t, CRONO[0] + 0.3, CRONO[1] - 0.2)), true);
@@ -136,7 +136,7 @@ export function creaPrimoPiano12(I, hud) {
         const x0 = 70, x1 = sL.W - 70, y = 460, X = n => x0 + (x1 - x0) * n / 30;
         g.fillStyle = 'rgba(232,64,58,0.85)'; g.beginPath(); g.roundRect(x0, y - 14, X(15) - x0, 28, 14); g.fill(); g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.roundRect(X(15), y - 14, x1 - X(15), 28, 14); g.fill();
         g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(X(v), y - 22); g.lineTo(X(v) - 16, y - 48); g.lineTo(X(v) + 16, y - 48); g.closePath(); g.fill(); g.fillRect(X(15) - 3, y - 22, 6, 44); }
-      else if (aA > 0) { freccePittura(g, cx, 302, 200, giroA); termometro(g, cx, 294, smooth(ramp(t, 38.6, 42.6))); }
+      else if (aA > 0) { freccePittura(g, cx, 302, 200, giroA); termometro(g, cx, 294, smooth(ramp(t, 42.0, 42.8))); }
       sL.tx.needsUpdate = true; }
     const fa = pop(t, ...FRECCIA, 0.4, 0.4); frec.visible = fa > 0.001; frec.scale.setScalar(Math.max(0.001, fa));
     frec.position.set(0.55 + 0.08 * Math.sin(tn * 5), -1.8, 0.6); frec.rotation.z = Math.PI;   // v6: un po' più in alto

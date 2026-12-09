@@ -71,7 +71,7 @@ export function creaPripyat() {
     CAB.forEach(({ cab, a }) => { const p = new THREE.Vector3(Math.cos(a + ang) * 1.25, Math.sin(a + ang) * 1.25 - 0.18, 0); cab.position.copy(ruota.position).add(p); });
     // autobus in fila che si allontanano
     BUS.forEach((b, i) => { const z = b.z0 - (t - 70.1) * 3.2; b.g.position.set(0.15 + (i % 2) * 0.5, 0, z); b.g.visible = z > -40 && t < 75.0 + i * 0.1; });
-    ALB.forEach(a => { const s = smooth(ramp(t, OGGI[0] + a.d, OGGI[0] + a.d + 1.2)); a.g.visible = s > 0.01; a.g.scale.setScalar(Math.max(0.001, s)); });
+    ALB.forEach(a => { a.g.visible = false; });   // v8 (nota dell'autore): niente alberi
   }
   return { scene, camera, aggiorna };
 }
