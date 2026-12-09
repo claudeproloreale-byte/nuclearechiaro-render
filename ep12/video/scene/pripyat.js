@@ -1,14 +1,14 @@
 // Puntata 12 — PRIPYAT (B11, 70,1–77,6 in tempi di scaletta). Giorno, cielo coperto: un viale di Pripyat con i palazzi
 // sovietici a pannelli (9 e 16 piani, logge, giunti dei pannelli, locali macchine sul tetto), la ruota panoramica gialla
 // del luna park, una colonna di autobus che percorre il viale, svolta a sinistra in fondo e sparisce dietro il palazzo.
-// Dal 75,6 dissolvenza lenta verso oggi: strada vuota, ruota ferma, palazzi più grigi e scuri, finestre spente.
+// Dal 76,1 dissolvenza lenta verso oggi: strada vuota, ruota ferma, palazzi più grigi e scuri, finestre spente.
 // v9 (nota dell'autore sulla v8: «le camionette spariscono nel nulla, troppo poco realistiche; anche i palazzi»):
 // scena rifatta in metri, con ombre morbide, nebbia di distanza e autobus che escono dall'inquadratura dietro i palazzi.
 import { THREE, V, smooth, ramp, lerp, track, setSeed, rnd, std, basic, mesh, gradientBg, addFade } from '/comune/base.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { ambiente } from './materiali.js';
 
-export const OGGI = [75.6, 77.2];
+export const OGGI = [76.1, 77.4];
 
 const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
@@ -157,7 +157,7 @@ export function creaPripyat(renderer) {
     if (s < L1 + LC) { const a = (s - L1) / (RR + 2.5); return { p: V(RC.x + Math.cos(a) * (RR + 2.5), 0, RC.z - Math.sin(a) * (RR + 2.5)), dir: a }; }
     return { p: V(RC.x - (s - L1 - LC), 0, -40 - (RR + 2.5)), dir: Math.PI / 2 };
   };
-  const PERC = t => 150 + (t - 70.1) * 17;   // all'inizio il primo è già alla curva: l'ultimo sparisce prima di «oggi»   // metri percorsi dal primo autobus
+  const PERC = t => 110 + (t - 70.1) * 22;   // v10: partono più indietro (il primo all altezza della ruota); l ultimo sparisce prima di «oggi»   // metri percorsi dal primo autobus
 
   const CAM = track([[70.1, [30, 26, 122, -8, 12, -30]], [77.6, [27, 24, 112, -9, 13, -34]]]);
   const C0 = [new THREE.Color(0x9ba6b4), new THREE.Color(0xdfe3e8)], C1 = [new THREE.Color(0x8e98a4), new THREE.Color(0xcfd3d8)];

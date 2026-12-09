@@ -49,7 +49,9 @@ export function creaRbmk(renderer) {
   // ================= nocciolo di grafite (270°): lato esterno a colonne e facce del taglio con i canali
   const gT = facciaGrafite(R_CORE, 7);
   const grafLato = std(0xffffff, { map: (() => { const t = facciaGrafite(4, 7); t.repeat.set(9, 1); return t; })(), roughness: 0.85 });
-  guscio(0, R_CORE, -Y_CORE, Y_CORE, grafLato, std(0xffffff, { map: gT, roughness: 0.85 }), scene, std(0x2e3034, { roughness: 0.9 }));
+  const grafTaglio = std(0xffffff, { map: gT, roughness: 0.85, emissive: 0xe04018, emissiveMap: gT, emissiveIntensity: 0 });   // v10: si arrossa quando la potenza sale
+  grafLato.emissive.set(0xe04018); grafLato.emissiveMap = grafLato.map; grafLato.emissiveIntensity = 0;
+  guscio(0, R_CORE, -Y_CORE, Y_CORE, grafLato, grafTaglio, scene, std(0x2e3034, { roughness: 0.9 }));
   // ================= piastra inferiore
   const pT = facciaPiastra(7.25, 2);
   guscio(0, 7.25, -6.5, -4.5, acciaio, std(0xffffff, { map: pT, metalness: 0.5, roughness: 0.4 }), scene, acciaio);
@@ -271,9 +273,14 @@ export function creaRbmk(renderer) {
     const Pw = potenza(t), Vd = vuoto(t), G = giri(t), vap = smooth(ramp(t, 51.8, 53.6)), ul0 = t - T_LID;
     fuelM.emissiveIntensity = 0.15 + 0.6 * Pw + 1.2 * ramp(t, 51, 52.5); fuelM.color.copy(FUEL0).lerp(FUEL1, ramp(t, 51.5, 54));
     coreL.intensity = 4 + 18 * Pw + 30 * ramp(t, 51, 53);
-    coreGl.forEach((g, i) => { g.material.opacity = 0.05 + 0.22 * Pw * (0.85 + 0.15 * Math.sin(tn * 4 + i)); });
+    // v10: il nocciolo si arrossa con la potenza (dalla B6 in poi)
+    const caldo = t > 38 ? smooth(Math.min(1, Math.max(0, (Pw - 0.14) / 0.3))) : 0;
+    grafTaglio.emissiveIntensity = grafLato.emissiveIntensity = 1.5 * caldo; coreL.color.setRGB(1, lerp(0.54, 0.3, caldo), lerp(0.23, 0.08, caldo));
+    // v10: bagliori più tenui, e si spengono piano mentre la camera entra nel canale (prima sparivano di colpo)
+    const zf = Math.max(smooth(ramp(t, 50.6, 51.55)) * (t < 54.06 ? 1 : 0), smooth(ramp(t, 19.0, 19.25)) * (t < 19.7 ? 1 : 0));
+    coreGl.forEach((g, i) => { g.material.opacity = (1 - zf) * (0.04 + 0.14 * Pw * (0.85 + 0.15 * Math.sin(tn * 4 + i))); });
     const fondo = smooth(ramp(t, 47.4, 49.6)) * (t < 52 ? 1 : 1 - ramp(t, 52, 54));
-    fondoGl.forEach((g, i) => { g.material.opacity = 0.8 * fondo * (0.85 + 0.15 * Math.sin(tn * 6 + i)); });
+    fondoGl.forEach((g, i) => { g.material.opacity = (1 - zf) * 0.42 * fondo * (0.85 + 0.15 * Math.sin(tn * 6 + i)); });
     tubeM.color.copy(BLU).lerp(BIANCO, vap); tubeM.opacity = 0.4 + 0.3 * vap; tubeM.emissive.set(0x1a4a7a).lerp(new THREE.Color(0x8090a8), vap);
     // bolle
     BUB.forEach((b, i) => {
@@ -285,21 +292,21 @@ export function creaRbmk(renderer) {
     // accensione delle barre quando vengono nominate: B5 (30,8–35,9) e B7 (45,2–49,9); punta di grafite nella B7 (46,7–49,9)
     const accB = Math.max(smooth(ramp(t, 30.8, 31.4)) * (1 - smooth(ramp(t, 35.6, 36.0))), smooth(ramp(t, 45.2, 45.7)) * (1 - smooth(ramp(t, 49.6, 50.0))) * (1 - 0.5 * smooth(ramp(t, 46.7, 47.2))));
     const accP = smooth(ramp(t, 47.7, 48.2)) * (1 - smooth(ramp(t, 49.6, 50.0)));
-    absM.emissiveIntensity = 1.3 * accB; dispM.emissiveIntensity = 1.6 * accP * (0.85 + 0.15 * Math.sin(tn * 8));
+    absM.emissiveIntensity = 1.3 * accB; dispM.emissiveIntensity = 1.1 * accP * (0.85 + 0.15 * Math.sin(tn * 8));
     rodL.forEach((l, k) => {
       const d = INS[gruppo(l)](t), yTip = 2.25 - d * 6.5;   // cima della punta di grafite
       _s.setScalar(1); _p.set(l.x, yTip - 2.25, l.z); _m.compose(_p, _q, _s); dispI.setMatrixAt(k, _m);
       _p.set(l.x, yTip + 0.25 + 3, l.z); _m.compose(_p, _q, _s); absI.setMatrixAt(k, _m);
       const [ga, gb, gc] = rodGl[k], yA = Math.max(-3.4, Math.min(3.4, yTip + 1.6)), yB = Math.max(-3.4, Math.min(3.4, yTip + 4.0));
       ga.position.set(l.x, yA, l.z + 0.1); gb.position.set(l.x, yB, l.z + 0.1); gc.position.set(l.x, Math.max(-3.4, yTip - 2.6), l.z + 0.1);
-      ga.material.opacity = 0.55 * accB * (yTip + 1.6 < 3.5 ? 1 : 0.3); gb.material.opacity = 0.55 * accB * (yTip + 4.0 < 3.5 ? 1 : 0.3); gc.material.opacity = 0.7 * accP;
+      ga.material.opacity = 0.4 * accB * (yTip + 1.6 < 3.5 ? 1 : 0.3); gb.material.opacity = 0.4 * accB * (yTip + 4.0 < 3.5 ? 1 : 0.3); gc.material.opacity = 0.45 * accP;
     });
     dispI.instanceMatrix.needsUpdate = absI.instanceMatrix.needsUpdate = true;
     // ---- zoom sul canale (B8): spengo bagliori e bolle grandi che coprirebbero il primo piano
     canZ.visible = (t > 51.2 && t < 54.06) || (t > 18.9 && t < 19.7);
     const zoom = (t > 51.6 && t < 54.06) || (t > 19.25 && t < 19.7);
     bubs.visible = !zoom; coreGl.forEach(g => { g.visible = !zoom; }); fondoGl.forEach(g => { g.visible = !zoom; });
-    if (zoom) { coreL.intensity = 2; fuelM.emissiveIntensity = 0.3; }
+    if (zf > 0) { coreL.intensity = lerp(coreL.intensity, 2, zf); fuelM.emissiveIntensity = lerp(fuelM.emissiveIntensity, 0.3, zf); }
     if (ul0 > 0) { const k = smooth(ramp(ul0, 0.5, 3)); fuelM.color.copy(FUEL1).lerp(new THREE.Color(0xff8a3a), k); fuelM.emissiveIntensity = lerp(1.6, 0.9, k); coreL.intensity = lerp(40, 18, k); tubeM.color.set(0x8a6a5a); tubeM.opacity = 0.35; }
     monc.visible = ul0 > 0;
     if (canZ.visible) {

@@ -50,8 +50,8 @@ function etichetta(g, cx, cy, txt) { g.font = '700 82px Poppins'; g.textAlign = 
 function frecciaBolle(g, cx, cy, u, tn) {
   for (let b = 0; b < 22; b++) { if (b / 22 > 0.25 + 0.75 * u) continue; const side = b % 2 ? 1 : -1, x = cx + side * (95 + (b * 37 % 60)), y = cy + 150 - ((tn * (70 + b * 3) + b * 41) % 300), r = 8 + (b * 13 % 12);
     g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = 4; g.fillStyle = 'rgba(160,210,255,0.35)'; g.beginPath(); g.arc(x, y, r, 0, 6.29); g.fill(); g.stroke(); }
-  const h = 120 + 70 * u; g.fillStyle = '#4aa8f0'; g.strokeStyle = '#ffffff'; g.lineWidth = 6; g.lineJoin = 'round';
-  g.beginPath(); g.moveTo(cx, cy - h); g.lineTo(cx + 70, cy - h + 75); g.lineTo(cx + 28, cy - h + 75); g.lineTo(cx + 28, cy + 120); g.lineTo(cx - 28, cy + 120); g.lineTo(cx - 28, cy - h + 75); g.lineTo(cx - 70, cy - h + 75); g.closePath(); g.fill(); g.stroke();
+  const h = 40 + 150 * u; g.fillStyle = `rgb(${mix([74, 168, 240], [232, 64, 58], u)})`; g.strokeStyle = '#ffffff'; g.lineWidth = 6; g.lineJoin = 'round';   // v10: corta e azzurra, poi lunga e rossa
+  g.beginPath(); g.moveTo(cx, cy - h); g.lineTo(cx + 70, cy - h + 75); g.lineTo(cx + 28, cy - h + 75); g.lineTo(cx + 28, cy + 150); g.lineTo(cx - 28, cy + 150); g.lineTo(cx - 28, cy - h + 75); g.lineTo(cx - 70, cy - h + 75); g.closePath(); g.fill(); g.stroke();
 }
 // pittogrammi piatti
 function pittRBMK(g, cx, cy, bolle, tn) {
@@ -97,9 +97,9 @@ export function creaPrimoPiano12(I, hud) {
     const cur = Math.floor(t * 2.6) % 2 === 0;
     g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.lineJoin = 'round';
     const riga = (txt, n, size, y, col, conCursore) => { g.font = `700 ${size}px Macchina`; const full = g.measureText(txt).width, x0 = (W - full) / 2, s = txt.slice(0, n);
-      g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 22; g.shadowOffsetY = 6; g.lineWidth = size * 0.12; g.strokeStyle = '#0c1c4a'; g.strokeText(s, x0, y);
+      g.shadowColor = 'rgba(0,0,0,0.7)'; g.shadowBlur = 26; g.shadowOffsetY = 4; g.lineWidth = size * 0.05; g.strokeStyle = 'rgba(12,28,74,0.8)'; g.strokeText(s, x0, y);   // v10: carattere più sobrio (Liberation Mono), contorno sottile
       g.shadowColor = 'transparent'; g.fillStyle = col; g.fillText(s, x0, y);
-      if (conCursore && cur) { const xc = x0 + g.measureText(s).width + 6; g.fillStyle = col; g.fillRect(xc, y - size * 0.72, size * 0.5, size * 0.82); } };
+      if (conCursore && cur) { const xc = x0 + g.measureText(s).width + 6; g.fillStyle = col; g.fillRect(xc, y - size * 0.1, size * 0.5, size * 0.1); } };
     riga(RIGA1, n1, 230, 300, '#ffffff', n2 === 0);
     if (t > 1.15) riga(RIGA2, n2, 96, 470, '#ffd23a', n2 > 0);
     tit.tx.needsUpdate = true; };
@@ -122,6 +122,8 @@ export function creaPrimoPiano12(I, hud) {
     const ta = 1 - smooth(ramp(t, TITOLO[1] - 0.35, TITOLO[1]));
     if (mostra(tit, ta)) { tit.m.scale.setScalar(1); tit.m.position.y = tit.y; disegnaTitolo(t); }
     // scheda di destra: lancetta della potenza dell'RBMK
+    const bolleSx = t < 20;   // v10 (nota dell'autore): nella B3 BOLLE a sinistra e POTENZA a destra; dalla B5 in poi POTENZA a sinistra
+    sR.m.position.x = bolleSx ? 0.9 : -0.9; sL.m.position.x = bolleSx ? -0.9 : 0.9;
     const aR = Math.max(...GAUGE.map(([a, b]) => pop(t, a, b, 0.35, 0.3)));
     if (mostra(sR, aR)) { fondo(sR); const P = t < 20 ? lerp(0.3, 0.9, smooth(ramp(t, 16.6, 18.2))) : potenza(t);   // v7: nella B3 la lancetta va verso il rosso
       sR.g.save(); sR.g.translate(sR.W / 2, 165); sR.g.scale(1.45, 1.45); sR.g.restore(); etichetta(sR.g, sR.W / 2, 120, 'POTENZA'); quadrante(sR.g, sR.W / 2, 400, 160, P + (P > 0.98 ? 0.015 * Math.sin(tn * 40) : 0)); sR.tx.needsUpdate = true; }
