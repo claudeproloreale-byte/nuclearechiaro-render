@@ -1,6 +1,7 @@
 # Puntata 12 — voce dell'autore (p12-voce-mejorada-v2.mp3, 09/12/2026, versione migliorata; 26 frasi a -50 dB con detect12.py).
 # Stesso metodo delle puntate 9–11 (voice_ep11.py): frasi in fila, pause interne come registrate (0,7 s al massimo),
 # 0,85 s fra una battuta e l'altra, livellamento per frase (±3 dB), catena leggera (tono mai ritoccato). Niente labiale (niente mascotte).
+# v14: registrazione completa riesportata dall'autore con la B5 rifatta (p12-voce_B5_rifatta-enhanced-v2.mp3, 29 frasi).
 # Testo: quello registrato (file dei tempi del registratore incollato in chat, creato 2026-12-09T14:21 UTC; B5, B11, B12, B13 modificate).
 # WARP: le scene sono sui tempi di scaletta della v7; la WARP della v11 le portava sul video v11. Qui si costruisce una mappa
 # «tempo del video v11 -> tempo del video con la voce» (inizio e fine di ogni battuta + parole a cui sono agganciati gli eventi)
@@ -13,9 +14,10 @@ TESTO = [
   "Vogliono verificare che, in caso di blackout, la turbina riesca ad alimentare le pompe abbastanza a lungo, prima che i generatori di emergenza entrino in funzione",   # 2 B2
   "Il reattore è un modello sovietico chiamato erre bi emme kappa, e ha un difetto", "a bassa potenza, se l'acqua bolle, la reazione accelera invece di rallentare",   # 3, 4 B3
   "Il test era già stato rimandato", "per dieci ore il reattore era rimasto a metà potenza, e intanto si era accumulato lo xeno, un frammento della fissione che si mangia i neutroni",   # 5, 6 B4
-  "A mezzanotte e mezza la potenza crolla quasi a zero, e con lo xeno non riesce più a risalire", "Per rialzarla tolgono quasi tutte le barre di controllo: ne restano meno di dieci. Il minimo consentito era quindici",   # 7, 8 B5
-  "È l'una e ventitré: il test parte", "Le pompe rallentano", "Ora l'acqua passa più tempo a contatto con le barre di uranio, e bolle troppo velocemente",   # 9, 10, 11 B6
-  "Si innesca un effetto domino inarrestabile: più vapore fa salire la potenza, che genera più calore", "che a sua volta produce ancora più vapore",   # 12, 13 B7
+  "A mezzanotte e mezza la potenza crolla quasi a zero", "e con lo xeno non riesce più a risalire",                                # 7, 8 B5 (rifatta)
+  "Per rialzarla tolgono quasi tutte le barre di controllo: ne restano meno di dieci", "Il minimo consentito era quindici",                 # 9, 10
+  "È l'una e ventitré: il test parte", "Le pompe rallentano", "Ora l'acqua passa più tempo a contatto con le barre di uranio, e bolle troppo velocemente",   # 11, 12, 13 B6
+  "Si innesca un effetto domino inarrestabile", "più vapore fa salire la potenza, che genera più calore", "che a sua volta produce ancora più vapore",   # 14, 15, 16 B7
   "Premono il pulsante di emergenza", "Le barre scendono tutte insieme, ma hanno un difetto che non era stato considerato",   # 14, 15 B8
   "la punta è fatta di grafite, è un moderatore neutronico, che quindi fa accelerare esponenzialmente la reazione",            # 16 B9
   "In un istante la potenza sale di cento volte. L'acqua diventa vapore di colpo e si espande in modo così violento da sollevare il coperchio da mille tonnellate",   # 17 B10
@@ -38,9 +40,9 @@ def t_parola(k, parola, fine=False):   # tempo (nella registrazione) di una paro
     s, e = PH[k]; return s + (e - s) * prima / tot
 
 # battute: (id, finestra nel video v11, frasi)
-BLK = [('b1', 0.3, 5.8, [0, 1]), ('b3', 6.3, 15.3, [2]), ('b4', 15.8, 24.3, [3, 4]), ('b13', 24.8, 32.8, [5, 6]), ('b5', 33.3, 42.3, [7, 8]),
-       ('b6', 42.8, 51.8, [9, 10, 11]), ('mxg63sg22s6hk0', 52.3, 60.3, [12, 13]), ('b7', 60.8, 68.3, [14, 15]), ('b8', 68.8, 74.3, [16]),
-       ('b15', 74.8, 83.8, [17]), ('b9', 84.3, 90.8, [18, 19]), ('b14', 91.3, 95.8, [20]), ('b10', 96.3, 103.3, [21, 22, 23]), ('b12', 103.8, 110.8, [24, 25])]
+BLK = [('b1', 0.3, 5.8, [0, 1]), ('b3', 6.3, 15.3, [2]), ('b4', 15.8, 24.3, [3, 4]), ('b13', 24.8, 32.8, [5, 6]), ('b5', 33.3, 42.3, [7, 8, 9, 10]),
+       ('b6', 42.8, 51.8, [11, 12, 13]), ('mxg63sg22s6hk0', 52.3, 60.3, [14, 15, 16]), ('b7', 60.8, 68.3, [17, 18]), ('b8', 68.8, 74.3, [19]),
+       ('b15', 74.8, 83.8, [20]), ('b9', 84.3, 90.8, [21, 22]), ('b14', 91.3, 95.8, [23]), ('b10', 96.3, 103.3, [24, 25, 26]), ('b12', 103.8, 110.8, [27, 28])]
 INTRA = 0.7; PB = 0.85; INIZIO = 0.3; CODA = 2.3   # dalla fine dell'ultima battuta alla fine del video (freccia, poi paesaggio pulito)
 # pause più lunghe dove l'animazione ne ha bisogno: prima della sala con il pulsante (lampo) e dopo il salto del coperchio
 PAUSA = {'mxg63sg22s6hk0': 1.2, 'b15': 1.8}
@@ -60,14 +62,14 @@ for bid, d, f, idx in BLK:
     if (bid, 'inizio') not in SENZA: ANC.append((d, BAT[bid][0]))
     if (bid, 'fine') not in SENZA: ANC.append((f, BAT[bid][1]))
 ANC += [
-  (45.0, vt(10, PH[10][0]) - 0.15),            # B6: le pompe su «Le pompe rallentano»
-  (47.5, vt(11, PH[11][0])),                   #     verso il reattore su «Ora l'acqua…»
-  (61.8, vt(14, t_parola(14, 'pulsante'))),    # B8: il pulsante premuto (T_PREME) su «pulsante»
-  (63.3, vt(15, PH[15][0]) - 0.1),             #     le barre su «Le barre scendono»
-  (81.5, vt(17, t_parola(17, 'coperchio'))),   # B10: il coperchio salta su «coperchio»
-  (87.55, vt(18, PH[18][1]) - 0.1),            # B11: la seconda esplosione su «esplosione»
-  (102.1, vt(23, PH[23][0]) - 0.1),            # B13: dissolvenza su oggi da «Ad oggi»
-  (107.6, vt(25, PH[25][0]) - 0.5),           # B14: freccia verso «Segui» su «Seguimi»
+  (45.0, vt(12, PH[12][0]) - 0.15),            # B6: le pompe su «Le pompe rallentano»
+  (47.5, vt(13, PH[13][0])),                   #     verso il reattore su «Ora l'acqua…»
+  (61.8, vt(17, t_parola(17, 'pulsante'))),    # B8: il pulsante premuto (T_PREME) su «pulsante»
+  (63.3, vt(18, PH[18][0]) - 0.1),             #     le barre su «Le barre scendono»
+  (81.5, vt(20, t_parola(20, 'coperchio'))),   # B10: il coperchio salta su «coperchio»
+  (87.55, vt(21, PH[21][1]) - 0.1),            # B11: la seconda esplosione su «esplosione»
+  (102.1, vt(26, PH[26][0]) - 0.1),            # B13: dissolvenza su oggi da «Ad oggi»
+  (107.6, vt(28, PH[28][0]) - 0.5),           # B14: freccia verso «Segui» su «Seguimi»
   (110.8, BAT['b12'][1]), (112.8, TOTAL)]
 ANC = sorted(set((round(x, 3), round(y, 3)) for x, y in ANC))
 for p, q in zip(ANC, ANC[1:]): assert q[0] > p[0] and q[1] > p[1], (p, q)
