@@ -26,7 +26,10 @@ def lufs(x):
     return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', o)[-1])
 SOTTO_VOCE = 13.0
 V = np.stack([v, v], 1); LV, LM = lufs(V), lufs(m)
-mg = db(LV - SOTTO_VOCE - LM) * db(-4.0 * env) * db(3.0 * np.clip((t - (TF - 0.6)) / 0.5, 0, 1))
+BT = json.load(open('battute.json'))['video']; P0, P1 = BT['b10'][1], BT['b12'][0]   # v16: pausa prima dell'ultima battuta
+pausa = np.clip((t - P0) / 0.8, 0, 1) * np.clip((P1 - 0.3 - t) / 0.4, 0, 1)   # musica più alta nella pausa
+via = np.clip((P1 - 0.1 - t) / 0.6, 0, 1)                                       # e niente musica nell'ultima frase
+mg = db(LV - SOTTO_VOCE - LM) * db(-4.0 * env) * db(6.0 * pausa) * via
 M = m * mg[:, None]; S = s * db(-3.5)
 print('voce %.1f LUFS, musica %.1f LUFS -> %.1f' % (LV, LM, LV - SOTTO_VOCE))
 sf.write('mix_pre.wav', M + S + V, sr, )

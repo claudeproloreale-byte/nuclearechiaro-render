@@ -43,14 +43,16 @@ def t_parola(k, parola, fine=False):   # tempo (nella registrazione) di una paro
 BLK = [('b1', 0.3, 5.8, [0, 1]), ('b3', 6.3, 15.3, [2]), ('b4', 15.8, 24.3, [3, 4]), ('b13', 24.8, 32.8, [5, 6]), ('b5', 33.3, 42.3, [7, 8, 9, 10]),
        ('b6', 42.8, 51.8, [11, 12, 13]), ('mxg63sg22s6hk0', 52.3, 60.3, [14, 15, 16]), ('b7', 60.8, 68.3, [17, 18]), ('b8', 68.8, 74.3, [19]),
        ('b15', 74.8, 83.8, [20]), ('b9', 84.3, 90.8, [21, 22]), ('b14', 91.3, 95.8, [23]), ('b10', 96.3, 103.3, [24, 25, 26]), ('b12', 103.8, 110.8, [27, 28])]
-INTRA = 0.7; PB = 0.85; INIZIO = 0.3; CODA = 2.3   # dalla fine dell'ultima battuta alla fine del video (freccia, poi paesaggio pulito)
+INTRA = 0.7; PB = 1.1;   # v16: solo in questa puntata pause un po' più lunghe fra le battute (1,1 s invece di 0,85)
+INIZIO = 0.3; CODA = 2.3   # dalla fine dell'ultima battuta alla fine del video (freccia, poi paesaggio pulito)
 # pause più lunghe dove l'animazione ne ha bisogno: prima della sala con il pulsante (lampo) e dopo il salto del coperchio
-PAUSA = {'mxg63sg22s6hk0': 1.2, 'b15': 1.8, 'b10': 3.0}   # v15: prima dell'ultima battuta qualche secondo di sola musica (nota dell'autore)
+PAUSA = {'mxg63sg22s6hk0': 1.4, 'b15': 2.0, 'b10': 4.5}   # v16: 4,5 s di sola musica prima dell'ultima battuta
+PRIMA = {26: 1.3}   # v16: pausa prima di «Ad oggi è anche disabitata»   # v15: prima dell'ultima battuta qualche secondo di sola musica (nota dell'autore)
 starts = [None] * len(PH); BAT = {}
 t = INIZIO
 for bid, _, _, idx in BLK:
     for j, k in enumerate(idx):
-        if j: t += min(PH[k][0] - PH[idx[j - 1]][1], INTRA)
+        if j: t += PRIMA.get(k, min(PH[k][0] - PH[idx[j - 1]][1], INTRA))
         starts[k] = round(t, 3); t += PH[k][1] - PH[k][0]
     BAT[bid] = [round(starts[idx[0]], 3), round(t, 3)]; t += PAUSA.get(bid, PB)
 vt = lambda k, raw: starts[k] + raw - PH[k][0]   # tempo nella registrazione -> tempo nel video

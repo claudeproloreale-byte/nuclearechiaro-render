@@ -22,7 +22,8 @@ def melodia(t0, note, amp=0.35, pan=-0.2):   # note = [(midi, durata in s)]
         if m: put(mus, t, violoncello(m, d * 0.95), amp, pan)
         t += d
 # B1–B3: la notte, la turbina, il reattore
-blocco(0.0, w(19.6), ['Dm', 'Bb', 'Gm', 'A'], 0.42, 1200, 0.3)
+blocco(0.0, w(5.1), ['Dm', 'Bb'], 0.8, 1500, 0.5)   # v16: nella prima battuta la musica si sente di più
+blocco(w(5.1), w(19.6), ['Gm', 'A', 'Dm', 'Bb'], 0.42, 1200, 0.3)
 melodia(w(8.6), [(50, 2.4), (53, 2.4), (52, 2.4), (50, 3.6)], 0.26)
 # B4–B5: lo xeno, le barre tolte
 blocco(w(19.6), w(36.05), ['Dm', 'Gm', 'Bb', 'A'], 0.46, 1400, 0.32)
@@ -46,7 +47,7 @@ melodia(w(70.3), [(62, 1.6), (60, 1.6), (58, 1.6), (57, 3.2)], 0.3, 0.2)
 # B14: il mappamondo, «Seguimi»; accordo finale
 TF = w(85.3)
 blocco(w(77.6), TF, ['Gm', 'A'], 0.4, 1500, 0.3)
-put(mus, TF, archi([50, 53, 57, 62], 1.0, 0.3, 2.2, 1500), 0.5); put(mus, TF, bordone(38, 1.0, 0.2, 2.2), 0.4)
+# v16: niente accordo finale: l'ultima frase è senza musica (mix12.py)
 
 # ---------------- effetti: uno discreto per evento visivo, niente campanelli
 def lampo(t0):   # passaggio fra le scene: soffio grave
@@ -84,9 +85,23 @@ def macchina(t0s, t1s, f0, armoniche, fischio, flusso, amp, att=0.25, rel=0.35):
     x += flusso * bp(noise((v1 - v0) + 0.01)[:n], 250, 2500) * g
     u = tv - v0; x *= np.minimum(1, u / att) * np.minimum(1, (v1 - v0 - u) / rel) * (0.35 + 0.65 * g)
     put(sfx, v0, x, amp)
-macchina(5.1, 8.75, 50, [(1, 0.5), (2, 0.35), (3, 0.2), (6, 0.1)], (14, 0.12), 0.25, 0.3)      # B2: la turbina (3000 giri al minuto), poi rallenta
+macchina(5.1, 8.75, 50, [(1, 0.5), (2, 0.35), (3, 0.2), (6, 0.1)], (14, 0.12), 0.25, 0.14)     # B2 (v16: più bassa): la turbina (3000 giri al minuto), poi rallenta
 macchina(8.6, 12.5, 25, [(1, 0.3), (2, 0.45), (4, 0.25), (8, 0.1)], (12, 0.15), 0.45, 0.26)     #     le pompe aperte, rallentano con lei
 macchina(37.9, 41.0, 25, [(1, 0.3), (2, 0.45), (4, 0.25), (8, 0.1)], (12, 0.15), 0.45, 0.28)    # B6: le pompe che rallentano
+def esplosione_vera(t0, amp=1.0, dur=4.5):   # v16: scoppio a banda larga che si chiude verso i bassi, onda grave, rombo lungo, detriti
+    n = int(dur * SR); u = np.arange(n) / SR; x = rng.standard_normal(n)
+    y = np.zeros(n); seg = int(0.02 * SR)
+    for i in range(0, n, seg):   # filtro passa basso che scende da 4000 a 80 Hz
+        fc = 80 + 3920 * np.exp(-u[i] * 4.5); y[i:i + seg] = sosfilt(butter(2, fc, 'lowpass', fs=SR, output='sos'), x[i:i + seg])
+    scoppio = np.tanh(2.5 * y / (np.abs(y).max() + 1e-9)) * (np.minimum(1, u / 0.004) * np.exp(-u * 1.6))
+    put(sfx, t0, scoppio, 0.9 * amp)
+    ph = 2 * np.pi * np.cumsum(28 + 40 * np.exp(-u * 3)) / SR; put(sfx, t0, np.sin(ph) * np.exp(-u * 1.1), 0.9 * amp)   # onda grave
+    put(sfx, t0 + 0.05, lp(noise(dur), 140) * np.minimum(1, u / 0.3) * np.exp(-u * 0.8), 1.1 * amp)                    # rombo
+    for i in range(22): put(sfx, t0 + 0.5 + i * 0.13 + float(rng.uniform(0, 0.1)), bp(noise(0.1), 300, 2500) * np.exp(-tt(0.1) * 35), 0.07 * amp * (1 - i / 26), pan=float(rng.uniform(-0.7, 0.7)))
+def allarme(t0, t1, amp):   # sirena d'allarme grave a due toni, lontana, che entra piano
+    d = t1 - t0; u = tt(d); f = np.where((u % 1.2) < 0.6, 330.0, 262.0)
+    x = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)); x = lp(lp(x, 900), 1200)
+    put(sfx, t0, x * np.minimum(1, u / 1.2) * np.minimum(1, (d - u) / 0.4), amp, pan=-0.2)
 def esplosione_forte(t0, amp=1.0, dur=4.0):   # colpo, rombo lungo, scoppio, detriti che ricadono
     put(sfx, t0, lp(noise(dur), 90) * np.exp(-tt(dur) * 1.3), 1.0 * amp)
     put(sfx, t0, lp(noise(0.9), 350) * np.exp(-tt(0.9) * 5), 0.7 * amp)
@@ -117,6 +132,7 @@ fruscio(w(41.4), w(50.3) - w(41.4), 300, 2600, 0.016, 1.5, 0.3)                 
 # B7: nel canale, l'effetto domino
 fruscio(w(41.95), w(42.8) - w(41.95), 500, 4000, 0.02, 1.0, 0.3)
 # B8: il pulsante, le barre che scendono
+allarme(w(42.45), w(46.3), 0.05)   # v16: fine dell'effetto domino e sala: allarme (la situazione è grave)
 lampo(w(43.1))
 put(sfx, w(44.35), lp(noise(0.06), 900) * np.exp(-tt(0.06) * 60), 0.14); tonfo(w(44.35), 0.08)                  # il pulsante
 lampo(w(46.0))
@@ -124,10 +140,10 @@ sweep(w(46.3), w(49.8) - w(46.3), 140, 95, 0.02)                                
 # B9–B10: la potenza che va a fondo scala, il vapore, il coperchio
 sweep(w(50.4), w(51.6) - w(50.4), 120, 600, 0.025, shape=0.8)                                                  # potenza x100
 fruscio(w(51.8), w(54.6) - w(51.8), 1500, 7000, 0.02, 0.5, 0.05)                                               # i canali si riempiono di vapore
-esplosione_forte(w(54.6), 1.0, 4.0)                                                                           # il coperchio salta
+esplosione_vera(w(54.6), 1.0, 5.0)                                                                           # il coperchio salta
 for i in range(8): put(sfx, w(54.6) + 0.15 + i * 0.11, lp(noise(0.12), 700) * np.exp(-tt(0.12) * 30), 0.04, pan=float(rng.uniform(-0.6, 0.6)))   # detriti
 # B11–B12: l'idrogeno, la seconda esplosione, la grafite che brucia
-lampo(w(61.5)); esplosione_forte(w(61.55), 0.9, 3.5)
+lampo(w(61.5)); esplosione_vera(w(61.55), 0.95, 4.5)   # v16: «sembra un palloncino»: ora scoppio vero
 fruscio(w(65.3), w(69.8) - w(65.3), 200, 1400, 0.012, 1.0, 1.0)                                                # la grafite che brucia
 # B13: Pripyat, gli autobus, oggi
 lampo(w(70.1))

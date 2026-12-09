@@ -76,7 +76,7 @@ export function creaTurbina(renderer) {
     const rot = new THREE.Group(); g.add(rot);
     [-0.45, 0.45].forEach(dx => { const d = mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.3, 32), std(0xc8ccd0, { metalness: 0.7, roughness: 0.3 }), rot, V(dx, 0, 0)); d.rotation.z = Math.PI / 2;
       for (let b = 0; b < 10; b++) { const a = b / 10 * Math.PI * 2; mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.5, 8), std(0x3a3f45, { metalness: 0.6 }), rot, V(dx, Math.cos(a) * 0.75, Math.sin(a) * 0.75)).rotation.z = Math.PI / 2; } });
-    const prot = mesh(new THREE.CylinderGeometry(1.25, 1.25, 2.2, 32, 1, true, Math.PI * 0.85, Math.PI * 1.3), giallo, g); prot.rotation.z = Math.PI / 2; prot.material.side = THREE.DoubleSide;
+    // v16 (nota dell'autore: «qualcosa non va con il tubo giallo»): tolta la protezione gialla aperta dei giunti
     GIUNTI.push(rot);
   });
   // tubi del vapore: dall'alta pressione ai quattro corpi di bassa (archi sopra), ringhiere
