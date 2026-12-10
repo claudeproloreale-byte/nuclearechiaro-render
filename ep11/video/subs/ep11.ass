@@ -1,0 +1,94 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Poppins,112,&H00FFFFFF,&H00FFFFFF,&H004A1C0C,&H804A1C0C,-1,0,0,0,100,100,0,0,1,9,3,5,40,40,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.83,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Questa lampadina
+Dialogue: 0,0:00:00.83,0:00:01.55,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}si accende grazie
+Dialogue: 0,0:00:01.55,0:00:02.71,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}alle scorie nucleari!
+Dialogue: 0,0:00:03.01,0:00:04.22,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}E non sto scherzando
+Dialogue: 0,0:00:04.50,0:00:05.41,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}in Francia il 10%
+Dialogue: 0,0:00:05.41,0:00:06.26,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}dell'elettricità
+Dialogue: 0,0:00:06.26,0:00:07.08,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}nucleare arriva
+Dialogue: 0,0:00:07.08,0:00:08.51,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}da materiale riciclato
+Dialogue: 0,0:00:09.40,0:00:11.25,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Una pastiglia usata
+Dialogue: 0,0:00:11.25,0:00:13.10,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}è ancora 95% uranio
+Dialogue: 0,0:00:13.10,0:00:14.74,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}e 1% plutonio
+Dialogue: 0,0:00:14.81,0:00:15.57,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}I frammenti
+Dialogue: 0,0:00:15.57,0:00:16.33,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}radioattivi
+Dialogue: 0,0:00:16.33,0:00:17.61,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}sono solo il 4%
+Dialogue: 0,0:00:18.16,0:00:18.84,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}In Francia
+Dialogue: 0,0:00:18.84,0:00:19.81,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}a La Hague
+Dialogue: 0,0:00:19.87,0:00:20.46,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}la tagliano
+Dialogue: 0,0:00:20.46,0:00:21.08,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}la sciolgono
+Dialogue: 0,0:00:21.08,0:00:21.63,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}nell'acido
+Dialogue: 0,0:00:21.63,0:00:22.17,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}e separano
+Dialogue: 0,0:00:22.17,0:00:23.10,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}le tre parti
+Dialogue: 0,0:00:23.65,0:00:24.65,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Uranio e plutonio
+Dialogue: 0,0:00:24.65,0:00:25.24,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}diventano
+Dialogue: 0,0:00:25.24,0:00:26.29,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}combustibile nuovo
+Dialogue: 0,0:00:26.29,0:00:27.04,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}il MOX
+Dialogue: 0,0:00:27.44,0:00:28.30,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}in questo modo
+Dialogue: 0,0:00:28.30,0:00:29.35,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}si recupera il 96%
+Dialogue: 0,0:00:29.35,0:00:30.41,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}degli scarti
+Dialogue: 0,0:00:30.96,0:00:32.10,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Restano i frammenti
+Dialogue: 0,0:00:32.10,0:00:33.35,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}subiscono un processo
+Dialogue: 0,0:00:33.35,0:00:34.18,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}che si chiama
+Dialogue: 0,0:00:34.18,0:00:35.07,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}vitrificazione
+Dialogue: 0,0:00:35.07,0:00:36.21,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ovvero vengono fusi
+Dialogue: 0,0:00:36.21,0:00:37.51,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}nel vetro e poi chiusi
+Dialogue: 0,0:00:37.51,0:00:38.40,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}in un cilindro
+Dialogue: 0,0:00:38.40,0:00:39.32,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}d'acciaio
+Dialogue: 0,0:00:39.87,0:00:40.67,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Senza plutonio
+Dialogue: 0,0:00:40.67,0:00:41.47,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}il vetro torna
+Dialogue: 0,0:00:41.47,0:00:42.03,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}a livelli
+Dialogue: 0,0:00:42.03,0:00:42.93,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}di radioattività
+Dialogue: 0,0:00:42.93,0:00:43.45,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}naturale
+Dialogue: 0,0:00:43.45,0:00:44.64,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}dopo 10.000 anni
+Dialogue: 0,0:00:45.19,0:00:46.32,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Dopo qualche decennio
+Dialogue: 0,0:00:46.32,0:00:47.08,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}a raffreddare
+Dialogue: 0,0:00:47.08,0:00:48.12,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}le scorie finiscono
+Dialogue: 0,0:00:48.12,0:00:49.08,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}sotto terra
+Dialogue: 0,0:00:49.15,0:00:49.72,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}In Finlandia
+Dialogue: 0,0:00:49.72,0:00:50.40,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ha appena avuto
+Dialogue: 0,0:00:50.40,0:00:51.01,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}il via libera
+Dialogue: 0,0:00:51.01,0:00:51.77,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}il primo deposito
+Dialogue: 0,0:00:51.77,0:00:52.49,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}al mondo
+Dialogue: 0,0:00:53.04,0:00:54.14,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ad oltre 400 metri
+Dialogue: 0,0:00:54.14,0:00:54.97,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}di profondità
+Dialogue: 0,0:00:54.97,0:00:56.23,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}in una roccia stabile
+Dialogue: 0,0:00:56.23,0:00:56.80,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}da quasi
+Dialogue: 0,0:00:56.80,0:00:58.20,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}2 miliardi di anni
+Dialogue: 0,0:00:58.75,0:00:59.37,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}E quelle italiane
+Dialogue: 0,0:00:59.37,0:01:00.42,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}che fine hanno fatto?
+Dialogue: 0,0:01:00.78,0:01:01.50,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Le abbiamo già
+Dialogue: 0,0:01:01.50,0:01:02.43,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}mandate a riciclare
+Dialogue: 0,0:01:02.43,0:01:02.98,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}in Francia
+Dialogue: 0,0:01:02.98,0:01:04.09,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}e in Inghilterra
+Dialogue: 0,0:01:04.64,0:01:05.33,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ma il deposito
+Dialogue: 0,0:01:05.33,0:01:06.27,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}nazionale noi ancora
+Dialogue: 0,0:01:06.27,0:01:07.34,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}non ce l'abbiamo
+Dialogue: 0,0:01:08.67,0:01:09.30,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Una domanda
+Dialogue: 0,0:01:09.30,0:01:09.88,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}per te ora
+Dialogue: 0,0:01:09.88,0:01:11.01,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Se tutta l'elettricità
+Dialogue: 0,0:01:11.01,0:01:11.77,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}della tua vita
+Dialogue: 0,0:01:11.77,0:01:12.63,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}fosse fatta solo
+Dialogue: 0,0:01:12.63,0:01:13.30,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}col nucleare
+Dialogue: 0,0:01:13.30,0:01:13.98,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}quanto vetro
+Dialogue: 0,0:01:13.98,0:01:14.61,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}resterebbe?
+Dialogue: 0,0:01:14.61,0:01:15.28,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Un bicchiere
+Dialogue: 0,0:01:15.28,0:01:15.87,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}un secchio
+Dialogue: 0,0:01:15.87,0:01:16.84,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}o una vasca?
+Dialogue: 0,0:01:17.43,0:01:18.21,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Rispondi
+Dialogue: 0,0:01:18.21,0:01:19.64,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}nei commenti!
+Dialogue: 0,0:01:19.83,0:01:20.16,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}E seguimi
+Dialogue: 0,0:01:20.16,0:01:20.74,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}nel prossimo video
+Dialogue: 0,0:01:20.74,0:01:21.71,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}parliamo di Chernobyl
