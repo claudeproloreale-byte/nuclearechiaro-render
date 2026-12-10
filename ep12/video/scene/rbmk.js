@@ -62,14 +62,24 @@ export function creaRbmk(renderer) {
   guscio(0, 8.5, 4.5, 7.5, acciaio, std(0xffffff, { map: facciaPiastra(8.5, 3), metalness: 0.5, roughness: 0.4 }), elenaIn, acciaio);
   // pezzi della piastra (v5): sei settori da 45° con la faccia d'acciaio; partono dalla posa della piastra al momento della rottura
   const T_ROTTA = 0, PEZZI = [];   // v6 (nota dell'autore): si spacca subito, nel momento dell'esplosione
-  for (let k = 0; k < 6; k++) {
-    const a0 = TH0 + k * THL / 6, am = a0 + THL / 12, g = new THREE.CylinderGeometry(8.5, 8.5, 3, 10, 1, false, a0, THL / 6); g.translate(0, 6.0, 0);
-    const m = mesh(g, acciaio, scene); m.material.side = DS; m.visible = false;
-    PEZZI.push({ m, am, p0: new THREE.Vector3(), v: new THREE.Vector3(), w: V((hash(k * 3.1) - 0.5) * 3, (hash(k * 4.7) - 0.5) * 3, (hash(k * 6.3) - 0.5) * 3) });
-  }
+  // v7 (14:21, nota dell'autore: prima esplosione poco realistica): spicchi pieni (estrusi, con le facce del taglio) di
+  // ampiezza diversa e bordo esterno frastagliato, invece di gusci aperti che sembravano lastre sottili e trasparenti
+  const tagliM = std(0x5a6068, { metalness: 0.6, roughness: 0.6 });
+  { const NP = 8, pesi = Array.from({ length: NP }, (_, k) => 0.6 + hash(k * 7.7)), tot = pesi.reduce((a, b) => a + b, 0); let a0 = TH0;
+    for (let k = 0; k < NP; k++) {
+      const span = THL * pesi[k] / tot, am = a0 + span / 2, sh = new THREE.Shape(), ri = 0.6 + hash(k * 2.3) * 1.4;
+      const pt = (r, a) => [r * Math.sin(a), -r * Math.cos(a)];
+      sh.moveTo(...pt(ri, a0));
+      for (let j = 0; j <= 10; j++) { const a = a0 + span * j / 10, r = 8.5 - (j && j < 10 ? hash(k * 13 + j) * 0.7 : 0); sh.lineTo(...pt(r, a)); }
+      sh.lineTo(...pt(ri, a0 + span));
+      const g = new THREE.ExtrudeGeometry(sh, { depth: 3, bevelEnabled: false }); g.rotateX(-Math.PI / 2); g.translate(0, 4.5, 0);
+      const m = mesh(g, [acciaio, tagliM], scene); m.visible = false;
+      PEZZI.push({ m, am, p0: new THREE.Vector3(), v: new THREE.Vector3(), w: V((hash(k * 3.1) - 0.5) * 2.4, (hash(k * 4.7) - 0.5) * 1.6, (hash(k * 6.3) - 0.5) * 2.4) });
+      a0 += span;
+    } }
   const preparaPezzi = () => { // posa della piastra alla rottura: posizione del gruppo; velocità verso l'esterno del settore
     const su = easeOut(ramp(T_ROTTA, 0, 1.0), 2.2), pos = V(-2.2 * su, 15 * su, -1.2 * su), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.35 * su, 0.25 * su, 1.05 * su));
-    PEZZI.forEach((p, k) => { p.p0.copy(pos); const d = V(Math.sin(p.am), 0.35, Math.cos(p.am)).applyQuaternion(q).normalize(); p.v.copy(d).multiplyScalar(16 + 8 * hash(k * 9.9)); p.v.y += 14 + 6 * hash(k * 2.2); }); };
+    PEZZI.forEach((p, k) => { p.p0.copy(pos); const d = V(Math.sin(p.am), 0.35, Math.cos(p.am)).applyQuaternion(q).normalize(); p.v.copy(d).multiplyScalar(5 + 5 * hash(k * 9.9)); p.v.y += 10 + 7 * hash(k * 2.2); }); };   // v7: più lenti, si vedono volare
   preparaPezzi();
   // monconi dei canali strappati che restano attaccati alla piastra (si vedono solo dopo il salto, come nelle foto)
   const moncM = std(0x9aa3ad, { metalness: 0.7, roughness: 0.35 });
@@ -86,9 +96,9 @@ export function creaRbmk(renderer) {
   const LAT = [];
   for (let i = -24; i <= 24; i++) for (let j = -24; j <= 24; j++) { const x = i * P, z = j * P; if (Math.hypot(x, z) < R_CORE - 0.05) LAT.push({ x, z, ctrl: ((i % 3) + 3) % 3 === 0 && ((j % 3) + 3) % 3 === 0 }); }
   const capsOk = LAT.filter(l => !inSpicchio(l.x, l.z));
-  const caps = new THREE.InstancedMesh(capGeo, std(0xffffff, { metalness: 0.6, roughness: 0.35 }), capsOk.length); scene.add(caps); caps.frustumCulled = false;
+  const caps = new THREE.InstancedMesh(capGeo, std(0xffffff, { metalness: 0.4, roughness: 0.6 }), capsOk.length);   // v7: meno riflessi (in volo sembravano brillantini) scene.add(caps); caps.frustumCulled = false;
   // nell'esplosione i tappi volano via ognuno per conto suo
-  const CAPV = capsOk.map((l, k) => ({ v: V(l.x * (0.4 + hash(k * 2.1)) + (hash(k * 5.3) - 0.5) * 4, 8 + hash(k * 7.7) * 16, l.z * (0.4 + hash(k * 3.9)) + (hash(k * 9.1) - 0.5) * 4), w: V(hash(k) * 12, hash(k * 1.3) * 12, hash(k * 1.9) * 12), dt: hash(k * 4.4) * 0.15 }));
+  const CAPV = capsOk.map((l, k) => ({ v: V(l.x * (0.4 + hash(k * 2.1)) + (hash(k * 5.3) - 0.5) * 4, 5 + hash(k * 7.7) * 10, l.z * (0.4 + hash(k * 3.9)) + (hash(k * 9.1) - 0.5) * 4), w: V(hash(k) * 12, hash(k * 1.3) * 12, hash(k * 1.9) * 12), dt: hash(k * 4.4) * 0.15 }));
   { const m = new THREE.Matrix4(), c = new THREE.Color(); capsOk.forEach((l, k) => { m.makeTranslation(l.x, pavY + 0.04, l.z); caps.setMatrixAt(k, m); const v = 0.72 + 0.12 * hash(k * 1.7);
       if (l.ctrl) c.setRGB(0.95, 0.78, 0.25); else c.setRGB(v, v * 1.01, v * 1.04); caps.setColorAt(k, c); }); }
   // pavimento della sala solo sopra il pozzo (v3: così dall'alto si vedono separatori e tubi), senza lo spicchio
@@ -242,10 +252,20 @@ export function creaRbmk(renderer) {
   for (let k = 0; k < 110; k++) { const tipo = k % 3, m = mesh(tipo === 0 ? debTubo : tipo === 1 ? debGraf : debCls, tipo === 0 ? tubiM : tipo === 1 ? grafDM : clsDM, scene); m.visible = false;
     const a = rnd() * Math.PI * 2, r = rnd() * 5, sp = 2 + rnd() * 8;
     DEB.push({ m, p: V(Math.cos(a) * r, tipo === 1 ? 3.5 : 8.5, Math.sin(a) * r), v: V(Math.cos(a) * sp, 10 + rnd() * 22, Math.sin(a) * sp), w: V(rnd() * 9, rnd() * 9, rnd() * 9), dt: rnd() * 0.25 }); }
-  const BLAST = Array.from({ length: 60 }, (_, k) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex, color: k % 3 ? 0xf2f4f6 : 0x9a948c, transparent: true, opacity: 0, depthWrite: false })); scene.add(sp);
-    const a = hash(k * 1.1) * Math.PI * 2, e = 0.25 + hash(k * 2.2) * 1.1; return { sp, d: V(Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e)), v: 6 + hash(k * 3.3) * 14, dt: hash(k * 4.4) * 0.3, s0: 2 + hash(k * 5.5) * 3 }; });
+  // v7: nuvola con texture a sbuffi (non più nebbia uniforme): vapore grigio chiaro al centro, polvere bruna ai bordi,
+  // più verso l'alto che di lato; lampo più breve e arancione, scintille di grafite incandescente
+  const sbuffoTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+    for (let k = 0; k < 9; k++) { const x = 36 + hash(k * 3.1) * 56, y = 36 + hash(k * 5.3) * 56, r = 20 + hash(k * 7.7) * 30, gr = g.createRadialGradient(x, y, 0, x, y, r);
+      gr.addColorStop(0, 'rgba(255,255,255,0.6)'); gr.addColorStop(0.6, 'rgba(255,255,255,0.25)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); }
+    return new THREE.CanvasTexture(c); })();
+  const BLAST = Array.from({ length: 46 }, (_, k) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: sbuffoTex, color: k % 3 ? 0xc9ccce : 0x7c7266, transparent: true, opacity: 0, depthWrite: false, rotation: hash(k * 8.1) * 6.28 })); scene.add(sp);
+    const a = hash(k * 1.1) * Math.PI * 2, e = 0.7 + hash(k * 2.2) * 0.8; return { sp, d: V(Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e)), v: 5 + hash(k * 3.3) * 10, dt: hash(k * 4.4) * 0.3, s0: 1.5 + hash(k * 5.5) * 2.5 }; });
+  const NSC = 300, scPos = new Float32Array(NSC * 3), scCol = new Float32Array(NSC * 3), scG = new THREE.BufferGeometry();
+  scG.setAttribute('position', new THREE.BufferAttribute(scPos, 3)); scG.setAttribute('color', new THREE.BufferAttribute(scCol, 3));
+  const scint = new THREE.Points(scG, new THREE.PointsMaterial({ size: 0.16, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); scint.frustumCulled = false; scene.add(scint);
+  const SCI = Array.from({ length: NSC }, (_, i) => { const a = hash(i * 1.7) * Math.PI * 2, sp = 1 + hash(i * 2.9) * 7; return { v: V(Math.cos(a) * sp, 8 + hash(i * 4.3) * 16, Math.sin(a) * sp), dt: hash(i * 6.1) * 0.4, life: 0.7 + hash(i * 8.3) * 1.6, x: Math.cos(a) * hash(i * 9.7) * 5, z: Math.sin(a) * hash(i * 9.7) * 5 }; });
   const POLV = Array.from({ length: 24 }, (_, k) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex, color: 0x8a847a, transparent: true, opacity: 0, depthWrite: false })); scene.add(sp); return { sp, a: k / 24 * Math.PI * 2, r: 7 + hash(k) * 4 }; });
-  const lampoNoc = glow(0xfff2d0, scene, 30); lampoNoc.position.set(0, 6, 2);
+  const lampoNoc = glow(0xffc880, scene, 30); lampoNoc.position.set(0, 6, 2);
   // ================= camera (scaletta)
   // v3: inquadrature del reattore più larghe (si vede che è il reattore e come è collegato a separatori e pompe);
   // pompe aperte nella B2 e nella B6; nella B8 zoom su un canale, poi stacco sull'inquadratura larga per l'esplosione
@@ -356,10 +376,15 @@ export function creaRbmk(renderer) {
       const y = d.p.y + d.v.y * u - 4.9 * u * u; d.m.position.set(d.p.x + d.v.x * u, Math.max(-11.5, y), d.p.z + d.v.z * u); d.m.rotation.set(d.w.x * u, d.w.y * u, d.w.z * u); });
     BLAST.forEach(b => { const u = ul - b.dt; b.sp.visible = u > 0; if (!u || u <= 0) return;
       const k = 1 - Math.exp(-u * 1.6); b.sp.position.set(b.d.x * b.v * k * 0.8, 6 + b.d.y * b.v * k * 1.2 + u * 1.5, b.d.z * b.v * k * 0.8);
-      b.sp.scale.setScalar(b.s0 + 9 * k); b.sp.material.opacity = 0.75 * Math.min(1, u * 8) * Math.max(0, 1 - u / 6); });
+      b.sp.scale.setScalar(b.s0 + 7 * k); b.sp.material.opacity = 0.62 * Math.min(1, u * 8) * Math.max(0, 1 - u / 5); });
+    for (let i = 0; i < NSC; i++) { const c = SCI[i], u = ul - c.dt, on = u > 0 && u < c.life;
+      if (!on) { scPos[i * 3 + 1] = -100; continue; }
+      scPos[i * 3] = c.x + c.v.x * u; scPos[i * 3 + 1] = 7 + c.v.y * u - 4.9 * u * u; scPos[i * 3 + 2] = c.z + c.v.z * u;
+      const f = 1 - u / c.life; scCol[i * 3] = f; scCol[i * 3 + 1] = (0.4 + 0.4 * f) * f; scCol[i * 3 + 2] = 0.1 * f * f; }
+    scG.attributes.position.needsUpdate = true; scG.attributes.color.needsUpdate = true;
     POLV.forEach(p => { const u = ul - 2.25; p.sp.visible = u > 0; if (u <= 0) return; const k = 1 - Math.exp(-u * 1.2);
       p.sp.position.set(Math.cos(p.a) * p.r * (0.7 + 0.5 * k), 8 + 3 * k, Math.sin(p.a) * p.r * (0.7 + 0.5 * k)); p.sp.scale.setScalar(4 + 6 * k); p.sp.material.opacity = 0.6 * Math.min(1, u * 5) * Math.max(0, 1 - u / 4); });
-    lampoNoc.material.opacity = ul > 0 ? 0.7 * Math.exp(-ul * 3.0) : 0; lampoNoc.scale.setScalar(30 + 20 * Math.max(0, ul));
+    lampoNoc.material.opacity = ul > 0 ? 0.6 * Math.exp(-ul * 6.0) : 0; lampoNoc.scale.setScalar(22 + 16 * Math.max(0, ul));   // v7: più breve
     { const g = smooth(ramp(ul, 0.3, 1.4)); gru.rotation.z = -0.22 * g; gru.position.y = pavY - 3.5 * g; }
     PUFF.forEach(f => {
       const age = (tn * 0.3 + f.ph) % 1, on = t > T_LID + 1.5 ? smooth(ramp(t, T_LID + 1.5, T_LID + 2.5)) : 0;
