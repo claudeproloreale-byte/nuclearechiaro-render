@@ -52,7 +52,7 @@ export function creaNotte() {
   const winOn = basic(0xffcf6a), winOff = basic(0x26303a);
   for (let i = 0; i < 70; i++) { const x = -38 + i * 0.68; mesh(new THREE.PlaneGeometry(0.42, 0.35), hash(i * 3.3) < 0.7 ? winOn : winOff, scene, V(x, 2.3, 10.02)); }
   for (let i = 0; i < 60; i++) { const x = -38 + i * 0.78; [3.6, 4.3].forEach((y, r) => mesh(new THREE.PlaneGeometry(0.3, 0.25), hash(i * 7.1 + r) < 0.55 ? winOn : winOff, scene, V(x, y, 5.02))); }
-  [[-8.2, -1.6], [1.6, 7.6]].forEach(([a, b], k) => { for (let r = 0; r < 3; r++) for (let c = 0; c < 6; c++) mesh(new THREE.PlaneGeometry(0.28, 0.2), hash(k * 91 + r * 7 + c) < 0.4 ? winOn : winOff, scene, V(a + 0.6 + c * (b - a - 1.2) / 5, 5.3 + r * 0.4, 2.62)); });
+  [[-8.2, -1.6], [1.6, 7.6]].forEach(([a, b], k) => { for (let r = 0; r < 3; r++) for (let c = 0; c < 6; c++) mesh(new THREE.PlaneGeometry(0.28, 0.2), hash(k * 91 + r * 7 + c) < 0.4 ? winOn : winOff, scene, V(a + 0.6 + c * (b - a - 1.2) / 5, 4.9 + r * 0.4, 2.62)); });   // v5: file più in basso, l'ultima non tocca più il tetto (reattore 4 alto 6,2)
   // ================= camino VT-2 sul blocco ausiliario: canna a strisce e traliccio
   const cim = new THREE.Group(); cim.position.set(0, 4.6, -0.7); scene.add(cim);
   const rossoM = std(0xc8362a, { roughness: 0.6 }), biancoM = std(0xe8e6e0, { roughness: 0.6 });
