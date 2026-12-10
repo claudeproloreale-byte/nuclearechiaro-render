@@ -46,7 +46,7 @@ BLK = [('b1', 0.3, 5.8, [0, 1]), ('b3', 6.3, 15.3, [2]), ('b4', 15.8, 24.3, [3, 
 INTRA = 0.7; PB = 1.1;   # v16: solo in questa puntata pause un po' più lunghe fra le battute (1,1 s invece di 0,85)
 INIZIO = 0.3; CODA = 2.3   # dalla fine dell'ultima battuta alla fine del video (freccia, poi paesaggio pulito)
 # pause più lunghe dove l'animazione ne ha bisogno: prima della sala con il pulsante (lampo) e dopo il salto del coperchio
-PAUSA = {'mxg63sg22s6hk0': 1.4, 'b15': 2.0, 'b10': 6.0}   # v17: pausa finale più lunga: 2,5 s di musica piena, poi sfuma   # v16: 4,5 s di sola musica prima dell'ultima battuta
+PAUSA = {'mxg63sg22s6hk0': 1.4, 'b15': 2.0, 'b10': 3.0}   # v19 (10/12, nota dell'autore): pausa dimezzata, sembrava che il video fosse finito   # v17: pausa finale più lunga: 2,5 s di musica piena, poi sfuma   # v16: 4,5 s di sola musica prima dell'ultima battuta
 PRIMA = {26: 2.0}   # v18: ancora un po' più lunga   # v16: pausa prima di «Ad oggi è anche disabitata»   # v15: prima dell'ultima battuta qualche secondo di sola musica (nota dell'autore)
 starts = [None] * len(PH); BAT = {}
 t = INIZIO
