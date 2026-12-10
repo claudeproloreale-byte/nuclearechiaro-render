@@ -9,6 +9,7 @@ Versione corta e operativa. Identità, piano editoriale, pubblicazione e storia 
 - Apertura calma, un'informazione alla volta; schemi riassuntivi a schermo qualche secondo; zoom lenti, senza scatti.
 
 ## Scritte e sottotitoli
+- **Refusi nei testi dell'autore (voce della scaletta, battute): correggerli sempre**, senza chiedere (scelta dell'autore, 09/12/2026): accenti (È, è, già), parole sbagliate («su espande» → «si espande»), congiunzioni mancanti («prima i generatori» → «prima che i generatori»). Si corregge nella scaletta dell'app e nella versione; nel resoconto si elencano le correzioni fatte. Non si cambiano lo stile né le scelte di parole.
 - Unica scritta nel video: i sottotitoli impressi (eccezioni: targhette "Uranio 235/238", "Plutonio 239" della puntata 4; "Barra di Uranio" della puntata 5, che esce dall'inquadratura con lo zoom e poi svanisce; "Uranio 235" e "Uranio 238" della puntata 6, per circa 2 s all'inizio della B7).
 - Testo effettivamente pronunciato. Punteggiatura normale; a fine riga si tolgono `. , : ;`, le «» sempre; restano `?` `!` e la punteggiatura in mezzo alla riga. Numeri in cifre.
 - Poppins grassetto bianco, contorno `#0c1c4a`, una riga di 22 caratteri al massimo, centro al 79,5% dell'altezza. Mascotte grande e icone non scendono sulla riga.
@@ -47,6 +48,7 @@ Versione corta e operativa. Identità, piano editoriale, pubblicazione e storia 
 - Niente riverbero né code d'ambiente sulla voce (richiesta dell'autore del 27/11/2026, puntata 7). Se una pausa suona vuota si interviene sulla musica, non sulla voce.
 - Sorgente della voce: il file originale dell'autore (MP3 o WAV) quando c'è, non la conversione WebM dell'app.
 - Musica kalimba originale, 100 bpm, do maggiore. **Dalla puntata 9 quasi impercettibile:** in `mix_N.py` `MUSICA = -16.0` dB sopra i livelli base (prima 0); `SENZA_MUSICA = False` (provata anche senza, l'autore preferisce un filo di musica). Un effetto discreto per evento visivo.
+- Eccezione: nella **puntata 12 (Chernobyl)** musica grave e più presente (archi scuri, 13 dB sotto la voce), scelta dell'autore del 09/12/2026 **solo per quella puntata** perché parla di un disastro. Niente campanelli negli effetti di quella puntata. Sempre solo in quella puntata: pause di 1,1 s fra le battute invece di 0,85.
 - Mix finale **−16 LUFS** (dalla puntata 9, scelta dell'autore: un po' più basso delle puntate 5–8, che erano a −14,5), picco circa −5 dBFS dopo il limiter (`G = db(-16.0 - L)` in `mix_N.py`).
 - Punto di partenza per una nuova puntata: `ep9/audio/` (`voice_ep9.py`, `music9.py`, `mix9.py`) e `ep9/video/mascotte9.js`; i valori del nuovo standard sono già lì.
 - Da verificare con le statistiche: l'autore ha reso standard questi parametri il 02/12/2026, dopo la pubblicazione della puntata 9; i confronti con le puntate 7–8 (visualizzazioni, tempo medio di visione, completamento) vanno in `nuclearechiaro/strategia_contenuti.md`.
