@@ -1,0 +1,121 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Poppins,112,&H00FFFFFF,&H00FFFFFF,&H004A1C0C,&H804A1C0C,-1,0,0,0,100,100,0,0,1,9,3,5,40,40,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.52,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}È la notte del
+Dialogue: 0,0:00:01.52,0:00:03.71,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}26 aprile 1986
+Dialogue: 0,0:00:03.99,0:00:04.60,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Nella centrale di
+Dialogue: 0,0:00:04.60,0:00:05.09,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Chernobyl devono
+Dialogue: 0,0:00:05.09,0:00:06.41,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}effettuare un test
+Dialogue: 0,0:00:07.21,0:00:08.23,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Vogliono
+Dialogue: 0,0:00:08.23,0:00:09.91,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}verificare che
+Dialogue: 0,0:00:09.91,0:00:10.40,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}in caso di blackout
+Dialogue: 0,0:00:10.40,0:00:10.88,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}la turbina riesca ad
+Dialogue: 0,0:00:10.88,0:00:11.53,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}alimentare le pompe
+Dialogue: 0,0:00:11.53,0:00:12.82,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}abbastanza a lungo
+Dialogue: 0,0:00:12.82,0:00:13.66,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}prima che i generatori
+Dialogue: 0,0:00:13.66,0:00:14.06,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}di emergenza
+Dialogue: 0,0:00:14.06,0:00:15.35,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}entrino in funzione
+Dialogue: 0,0:00:16.15,0:00:17.00,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Il reattore è un
+Dialogue: 0,0:00:17.00,0:00:18.01,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}modello sovietico
+Dialogue: 0,0:00:18.01,0:00:20.15,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}chiamato RBMK
+Dialogue: 0,0:00:20.15,0:00:20.95,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}e ha un difetto
+Dialogue: 0,0:00:21.13,0:00:22.08,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}a bassa potenza
+Dialogue: 0,0:00:22.08,0:00:23.26,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}se l'acqua bolle
+Dialogue: 0,0:00:23.26,0:00:24.30,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}la reazione accelera
+Dialogue: 0,0:00:24.30,0:00:25.39,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}invece di rallentare
+Dialogue: 0,0:00:26.19,0:00:26.95,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Il test era già
+Dialogue: 0,0:00:26.95,0:00:28.27,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}stato rimandato
+Dialogue: 0,0:00:28.37,0:00:28.92,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}per 10 ore il
+Dialogue: 0,0:00:28.92,0:00:29.91,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}reattore era rimasto
+Dialogue: 0,0:00:29.91,0:00:31.14,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}a metà potenza
+Dialogue: 0,0:00:31.14,0:00:31.98,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}e intanto si era
+Dialogue: 0,0:00:31.98,0:00:33.05,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}accumulato lo xeno
+Dialogue: 0,0:00:33.05,0:00:33.69,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}un frammento della
+Dialogue: 0,0:00:33.69,0:00:34.27,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}fissione che si
+Dialogue: 0,0:00:34.27,0:00:35.33,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}mangia i neutroni
+Dialogue: 0,0:00:36.13,0:00:36.77,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A mezzanotte e
+Dialogue: 0,0:00:36.77,0:00:37.51,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}mezza la potenza
+Dialogue: 0,0:00:37.51,0:00:38.73,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}crolla quasi a zero
+Dialogue: 0,0:00:38.86,0:00:39.49,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}e con lo xeno non
+Dialogue: 0,0:00:39.49,0:00:40.85,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}riesce più a risalire
+Dialogue: 0,0:00:41.25,0:00:42.20,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Per rialzarla tolgono
+Dialogue: 0,0:00:42.20,0:00:42.76,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}quasi tutte le
+Dialogue: 0,0:00:42.76,0:00:44.14,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}barre di controllo
+Dialogue: 0,0:00:44.14,0:00:45.56,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ne restano meno di 10
+Dialogue: 0,0:00:45.69,0:00:46.37,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Il minimo
+Dialogue: 0,0:00:46.37,0:00:47.69,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}consentito era 15
+Dialogue: 0,0:00:48.49,0:00:49.45,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}È l'1:23
+Dialogue: 0,0:00:49.45,0:00:50.55,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}il test parte
+Dialogue: 0,0:00:50.77,0:00:52.28,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Le pompe rallentano
+Dialogue: 0,0:00:52.40,0:00:53.26,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ora l'acqua passa più
+Dialogue: 0,0:00:53.26,0:00:54.05,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}tempo a contatto con
+Dialogue: 0,0:00:54.05,0:00:54.96,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}le barre di uranio
+Dialogue: 0,0:00:54.96,0:00:55.50,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}e bolle troppo
+Dialogue: 0,0:00:55.50,0:00:56.49,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}velocemente
+Dialogue: 0,0:00:57.29,0:00:58.32,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Si innesca un effetto
+Dialogue: 0,0:00:58.32,0:00:59.76,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}domino inarrestabile
+Dialogue: 0,0:00:59.81,0:01:00.38,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}più vapore fa
+Dialogue: 0,0:01:00.38,0:01:01.51,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}salire la potenza
+Dialogue: 0,0:01:01.51,0:01:02.71,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}che genera più calore
+Dialogue: 0,0:01:02.77,0:01:03.23,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}che a sua volta
+Dialogue: 0,0:01:03.23,0:01:03.90,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}produce ancora
+Dialogue: 0,0:01:03.90,0:01:04.66,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}più vapore
+Dialogue: 0,0:01:05.76,0:01:06.58,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Premono il pulsante
+Dialogue: 0,0:01:06.58,0:01:07.61,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}di emergenza
+Dialogue: 0,0:01:07.69,0:01:08.48,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Le barre scendono
+Dialogue: 0,0:01:08.48,0:01:09.48,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}tutte insieme
+Dialogue: 0,0:01:09.48,0:01:10.15,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ma hanno un difetto
+Dialogue: 0,0:01:10.15,0:01:10.81,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}che non era stato
+Dialogue: 0,0:01:10.81,0:01:11.68,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}considerato
+Dialogue: 0,0:01:12.48,0:01:13.24,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}la punta è fatta
+Dialogue: 0,0:01:13.24,0:01:14.06,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}di grafite
+Dialogue: 0,0:01:14.06,0:01:14.76,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}è un moderatore
+Dialogue: 0,0:01:14.76,0:01:15.45,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}neutronico
+Dialogue: 0,0:01:15.45,0:01:15.67,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}che quindi
+Dialogue: 0,0:01:15.67,0:01:16.16,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}fa accelerare
+Dialogue: 0,0:01:16.16,0:01:16.90,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}esponenzialmente
+Dialogue: 0,0:01:16.90,0:01:17.95,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}la reazione
+Dialogue: 0,0:01:18.75,0:01:19.87,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}In un istante
+Dialogue: 0,0:01:19.87,0:01:20.67,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}la potenza sale
+Dialogue: 0,0:01:20.67,0:01:21.87,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}di 100 volte
+Dialogue: 0,0:01:21.87,0:01:22.45,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}L'acqua diventa
+Dialogue: 0,0:01:22.45,0:01:23.49,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}vapore di colpo e
+Dialogue: 0,0:01:23.49,0:01:24.27,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}si espande in modo
+Dialogue: 0,0:01:24.27,0:01:24.87,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}così violento da
+Dialogue: 0,0:01:24.87,0:01:25.80,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}sollevare il coperchio
+Dialogue: 0,0:01:25.80,0:01:27.18,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}da 1000 tonnellate
+Dialogue: 0,0:01:28.88,0:01:30.24,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Pochi secondi dopo
+Dialogue: 0,0:01:30.24,0:01:30.84,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}una seconda
+Dialogue: 0,0:01:30.84,0:01:31.82,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}esplosione
+Dialogue: 0,0:01:31.99,0:01:32.64,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Questa volta la
+Dialogue: 0,0:01:32.64,0:01:33.56,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}causa è l'idrogeno
+Dialogue: 0,0:01:33.56,0:01:34.42,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}nato dal vapore sul
+Dialogue: 0,0:01:34.42,0:01:35.38,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}metallo rovente
+Dialogue: 0,0:01:36.18,0:01:36.80,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Nessuna delle due
+Dialogue: 0,0:01:36.80,0:01:38.25,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}esplosioni è atomica
+Dialogue: 0,0:01:38.25,0:01:39.46,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ma ora il reattore
+Dialogue: 0,0:01:39.46,0:01:40.08,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}è aperto e la
+Dialogue: 0,0:01:40.08,0:01:40.54,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}grafite brucia
+Dialogue: 0,0:01:40.54,0:01:41.30,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ininterrottamente
+Dialogue: 0,0:01:41.30,0:01:42.17,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}per 10 giorni
+Dialogue: 0,0:01:42.97,0:01:44.31,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Muoiono 30 operai
+Dialogue: 0,0:01:44.59,0:01:45.20,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Pripyat
+Dialogue: 0,0:01:45.20,0:01:46.54,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}49.000 abitanti
+Dialogue: 0,0:01:46.54,0:01:47.50,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}viene evacuata
+Dialogue: 0,0:01:48.20,0:01:49.07,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ad oggi è anche
+Dialogue: 0,0:01:49.07,0:01:49.91,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}disabitata
+Dialogue: 0,0:01:52.61,0:01:53.44,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Nel prossimo video
+Dialogue: 0,0:01:53.44,0:01:54.03,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}parliamo delle
+Dialogue: 0,0:01:54.03,0:01:54.78,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}conseguenze globali
+Dialogue: 0,0:01:54.78,0:01:55.99,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}di questo incidente
+Dialogue: 0,0:01:56.18,0:01:57.51,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Seguimi per scoprirle!
