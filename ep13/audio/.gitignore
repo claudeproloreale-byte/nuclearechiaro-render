@@ -1,0 +1,12 @@
+voce_in.wav
+voice_edit.wav
+voice_fx.wav
+voice_lim.wav
+mix_pre.wav
+t_*.wav
+music13.wav
+sfx13.wav
+__pycache__/
+tmp_l.wav
+voice_pre.wav
+phrases_raw.json.bak
