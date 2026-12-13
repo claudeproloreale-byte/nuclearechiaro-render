@@ -1,0 +1,101 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Poppins,112,&H00FFFFFF,&H00FFFFFF,&H004A1C0C,&H804A1C0C,-1,0,0,0,100,100,0,0,1,9,3,5,40,40,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.72,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Chernobyl è esplosa
+Dialogue: 0,0:00:02.72,0:00:03.72,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}e sta bruciando
+Dialogue: 0,0:00:04.97,0:00:05.52,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Due giorni dopo
+Dialogue: 0,0:00:05.52,0:00:06.61,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}a più di 1.200
+Dialogue: 0,0:00:06.61,0:00:07.78,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}km di distanza
+Dialogue: 0,0:00:07.78,0:00:08.66,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}si accorgono che
+Dialogue: 0,0:00:08.66,0:00:10.24,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}qualcosa non va
+Dialogue: 0,0:00:10.24,0:00:10.83,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}gli operai sono
+Dialogue: 0,0:00:10.83,0:00:11.70,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}contaminati
+Dialogue: 0,0:00:13.22,0:00:13.90,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Mosca fino a quel
+Dialogue: 0,0:00:13.90,0:00:14.33,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}momento non ha
+Dialogue: 0,0:00:14.33,0:00:15.93,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ancora detto niente
+Dialogue: 0,0:00:15.93,0:00:16.64,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Solo quella sera
+Dialogue: 0,0:00:16.64,0:00:17.29,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}al telegiornale
+Dialogue: 0,0:00:17.29,0:00:18.03,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}arriva un annuncio
+Dialogue: 0,0:00:18.03,0:00:19.00,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}di 20 secondi
+Dialogue: 0,0:00:20.83,0:00:21.75,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Sopra il reattore
+Dialogue: 0,0:00:21.75,0:00:22.17,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}intanto
+Dialogue: 0,0:00:22.17,0:00:23.01,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}gli elicotteri
+Dialogue: 0,0:00:23.01,0:00:23.80,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}sganciano 5.000
+Dialogue: 0,0:00:23.80,0:00:24.92,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}tonnellate di sabbia
+Dialogue: 0,0:00:24.92,0:00:25.62,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}piombo e boro per
+Dialogue: 0,0:00:25.62,0:00:26.74,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}soffocare l'incendio
+Dialogue: 0,0:00:27.97,0:00:28.84,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Poi vengono impiegate
+Dialogue: 0,0:00:28.84,0:00:29.33,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}centinaia di
+Dialogue: 0,0:00:29.33,0:00:30.15,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}migliaia di persone
+Dialogue: 0,0:00:30.15,0:00:30.66,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}con un compito
+Dialogue: 0,0:00:30.66,0:00:31.40,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}molto specifico
+Dialogue: 0,0:00:31.40,0:00:32.16,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Devono buttare
+Dialogue: 0,0:00:32.16,0:00:32.79,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}giù dal tetto la
+Dialogue: 0,0:00:32.79,0:00:33.92,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}grafite radioattiva
+Dialogue: 0,0:00:34.46,0:00:35.19,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Per farlo hanno a
+Dialogue: 0,0:00:35.19,0:00:36.34,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}disposizione turni di
+Dialogue: 0,0:00:36.34,0:00:37.77,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}pochi secondi prima
+Dialogue: 0,0:00:37.77,0:00:38.47,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}che l'esposizione
+Dialogue: 0,0:00:38.47,0:00:39.67,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}diventi troppo nociva
+Dialogue: 0,0:00:41.26,0:00:42.01,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A novembre il
+Dialogue: 0,0:00:42.01,0:00:43.12,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}reattore viene chiuso
+Dialogue: 0,0:00:43.12,0:00:43.69,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}in un sarcofago di
+Dialogue: 0,0:00:43.69,0:00:44.85,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}cemento e acciaio
+Dialogue: 0,0:00:46.25,0:00:47.25,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Intorno alla centrale
+Dialogue: 0,0:00:47.25,0:00:47.81,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}una zona di
+Dialogue: 0,0:00:47.81,0:00:48.56,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}30 chilometri
+Dialogue: 0,0:00:48.56,0:00:49.84,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}viene evacuata
+Dialogue: 0,0:00:49.84,0:00:50.82,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}oltre 100.000 persone
+Dialogue: 0,0:00:50.82,0:00:51.57,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}sono costrette
+Dialogue: 0,0:00:51.57,0:00:52.60,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}a lasciare casa
+Dialogue: 0,0:00:54.11,0:00:54.83,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}La nube intanto
+Dialogue: 0,0:00:54.83,0:00:56.13,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}attraversa l'Europa
+Dialogue: 0,0:00:56.23,0:00:56.72,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Dove piove
+Dialogue: 0,0:00:56.72,0:00:57.45,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}la radioattività
+Dialogue: 0,0:00:57.45,0:00:58.47,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}cade a terra
+Dialogue: 0,0:00:58.47,0:00:59.11,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}sull'erba
+Dialogue: 0,0:00:59.11,0:00:59.83,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}nel latte
+Dialogue: 0,0:00:59.83,0:01:00.92,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}e sulle verdure
+Dialogue: 0,0:01:02.89,0:01:03.56,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}In Italia la
+Dialogue: 0,0:01:03.56,0:01:04.10,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}nube arriva il
+Dialogue: 0,0:01:04.10,0:01:05.33,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}primo maggio
+Dialogue: 0,0:01:05.33,0:01:05.84,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Vietate per due
+Dialogue: 0,0:01:05.84,0:01:06.41,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}settimane le
+Dialogue: 0,0:01:06.41,0:01:07.64,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}verdure a foglia
+Dialogue: 0,0:01:07.64,0:01:08.39,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}e il latte fresco
+Dialogue: 0,0:01:08.39,0:01:08.95,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}a bambini e
+Dialogue: 0,0:01:08.95,0:01:09.97,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}donne incinte
+Dialogue: 0,0:01:11.31,0:01:11.86,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Le vittime
+Dialogue: 0,0:01:11.86,0:01:13.28,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}dirette sono 30
+Dialogue: 0,0:01:13.28,0:01:13.70,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Poi migliaia di
+Dialogue: 0,0:01:13.70,0:01:14.96,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}tumori alla tiroide
+Dialogue: 0,0:01:14.96,0:01:16.29,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ma quasi tutti curati
+Dialogue: 0,0:01:17.03,0:01:17.64,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Per l'ONU
+Dialogue: 0,0:01:17.64,0:01:18.16,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}nel tempo
+Dialogue: 0,0:01:18.16,0:01:18.88,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}i morti potrebbero
+Dialogue: 0,0:01:18.88,0:01:20.59,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}arrivare a 4.000
+Dialogue: 0,0:01:20.59,0:01:21.36,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Altre stime vanno
+Dialogue: 0,0:01:21.36,0:01:22.08,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}più in alto
+Dialogue: 0,0:01:22.08,0:01:22.74,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}nessuno lo sa
+Dialogue: 0,0:01:22.74,0:01:23.63,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}con certezza
+Dialogue: 0,0:01:25.17,0:01:25.95,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ma sempre secondo
+Dialogue: 0,0:01:25.95,0:01:26.72,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}l'ONU il danno
+Dialogue: 0,0:01:26.72,0:01:27.12,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}più grande è
+Dialogue: 0,0:01:27.12,0:01:28.24,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}stato un altro
+Dialogue: 0,0:01:28.64,0:01:29.53,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}la paura
+Dialogue: 0,0:01:32.13,0:01:32.75,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}E tu
+Dialogue: 0,0:01:32.75,0:01:33.40,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}te lo ricordi il
+Dialogue: 0,0:01:33.40,0:01:34.67,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}disastro di Chernobyl?
+Dialogue: 0,0:01:34.87,0:01:35.53,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Cosa ti hanno
+Dialogue: 0,0:01:35.53,0:01:36.32,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}raccontato?
+Dialogue: 0,0:01:36.79,0:01:38.13,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Scrivilo nei commenti
