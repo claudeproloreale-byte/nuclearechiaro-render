@@ -1,0 +1,9 @@
+# tracce che si rigenerano (vedi «Ricostruire» nel README)
+voce_in.wav
+voice_edit.wav
+voice_fx.wav
+mix_pre.wav
+t_*.wav
+musica14.wav
+sfx.wav
+__pycache__/
