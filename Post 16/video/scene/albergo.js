@@ -1,0 +1,63 @@
+// Puntata 16 — LA STANZA D'ALBERGO (B2). Legno, lampada calda, stella svedese dell'Avvento alla finestra, neve fuori.
+// La busta scivola sul tavolo verso Lise, si apre, il foglio sale verso la camera; su «assurda» ci si stampa un grande «?».
+import { THREE, W, H, V, clamp01, smooth, ramp, lerp, hash, track, win, backOut, std, basic, mesh, bar, glow, gradientBg, addFade } from '/comune/base.js';
+import { personaggio } from './personaggi.js';
+import { fluido } from './fluido.js';
+import { P, B, T_ALBERGO, T_ATOMI1 } from '../tempi.js';
+const cv = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+
+export function creaAlbergo() {
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(34, W / H, 0.05, 60); scene.add(camera); addFade(camera);
+  gradientBg(scene, 0x4a2c1e, 0x20120e);
+  scene.add(new THREE.HemisphereLight(0xffd9b0, 0x5a3526, 0.95));
+  const lam = new THREE.PointLight(0xffc080, 1.7, 9, 1.1); lam.position.set(0.55, 1.5, 0.15); lam.castShadow = true; lam.shadow.mapSize.set(1024, 1024); lam.shadow.radius = 5; lam.shadow.bias = -0.003; scene.add(lam);
+  const fin = new THREE.DirectionalLight(0x86a8ff, 1.3); fin.position.set(-3, 4, -4); scene.add(fin);
+  const fro = new THREE.PointLight(0xffe6cc, 9, 9, 1.5); fro.position.set(-0.8, 2.1, 3.2); scene.add(fro);
+  const omb = m => { m.castShadow = m.receiveShadow = true; return m; };
+  // parete a doghe, finestra con il bosco, stella dell'Avvento
+  const par = cv(1024, 1024, (g, w, h) => { for (let i = 0; i < 12; i++) { const k = 0.9 + 0.2 * hash(i * 3); g.fillStyle = `rgb(${150 * k | 0},${92 * k | 0},${58 * k | 0})`; g.fillRect(i * w / 12, 0, w / 12, h); g.fillStyle = 'rgba(40,18,8,0.55)'; g.fillRect(i * w / 12, 0, 5, h); for (let j = 0; j < 14; j++) { g.fillStyle = 'rgba(70,34,16,0.13)'; g.fillRect(i * w / 12 + hash(i * 9 + j) * w / 12, 0, 2, h); } } });
+  const ZP = -1.35; omb(mesh(new THREE.PlaneGeometry(6, 5), std(0xffffff, { map: par, roughness: 0.85 }), scene, V(0, 1.6, ZP)));
+  const fuori = cv(512, 640, (g, w, h) => { const s = g.createLinearGradient(0, 0, 0, h); s.addColorStop(0, '#1b2c66'); s.addColorStop(0.75, '#5a77bd'); s.addColorStop(1, '#a9bde8'); g.fillStyle = s; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 11; i++) { const x = hash(i) * w, b = h * (0.86 + 0.08 * hash(i * 3)), a = 130 + 150 * hash(i * 5); for (let k = 0; k < 4; k++) { const y = b - a * k * 0.23, r = a * 0.3 * (1 - k * 0.2); g.fillStyle = '#1c3d4e'; g.beginPath(); g.moveTo(x - r, y); g.lineTo(x + r, y); g.lineTo(x, y - a * 0.36); g.fill(); g.fillStyle = '#d9e5ff'; g.beginPath(); g.moveTo(x - r * 0.6, y - a * 0.12); g.lineTo(x + r * 0.6, y - a * 0.12); g.lineTo(x, y - a * 0.37); g.fill(); } } g.fillStyle = '#e6eeff'; g.fillRect(0, h * 0.9, w, h); });
+  const FX = -0.42, FY = 1.95; mesh(new THREE.PlaneGeometry(1.06, 1.36), basic(0xffffff, { map: fuori }), scene, V(FX, FY, ZP + 0.02));
+  const bia = std(0xf3ead9, { roughness: 0.7 }); [[0, 0.7, 1.24, 0.09], [0, -0.7, 1.32, 0.12], [-0.56, 0, 0.09, 1.45], [0.56, 0, 0.09, 1.45], [0, 0, 0.05, 1.36], [0, 0.1, 1.06, 0.05]].forEach(([x, y, w, h]) => omb(mesh(new THREE.BoxGeometry(w, h, 0.08), bia, scene, V(FX + x, FY + y, ZP + 0.05))));
+  { const n = mesh(new THREE.CapsuleGeometry(0.05, 1.0, 6, 12).rotateZ(Math.PI / 2), std(0xf6f9ff), scene, V(FX, FY - 0.62, ZP + 0.05)); n.scale.y = 0.6; }
+  const stella = new THREE.Group(); stella.position.set(FX, FY + 0.28, ZP + 0.2); scene.add(stella); { const m = std(0xffb14a, { emissive: 0xff8a20, emissiveIntensity: 0.95, flatShading: true }); for (let i = 0; i < 7; i++) { const c = mesh(new THREE.ConeGeometry(0.052, i % 2 ? 0.13 : 0.19, 4), m, stella); const a = i / 7 * 6.283; c.position.set(Math.sin(a) * 0.1, Math.cos(a) * 0.1, 0); c.rotation.z = -a; } mesh(new THREE.OctahedronGeometry(0.085), m, stella); }
+  const sg = glow(0xffa040, scene, 1.1); sg.position.copy(stella.position); sg.position.z += 0.05; sg.material.opacity = 0.5; bar(V(FX, FY + 0.4, ZP + 0.2), V(FX, FY + 0.72, ZP + 0.15), 0.004, std(0x3a2418), scene);
+  // fiocchi fuori dalla finestra
+  const FI = Array.from({ length: 40 }, (_, i) => mesh(new THREE.CircleGeometry(0.008 + 0.008 * hash(i), 8), basic(0xffffff, { transparent: true, opacity: 0.85 }), scene));
+  // tavolo con tovaglia, lampada, tazza, candela
+  const TY = 0.78; omb(mesh(new THREE.CylinderGeometry(1.08, 1.08, 0.05, 60), std(0x8a5434, { roughness: 0.5 }), scene, V(0, TY - 0.025, 0.42))); const tov = omb(mesh(new THREE.CylinderGeometry(0.9, 0.9, 0.008, 60), std(0x9c2b30, { roughness: 1 }), scene, V(0, TY + 0.003, 0.42))); mesh(new THREE.TorusGeometry(0.84, 0.014, 6, 80).rotateX(Math.PI / 2), std(0xf6ecd8), scene, V(0, TY + 0.005, 0.42)).scale.y = 0.3;
+  { const x = 0.43, z = -0.25; omb(mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.03, 24), std(0xc59a4a, { metalness: 0.6, roughness: 0.35 }), scene, V(x, TY + 0.02, z))); mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.4, 10), std(0xc59a4a, { metalness: 0.6, roughness: 0.35 }), scene, V(x, TY + 0.22, z)); mesh(new THREE.CylinderGeometry(0.1, 0.2, 0.2, 28, 1, true), std(0xffe2ae, { side: THREE.DoubleSide, emissive: 0xffa84a, emissiveIntensity: 0.12 }), scene, V(x, TY + 0.47, z)); const g = glow(0xffa040, scene, 1.3); g.position.set(x, TY + 0.45, z + 0.1); g.material.opacity = 0.26; }
+  { const x = -0.33, z = 0.66, m = std(0xf5f1e8, { roughness: 0.35 }); omb(mesh(new THREE.CylinderGeometry(0.1, 0.07, 0.012, 24), m, scene, V(x, TY + 0.014, z))); omb(mesh(new THREE.CylinderGeometry(0.055, 0.04, 0.075, 24), m, scene, V(x, TY + 0.055, z))); mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.004, 24), std(0x3a1f12, { roughness: 0.2 }), scene, V(x, TY + 0.088, z)); mesh(new THREE.TorusGeometry(0.025, 0.008, 8, 16), m, scene, V(x - 0.06, TY + 0.058, z)); }
+  const FUMO = [0, 1, 2, 3].map(() => glow(0xffffff, scene, 0.12));
+  // Lise, seduta dietro il tavolo (senza cappotto e cappello, chignon)
+  const L = personaggio('lise', { cappello: false }); scene.add(L.g); L.g.position.set(-0.1, 0, -0.62); L.g.scale.setScalar(1.12);
+  // busta e lettera
+  const bus = new THREE.Group(); scene.add(bus); const bt = cv(512, 330, (g, w, h) => { g.fillStyle = '#efe0c0'; g.fillRect(0, 0, w, h); g.fillStyle = '#c23a30'; g.fillRect(w - 104, 24, 78, 94); g.fillStyle = '#f7e7d8'; g.fillRect(w - 94, 34, 58, 74); g.fillStyle = '#8a4a3a'; g.font = '700 40px Poppins'; g.fillText('8', w - 78, 86); g.strokeStyle = 'rgba(40,40,60,0.75)'; g.lineWidth = 6; g.beginPath(); g.arc(w - 150, 92, 54, 0, 6.29); g.stroke(); g.beginPath(); g.arc(w - 150, 92, 40, 0, 6.29); g.stroke(); g.fillStyle = 'rgba(40,40,60,0.85)'; g.font = '700 21px Poppins'; g.textAlign = 'center'; g.fillText('BERLIN', w - 150, 90); g.fillText('1938', w - 150, 114); g.strokeStyle = '#2b3a78'; g.lineWidth = 6; g.lineCap = 'round'; for (let r = 0; r < 3; r++) { g.beginPath(); for (let x = 60; x < 300 - r * 40; x += 12) g.lineTo(x, 175 + r * 46 + (hash(x + r * 7) - 0.5) * 24); g.stroke(); } });
+  omb(mesh(new THREE.BoxGeometry(0.42, 0.012, 0.27), [0, 1, 2, 3, 4, 5].map(i => std(i === 2 ? 0xffffff : 0xe6d5b2, i === 2 ? { map: bt, roughness: 1, emissive: 0xffffff, emissiveMap: bt, emissiveIntensity: 0.12 } : {})), bus));
+  const lett = q => cv(768, 1024, (g, w, h) => { g.fillStyle = '#fff8e8'; g.fillRect(0, 0, w, h); g.strokeStyle = '#2b3a78'; g.lineWidth = 7; g.lineCap = 'round'; g.lineJoin = 'round'; for (let r = 0; r < 11; r++) { if (r === 1) continue; let x = r === 0 ? 420 : 70; const fine = r === 0 ? 690 : r === 10 ? 380 : 640 + 60 * hash(r); while (x < fine) { const lw = 50 + 80 * hash(x + r * 13); g.beginPath(); for (let k = 0; k <= lw && x + k < fine; k += 11) g.lineTo(x + k, 100 + r * 80 + (hash(x + k * 3 + r) - 0.5) * 36); g.stroke(); x += lw + 28; } } g.strokeStyle = 'rgba(120,90,50,0.18)'; g.lineWidth = 4; [h / 3, 2 * h / 3].forEach(y => { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }); });
+  const lt = lett(), fogM = new THREE.MeshStandardMaterial({ map: lt, side: THREE.DoubleSide, roughness: 0.9, emissive: 0xfff0dc, emissiveMap: lt, emissiveIntensity: 0.42, color: 0xaaa296 }), foglio = omb(mesh(new THREE.PlaneGeometry(0.34, 0.44, 1, 24), fogM, scene)), fy = Float32Array.from(foglio.geometry.attributes.position.array);
+  const qt = cv(512, 640, (g, w, h) => { g.font = '700 600px Poppins'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = 46; g.strokeStyle = '#0c1c4a'; g.strokeText('?', w / 2, h * 0.54); g.fillStyle = '#ffd23a'; g.fillText('?', w / 2, h * 0.54); });
+  const dom = mesh(new THREE.PlaneGeometry(0.44, 0.55), basic(0xffffff, { map: qt, transparent: true, depthTest: false }), scene); dom.renderOrder = 10;
+  const ric = P('b2', 'riceve') - 0.15, let_ = P('b2', 'una') - 0.05, ass = P('b2', 'assurda') + 0.3;
+  const CAM = fluido([[T_ALBERGO - 0.3, [-0.3, 1.7, 3.3, -0.1, 1.47, -0.3]], [ric - 0.2, [0.02, 1.58, 2.85, -0.06, 1.42, -0.2]], [let_ + 0.2, [0, 1.55, 2.5, -0.06, 1.36, -0.2]], [T_ATOMI1 + 0.3, [-0.05, 1.52, 2.35, -0.03, 1.44, -0.2]]]);
+
+  function aggiorna(tn) {
+    const t = tn, c = CAM(t), sh = t > ass ? 0.02 * Math.exp(-(t - ass - 0.12) * 8) * (t > ass + 0.12 ? 1 : 0) : 0; camera.position.set(c[0] + sh * Math.sin(tn * 80), c[1] + sh * Math.sin(tn * 91), c[2]); camera.lookAt(c[3], c[4], c[5]);
+    stella.rotation.y = 0.35 * Math.sin(tn * 0.9); sg.material.opacity = 0.48 + 0.06 * Math.sin(tn * 5); lam.intensity = 1.7 * (1 + 0.015 * Math.sin(tn * 17));
+    FI.forEach((m, i) => m.position.set(FX - 0.5 + ((hash(i * 3) + 0.05 * Math.sin(tn + i)) % 1), FY + 0.64 - ((hash(i * 7) + tn * (0.13 + 0.1 * hash(i))) % 1) * 1.22, ZP + 0.03));
+    FUMO.forEach((s, i) => { const u = (tn * 0.35 + i / 4) % 1; s.position.set(-0.33 + 0.03 * Math.sin(u * 7 + i), TY + 0.1 + u * 0.3, 0.66); s.scale.setScalar(0.06 + 0.13 * u); s.material.opacity = 0.22 * Math.sin(u * Math.PI); });
+    // la busta entra scivolando dal bordo del tavolo e si ferma davanti a Lise
+    const k = 1 - Math.pow(1 - ramp(t, ric - 0.35, ric + 0.35), 3), via = smooth(ramp(t, let_ - 0.05, let_ + 0.5));
+    bus.position.set(lerp(1.1, -0.06, k), TY + 0.02, lerp(1.25, 0.4, k)); bus.rotation.y = lerp(1.6, 0.12, k); bus.visible = t > ric - 0.4;
+    foglio.visible = via > 0.01; const e = smooth(ramp(t, let_ - 0.05, let_ + 0.5)); foglio.position.set(-0.1, lerp(TY + 0.05, 0.97, e), lerp(0.35, -0.1, e)); foglio.rotation.set(lerp(-1.4, -0.3, e), 0, 0.02 * Math.sin(tn * 2)); foglio.scale.setScalar(lerp(0.6, 1, e));
+    { const p = foglio.geometry.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, 0.09 * (1 - e * 0.85) * Math.abs(Math.sin(fy[i * 3 + 1] * 10.4)) + 0.012 * Math.sin(fy[i * 3 + 1] * 5 + tn * 2)); p.needsUpdate = true; foglio.geometry.computeVertexNormals(); }
+    const q = ramp(t, ass, ass + 0.22); dom.visible = q > 0; dom.position.set(0.02, 1.86, 0.0); dom.scale.setScalar(0.8 * lerp(2.2, 1, smooth(q)) * (1 + 0.04 * Math.sin((t - ass) * 6) * (q >= 1 ? 1 : 0))); dom.material.opacity = q; dom.rotation.z = -0.1 + 0.05 * Math.sin((t - ass) * 5);
+    // Lise: guarda in camera e saluta quando viene nominata, si volta verso la busta, legge, alza gli occhi stupita
+    const nome = win(t, P('b2', 'Lise') - 0.1, P('b2', 'fuga') - 0.2, 0.3), triste = win(t, P('b2', 'fuga') - 0.1, ric - 0.2, 0.3), arr = win(t, ric - 0.2, let_ + 0.1, 0.25), legge = smooth(ramp(t, let_, let_ + 0.35)) * (1 - smooth(ramp(t, ass, ass + 0.2))), stup = smooth(ramp(t, ass, ass + 0.2)), tiene = smooth(ramp(t, let_ + 0.05, let_ + 0.45)), m = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
+    L.posa({ hip: [0, 0.5 + 0.006 * Math.sin(tn * 2) + 0.03 * stup * Math.exp(-(t - ass) * 3), 0], lean: 0.07 + 0.05 * legge - 0.08 * stup, tilt: 0.03 * Math.sin(tn * 1.2), manoS: m([-0.2, 0.8, 0.3], [-0.16, 0.86, 0.42], tiene), manoD: m(m([0.2, 0.8, 0.3], [0.33, 1.08 + 0.03 * Math.sin(tn * 14), 0.24], nome), [0.16, 0.86, 0.42], tiene), piedeS: [-0.09, 0.05, 0.25], piedeD: [0.09, 0.05, 0.25], testa: [0.04 + 0.16 * arr + 0.26 * legge + 0.1 * triste - 0.06 * stup, 0.05 * Math.sin(tn * 0.9) + 0.22 * arr, 0.07 * nome * Math.sin(tn * 4) + 0.02 * Math.sin(tn * 1.1)] });
+    L.viso({ occhi: [0.7 * arr + 0.7 * legge * Math.sin(tn * 7), -0.5 * arr - 0.7 * legge + 0.2 * stup - 0.4 * triste], chiusi: Math.max(0, 1 - Math.abs((tn % 3.1) - 1.5) / 0.125) * (1 - stup), grandi: 1 + 0.22 * stup, su: 0.7 * nome + 0.6 * arr + 1.7 * stup - 0.5 * triste, sorriso: 1 - 0.75 * triste - 0.5 * legge, bocca: 0.85 * stup });
+  }
+  return { scene, camera, aggiorna };
+}

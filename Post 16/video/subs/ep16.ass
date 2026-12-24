@@ -1,0 +1,50 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Poppins,112,&H00FFFFFF,&H00FFFFFF,&H004A1C0C,&H804A1C0C,-1,0,0,0,100,100,0,0,1,9,3,5,40,40,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.78,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Come si spacca
+Dialogue: 0,0:00:00.78,0:00:01.54,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}un atomo l'hanno
+Dialogue: 0,0:00:01.54,0:00:02.42,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}capito la vigilia
+Dialogue: 0,0:00:02.42,0:00:03.18,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}di Natale
+Dialogue: 0,0:00:03.18,0:00:04.11,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Nella neve
+Dialogue: 0,0:00:04.66,0:00:07.15,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Svezia, 1938
+Dialogue: 0,0:00:07.48,0:00:08.45,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Lise Meitner
+Dialogue: 0,0:00:08.45,0:00:09.23,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}fisica in fuga
+Dialogue: 0,0:00:09.23,0:00:10.20,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}dai nazisti, riceve
+Dialogue: 0,0:00:10.20,0:00:11.54,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}una lettera assurda
+Dialogue: 0,0:00:12.49,0:00:13.58,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Un collega ha sparato
+Dialogue: 0,0:00:13.58,0:00:14.71,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}neutroni sull'uranio
+Dialogue: 0,0:00:14.71,0:00:15.36,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}e ci ha trovato
+Dialogue: 0,0:00:15.36,0:00:15.98,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}il bario
+Dialogue: 0,0:00:16.16,0:00:16.92,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}un atomo grande
+Dialogue: 0,0:00:16.92,0:00:17.86,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}circa la metà
+Dialogue: 0,0:00:18.41,0:00:19.47,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Impossibile!
+Dialogue: 0,0:00:19.81,0:00:20.89,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Così esce a pensarci
+Dialogue: 0,0:00:20.89,0:00:21.95,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}con il nipote
+Dialogue: 0,0:00:21.95,0:00:23.17,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}anche lui fisico
+Dialogue: 0,0:00:23.82,0:00:24.70,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}E se il nucleo fosse
+Dialogue: 0,0:00:24.70,0:00:25.75,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}come una goccia?
+Dialogue: 0,0:00:26.07,0:00:26.82,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Un neutrone la fa
+Dialogue: 0,0:00:26.82,0:00:27.81,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}tremare, allungare
+Dialogue: 0,0:00:27.81,0:00:28.43,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}e alla fine
+Dialogue: 0,0:00:28.43,0:00:29.35,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}spaccare in due!
+Dialogue: 0,0:00:30.30,0:00:31.00,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Fanno i conti
+Dialogue: 0,0:00:31.00,0:00:32.27,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}seduti su un tronco
+Dialogue: 0,0:00:32.46,0:00:34.16,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}esce un'energia enorme
+Dialogue: 0,0:00:34.56,0:00:35.36,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ecco la fissione
+Dialogue: 0,0:00:35.36,0:00:36.06,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}nucleare
+Dialogue: 0,0:00:36.71,0:00:37.69,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Oggi quell'idea
+Dialogue: 0,0:00:37.69,0:00:38.52,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}accende milioni
+Dialogue: 0,0:00:38.52,0:00:39.92,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}di alberi di Natale
+Dialogue: 0,0:00:40.62,0:00:41.42,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Seguimi per altre
+Dialogue: 0,0:00:41.42,0:00:42.61,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}verità sul nucleare
+Dialogue: 0,0:00:42.61,0:00:43.69,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}e Buon Natale!

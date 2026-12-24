@@ -1,0 +1,6 @@
+# si rigenerano con build_audio.sh
+voce_in.wav
+voice_edit.wav
+musica.wav
+effetti.wav
+__pycache__/
