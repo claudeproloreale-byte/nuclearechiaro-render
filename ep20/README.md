@@ -6,7 +6,7 @@
 ## Revisione del 25/12/2026
 - Scena dei due tubi: a ogni impulso il pavimento si accendeva di colpo (9,0 · 10,7 · 12,3 · 13,9 · 15,5 s); ora la luce sale in un quarto di secondo.
 - A 20,3 s c'era un taglio secco nella stessa scena (elettrone → raggio gamma): ora è uno stacco morbido come gli altri.
-- Shader dei coni e delle scie: su alcuni computer comparivano anelli e barre bianche (radici e potenze di numeri appena negativi). Corretto.
+- Shader dei coni e delle scie: su alcuni computer comparivano anelli e barre bianche (potenze di numeri appena negativi). Corretto.
 - Mix con la voce a **−14 LUFS** come la puntata 16 (voce +2 dB, musica ed effetti come prima), e respiri fra le parole tolti da soli (`togli_respiri` in `audio/voce.py`).
 - `crea.py` rifà un segmento anche quando cambiano `scene/` o `comune/`, così non restano tratti vecchi nel video.
 

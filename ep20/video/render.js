@@ -12,4 +12,7 @@ try { const { chromium } = require('playwright'), avvia = chromium.launch.bind(c
     b.newPage = async q => { const p = await nuova(q); p.setDefaultTimeout(300000);
       p.screenshot = async ({ type }) => Buffer.from((await p.evaluate(t => [...document.querySelectorAll('canvas')].at(-1).toDataURL(t === 'png' ? 'image/png' : 'image/jpeg', 0.94), type)).split(',')[1], 'base64'); return p; }; return b; };
 } catch { /* lo segnala comune/render.js */ }
+// il video muto deve stare sotto i 100 MB (limite dei file su GitHub): stessa resa, compressione più accurata
+const cp = require('child_process'), lancia = cp.spawn;
+cp.spawn = (c, v, o) => lancia(c, c === 'ffmpeg' ? v.map((x, i) => v[i - 1] === '-crf' ? '21' : v[i - 1] === '-preset' ? 'medium' : x) : v, o);
 require('../../comune/render.js');
