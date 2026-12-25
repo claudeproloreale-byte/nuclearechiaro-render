@@ -80,6 +80,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 8px;b
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--night);padding:10px 16px;border-radius:12px;display:none;z-index:9;font-weight:600;max-width:92vw}
 .empty{display:grid;gap:14px;max-width:640px}
 kbd{font:600 13px Inter;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+#space{gap:10px}#space button{min-height:40px;font-size:14px;padding:0 12px}
 .fname{display:grid;gap:6px;margin-top:12px;font:600 14px Inter;color:var(--soft)}
 .fname span{display:flex;align-items:center;gap:6px}.fname input{flex:1;min-width:0;min-height:44px;font:500 16px Inter;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 12px}.fname b{color:var(--ink);font-weight:600}
 @media(max-width:560px){.keys{display:none}
@@ -129,8 +130,9 @@ kbd{font:600 13px Inter;border:1px solid var(--line);border-radius:6px;padding:1
         <label>Pausa fra le battute <input type="text" id="gap" value="1,0" inputmode="decimal"> s</label>
         <label><input type="checkbox" id="trim" checked> Togli il silenzio prima e dopo ogni battuta</label>
       </div>
-      <p class="muted small" style="margin:0">Per ogni battuta si usa la take scelta (bordo verde). Le battute modificate qui (✎) diventano la scaletta ufficiale quando caricate il file dei tempi nell'app. Le pause dentro una battuta restano come registrate. Si esporta un MP3 mono a 192 kbps (per Adobe Podcast) e il file dei tempi delle frasi, da caricare entrambi nell'app.</p>
+      <p class="muted small" style="margin:0">Per ogni battuta si usa la take scelta (bordo verde). Le battute modificate qui (✎) e registrate col testo nuovo diventano la scaletta ufficiale quando caricate il file dei tempi nell'app. Le pause dentro una battuta restano come registrate. Si esporta un MP3 mono a 192 kbps (per Adobe Podcast) e il file dei tempi delle frasi, da caricare entrambi nell'app.</p>
       <div><button class="main" id="join" disabled>Unisci ed esporta</button></div>
+      <div class="row small muted" id="space"></div>
       <div class="prog" id="prog" hidden><i></i></div>
       <div id="out" hidden>
         <audio id="aout" controls></audio>
@@ -177,6 +179,19 @@ const norm = v => !v ? null : v.pcm ? { takes: [v], sel: 0 } : Array.isArray(v.t
 const getSlot = b => tx('readonly', s => s.get(keyOf(b))).then(norm).catch(() => null);
 const putSlot = (b, v) => tx('readwrite', s => s.put(v, keyOf(b)));
 const delSlot = b => tx('readwrite', s => s.delete(keyOf(b)));
+async function spaceInfo() {
+  const el = $('#space'); if (!el) return;
+  let keys = []; try { keys = await tx('readonly', s => s.getAllKeys()); } catch { return; }
+  const other = (keys || []).filter(k => !String(k).startsWith(E.p + ':')), pp = [...new Set(other.map(k => String(k).split(':')[0]))];
+  let mb = ''; try { const e = await navigator.storage.estimate(); const m = Math.round(e.usage / 1048576); if (m >= 1) mb = ` (${m} MB)`; } catch {}
+  el.innerHTML = `<span>Le prese restano in questo browser${mb}.</span>${pp.length ? `<button id="clean">Cancella le prese delle puntate ${pp.map(esc).join(', ')}</button>` : ''}`;
+  const b = $('#clean'); if (!b) return;
+  b.onclick = async () => {
+    if (!b.dataset.arm) { b.dataset.arm = '1'; b.textContent = 'Sicuri? Toccate di nuovo (non si recuperano)'; setTimeout(() => { if (b.isConnected) spaceInfo(); }, 4000); return; }
+    b.disabled = true; try { await tx('readwrite', s => { other.forEach(k => s.delete(k)); }); toast('Prese delle altre puntate cancellate'); } catch { toast('Cancellazione non riuscita'); }
+    spaceInfo();
+  };
+}
 const chosen = b => { const sl = E.takes[b.id]; return sl ? sl.takes[sl.sel] : null; };
 async function saveSlot(b) { const sl = E.takes[b.id]; try { sl && sl.takes.length ? await putSlot(b, sl) : await delSlot(b); } catch { toast('Prese tenute in memoria, ma il browser non le ha salvate: non ricaricate la pagina'); } }
 
@@ -206,6 +221,7 @@ function editRow(b) {
 function startEdit() {
   const b = E.b[E.i]; if (!b || recording) return; stopPlay(); editing = true;
   $('#txt').innerHTML = `<textarea class="edbox" id="edt" aria-label="Testo della battuta"></textarea>`; $('#edt').value = b.voce; $('#edt').focus();
+  $('#edt').onkeydown = e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); saveEdit(); } else if (e.key === 'Escape') { e.preventDefault(); editing = false; show(); } };
   editRow(b); $('#edok').onclick = saveEdit; $('#edno').onclick = () => { editing = false; show(); };
 }
 function saveEdit() {
@@ -230,7 +246,7 @@ async function start(data) {
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch {}
   for (const b of E.b) { const t = await getSlot(b); if (t) E.takes[b.id] = t; }
   const first = E.b.findIndex(b => !E.takes[b.id]); E.i = first < 0 ? 0 : first;
-  show(); devices();
+  show(); devices(); keepAwake(); spaceInfo();
 }
 function show() {
   const b = E.b[E.i]; if (!b) return; const sl = E.takes[b.id], t = chosen(b), nt = sl ? sl.takes.length : 0;
@@ -239,7 +255,7 @@ function show() {
   if (!editing) { $('#txt').textContent = b.voce; editRow(b);
     if ($('#ed')) $('#ed').onclick = startEdit; if ($('#edrs')) $('#edrs').onclick = resetEdit; }
   $('#strip').innerHTML = E.b.map((x, k) => { const tk = chosen(x), n = E.takes[x.id] ? E.takes[x.id].takes.length : 0; const cls = (tk ? (tk.voce !== x.voce ? 'warn' : 'ok') : '') + (x.base !== undefined ? ' mod' : ''); return `<button data-k="${k}" class="${cls} ${k === E.i ? 'on' : ''}" title="${esc(x.voce.slice(0, 60))}">${esc(x.nome)}${n > 1 ? `<span class="c">×${n}</span>` : ''}</button>`; }).join('');
-  $('#strip').querySelectorAll('[data-k]').forEach(el => el.onclick = () => { if (recording) return; stopPlay(); editing = false; E.i = +el.dataset.k; show(); });
+  $('#strip').querySelectorAll('[data-k]').forEach(el => el.onclick = () => { if (recording) return; if (editing) { toast('Prima salvate o annullate la modifica del testo'); return; } stopPlay(); E.i = +el.dataset.k; show(); });
   const on = $('#strip .on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
   $('#play').disabled = !t || recording;
   const rd = $('#redo'); rd.hidden = !nt || recording; if (nt) { rd.textContent = `↺ Riprova take ${sl.sel + 1}`; rd.title = `Registra di nuovo la take ${sl.sel + 1} al suo posto`; }
@@ -324,7 +340,7 @@ async function stopRec() {
   const sl = E.takes[b.id] || (E.takes[b.id] = { takes: [], sel: 0 });
   const rk = replaceK; replaceK = null;
   if (rk !== null && sl.takes[rk]) { sl.takes[rk] = take; sl.sel = rk; } else { sl.takes.push(take); sl.sel = sl.takes.length - 1; }
-  await saveSlot(b);
+  await saveSlot(b); spaceInfo();
   if (rk !== null && sl.takes[rk] === take) toast(`Take ${rk + 1} rifatta`);
   else if (sl.takes.length > 1) toast(`Take ${sl.takes.length} salvata e scelta: potete sceglierne un'altra qui sotto`);
   show();
@@ -347,7 +363,7 @@ async function dropTake(k) {
   sl.takes.splice(k, 1); if (sl.sel >= k && sl.sel > 0) sl.sel--; if (!sl.takes.length) delete E.takes[b.id];
   await saveSlot(b); toast(`Take ${k + 1} eliminata`); show();
 }
-function move(k) { if (recording) return; stopPlay(); editing = false; E.i = Math.max(0, Math.min(E.b.length - 1, E.i + k)); show(); }
+function move(k) { if (recording) return; if (editing) { toast('Prima salvate o annullate la modifica del testo'); return; } stopPlay(); E.i = Math.max(0, Math.min(E.b.length - 1, E.i + k)); show(); }
 
 /* ---------- unione ---------- */
 function trimRange(pcm, sr) {
@@ -364,6 +380,13 @@ function resample(pcm, from, to) {
   return o;
 }
 async function join() {
+  const old = E.b.filter(b => { const tk = chosen(b); return tk && tk.voce !== b.voce; });
+  const jb = $('#join');
+  if (old.length && !jb.dataset.arm) {
+    jb.dataset.arm = '1'; jb.textContent = `${old.map(b => b.nome).join(', ')}: take col testo vecchio · toccate di nuovo per unire comunque`;
+    setTimeout(() => { delete jb.dataset.arm; jb.textContent = 'Unisci ed esporta'; }, 6000); return;
+  }
+  delete jb.dataset.arm; jb.textContent = 'Unisci ed esporta';
   const gap = Math.max(0, Math.min(5, +$('#gap').value.replace(',', '.') || 0)), doTrim = $('#trim').checked;
   const list = E.b.filter(b => chosen(b)); if (!list.length) return;
   const missing = E.b.length - list.length;
@@ -374,7 +397,9 @@ async function join() {
     if (doTrim) { const [a, z] = trimRange(pcm, SR); pcm = pcm.slice(a, z); }
     for (let k = 0; k < fade && k < pcm.length; k++) { const g = k / fade; pcm[k] *= g; pcm[pcm.length - 1 - k] *= g; }
     if (parts.length && gap) { parts.push(new Float32Array(Math.round(SR * gap))); t += gap; }
-    tempi.push(Object.assign({ id: b.id, nome: b.nome, take, inizio: +t.toFixed(3), fine: +(t + pcm.length / SR).toFixed(3), voce: b.voce }, b.base !== undefined ? { modificata: true, scaletta: b.base } : {}));
+    /* testo davvero pronunciato nella take: diventa scaletta ufficiale solo se diverso da quello di partenza */
+    const base = b.base !== undefined ? b.base : null, detto = tk.voce;
+    tempi.push(Object.assign({ id: b.id, nome: b.nome, take, inizio: +t.toFixed(3), fine: +(t + pcm.length / SR).toFixed(3), voce: detto }, base !== null && detto !== base ? { modificata: true, scaletta: base } : {}));
     parts.push(pcm); t += pcm.length / SR;
   }
   const total = parts.reduce((a, p) => a + p.length, 0), all = new Float32Array(total); let o = 0; for (const p of parts) { all.set(p, o); o += p.length; }
@@ -410,13 +435,20 @@ $('#rec').onclick = () => toggleRec(); $('#redo').onclick = () => { const sl = E
 $('#prev').onclick = () => move(-1); $('#next').onclick = () => move(1); $('#join').onclick = () => join().catch(e => { toast('Unione non riuscita: ' + (e.message || e)); $('#join').disabled = false; $('#prog').hidden = true; });
 $('#demo').onclick = () => start({ p: 'prova', t: 'prova', b: [{ id: 'prova1', nome: 'B1', voce: 'Una centrale nucleare non può esplodere come una bomba atomica. Vediamo perché.' }] });
 addEventListener('keydown', e => {
-  if ($('#rec-ui').hidden || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if ($('#rec-ui').hidden || e.repeat || e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
   if (e.key === ' ') { e.preventDefault(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); toggleRec(); }
   else if (e.key === 'ArrowRight') move(1); else if (e.key === 'ArrowLeft') move(-1);
-  else if (e.key === 'r' || e.key === 'R') playTake();
+  else if ((e.key === 'r' || e.key === 'R') && !recording) playTake();
   else if (/^[1-9]$/.test(e.key) && !recording) pick(+e.key - 1);
 });
 addEventListener('hashchange', () => location.reload());
+let wake = null;
+async function keepAwake() { try { if (!wake && navigator.wakeLock && document.visibilityState === 'visible' && !$('#rec-ui').hidden) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); } } catch {} }
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') { keepAwake(); return; }
+  if (recording && !stopping) { stopping = true; stopRec().then(() => { stopping = false; toast('Registrazione chiusa: la pagina era passata in secondo piano'); }); }
+  else if (!recording) { stopPlay(); closeMic(); }   /* il microfono si spegne finché non si torna qui */
+});
 addEventListener('beforeunload', e => { if (recording) { e.preventDefault(); e.returnValue = ''; } });
 
 (async () => {
