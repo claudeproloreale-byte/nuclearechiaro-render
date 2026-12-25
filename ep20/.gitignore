@@ -1,0 +1,6 @@
+uscita/
+video/segmenti/
+audio/grezza_*.wav
+audio/p_*.wav
+audio/__pycache__/
+audio/mix_*.wav
