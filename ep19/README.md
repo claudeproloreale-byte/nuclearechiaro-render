@@ -7,6 +7,7 @@
 - Fusti: avevano il simbolo «esplosivo» del modello originale, ora hanno il trifoglio della radioattività (`video/fusti_simbolo.py`).
 - A 24,0 s il riquadro 0,720% / 0,717% saltava verso l'alto: un tratto del video era stato fatto con una versione vecchia del codice.
 - A 57,6 s il reattore si spegneva per un attimo prima di «Circa mezz'ora acceso»: ora resta acceso, e alla fine dei cicli si spegne piano (`video/reale/roccia.js`).
+- A 62,4 e 63,2 s la camera scattava attorno allo stacco: ora ogni inquadratura ha la sua curva (`K2` e `K2b` in `video/reale/roccia.js`).
 - Macchie gialle del minerale: il disegno cambiava da un computer all'altro; ora è sempre lo stesso.
 - Mix con la voce a **−14 LUFS** come la puntata 16 (voce +2 dB, musica ed effetti come prima), e respiri fra le parole tolti da soli (`togli_respiri` in `audio/voce.py`).
 - `crea.py` rifà un segmento anche quando cambiano `scene/` o `comune/`, così non restano tratti vecchi nel video.
