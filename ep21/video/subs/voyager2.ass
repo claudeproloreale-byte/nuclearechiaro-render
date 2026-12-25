@@ -1,0 +1,77 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Poppins,112,&H00FFFFFF,&H00FFFFFF,&H004A1C0C,&H804A1C0C,-1,0,0,0,100,100,0,0,1,9,3,5,40,40,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.15,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Questa sonda vola
+Dialogue: 0,0:00:01.15,0:00:02.29,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}da quasi 50 anni
+Dialogue: 0,0:00:02.29,0:00:03.01,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}e va a energia
+Dialogue: 0,0:00:03.01,0:00:03.75,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}nucleare!
+Dialogue: 0,0:00:04.42,0:00:05.55,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}È Voyager 1
+Dialogue: 0,0:00:05.55,0:00:06.29,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}l'oggetto costruito
+Dialogue: 0,0:00:06.29,0:00:07.19,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}dall'uomo più lontano
+Dialogue: 0,0:00:07.19,0:00:07.97,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}dalla Terra
+Dialogue: 0,0:00:08.95,0:00:09.39,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}A novembre
+Dialogue: 0,0:00:09.39,0:00:09.99,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ha raggiunto
+Dialogue: 0,0:00:09.99,0:00:10.93,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}un giorno luce
+Dialogue: 0,0:00:10.93,0:00:11.61,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}un suo messaggio
+Dialogue: 0,0:00:11.61,0:00:12.71,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ci mette 24 ore
+Dialogue: 0,0:00:12.71,0:00:13.49,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ad arrivare
+Dialogue: 0,0:00:14.15,0:00:15.79,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Nel 1990 si è girata
+Dialogue: 0,0:00:15.79,0:00:16.35,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}indietro
+Dialogue: 0,0:00:16.35,0:00:17.29,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}e ha fotografato
+Dialogue: 0,0:00:17.29,0:00:17.89,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}la Terra
+Dialogue: 0,0:00:17.89,0:00:18.85,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}un puntino
+Dialogue: 0,0:00:18.85,0:00:19.33,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}più piccolo
+Dialogue: 0,0:00:19.33,0:00:20.11,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}di un pixel
+Dialogue: 0,0:00:21.33,0:00:21.78,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Laggiù il Sole
+Dialogue: 0,0:00:21.78,0:00:22.48,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}è troppo debole
+Dialogue: 0,0:00:22.48,0:00:23.68,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}per i pannelli solari
+Dialogue: 0,0:00:23.68,0:00:24.48,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Così a bordo c'è
+Dialogue: 0,0:00:24.48,0:00:25.96,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}il plutonio 238
+Dialogue: 0,0:00:26.67,0:00:27.64,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Non è un reattore
+Dialogue: 0,0:00:27.64,0:00:28.54,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}il plutonio decade
+Dialogue: 0,0:00:28.54,0:00:29.84,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}da solo, e decadendo
+Dialogue: 0,0:00:29.84,0:00:30.84,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}produce calore
+Dialogue: 0,0:00:31.51,0:00:32.31,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Dentro caldo
+Dialogue: 0,0:00:32.31,0:00:32.83,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}fuori il gelo
+Dialogue: 0,0:00:32.83,0:00:33.65,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}dello spazio
+Dialogue: 0,0:00:33.65,0:00:34.63,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}questa differenza
+Dialogue: 0,0:00:34.63,0:00:36.03,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}diventa elettricità
+Dialogue: 0,0:00:36.03,0:00:37.09,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Senza turbine
+Dialogue: 0,0:00:37.95,0:00:38.95,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Alla partenza dava
+Dialogue: 0,0:00:38.95,0:00:40.53,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}470 watt, più o meno
+Dialogue: 0,0:00:40.53,0:00:41.75,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}come un frullatore
+Dialogue: 0,0:00:41.75,0:00:42.59,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Oggi ne dà meno
+Dialogue: 0,0:00:42.59,0:00:43.31,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}della metà
+Dialogue: 0,0:00:43.95,0:00:45.09,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}In 88 anni il plutonio
+Dialogue: 0,0:00:45.09,0:00:46.21,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}si dimezza
+Dialogue: 0,0:00:46.21,0:00:47.05,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}La corrente cala
+Dialogue: 0,0:00:47.05,0:00:47.93,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}e la NASA spegne
+Dialogue: 0,0:00:47.93,0:00:48.43,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}gli strumenti
+Dialogue: 0,0:00:48.43,0:00:49.25,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}uno alla volta
+Dialogue: 0,0:00:49.98,0:00:51.12,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ne restano accesi due
+Dialogue: 0,0:00:51.12,0:00:52.18,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Eppure a dicembre
+Dialogue: 0,0:00:52.18,0:00:53.30,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}dopo un mese di guasto
+Dialogue: 0,0:00:53.30,0:00:53.70,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}è tornata
+Dialogue: 0,0:00:53.70,0:00:54.70,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}a mandarci dati!
+Dialogue: 0,0:00:55.36,0:00:56.07,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Un giorno smetterà
+Dialogue: 0,0:00:56.07,0:00:56.81,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}di parlarci
+Dialogue: 0,0:00:56.81,0:00:57.69,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ma continuerà
+Dialogue: 0,0:00:57.69,0:00:58.29,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}a viaggiare
+Dialogue: 0,0:00:58.29,0:00:59.29,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}con un disco d'oro
+Dialogue: 0,0:00:59.29,0:01:00.13,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}i suoni della Terra
+Dialogue: 0,0:01:00.13,0:01:00.85,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}e i saluti
+Dialogue: 0,0:01:00.85,0:01:02.14,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}in 55 lingue
+Dialogue: 0,0:01:02.76,0:01:03.42,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Tu che messaggio
+Dialogue: 0,0:01:03.42,0:01:04.52,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}le manderesti?
+Dialogue: 0,0:01:04.52,0:01:04.88,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Scrivimelo
+Dialogue: 0,0:01:04.88,0:01:05.76,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}nei commenti!
