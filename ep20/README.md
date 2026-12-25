@@ -1,4 +1,19 @@
-# La luce blu di Čerenkov
+# Puntata 20 — La luce blu di Čerenkov
+
+> **Stato al 25/12/2026: animazione pronta (v1), manca la voce dell'autore.** Nel codice l'identificativo resta `cherenkov2`. Usa la libreria `comune/` del repository, che deve stare accanto a `ep20/`.
+> Dopo la registrazione: `python crea.py` (vedi sotto), poi archivio in `Post 20/` a puntata pubblicata.
+
+## Revisione del 25/12/2026
+- Scena dei due tubi: a ogni impulso il pavimento si accendeva di colpo (9,0 · 10,7 · 12,3 · 13,9 · 15,5 s); ora la luce sale in un quarto di secondo.
+- A 20,3 s c'era un taglio secco nella stessa scena (elettrone → raggio gamma): ora è uno stacco morbido come gli altri.
+- Shader dei coni e delle scie: su alcuni computer comparivano anelli e barre bianche (radici e potenze di numeri appena negativi). Corretto.
+- Mix con la voce a **−14 LUFS** come la puntata 16 (voce +2 dB, musica ed effetti come prima), e respiri fra le parole tolti da soli (`togli_respiri` in `audio/voce.py`).
+- `crea.py` rifà un segmento anche quando cambiano `scene/` o `comune/`, così non restano tratti vecchi nel video.
+
+Dati ricontrollati il 25/12/2026: luce nell'acqua circa 225.000 km/s; ispettori AIEA con strumenti che vedono il bagliore del combustibile usato (IAEA, DCVD e ICVD); Super-Kamiokande 50.000 t, 1.000 m sottoterra; Nobel 1958.
+
+## Rendering su GitHub
+Workflow `Rendering`: `dir` = `ep20/video`, `page` = `lungo2.html?ep=cherenkov2`, `seconds` = `62.3` (cambia con la voce: è `END` in `audio/tempi_cherenkov2.json`), `tag` = `ep20_v1`. Il video muto finisce nel ramo `render-<tag>`; audio e sottotitoli si aggiungono come in `crea.py`.
 
 Tutto il necessario per rifare il video (1080×1920, 30 fps, circa 62 secondi) con la tua voce. Non contiene nessuna voce sintetizzata.
 
@@ -43,7 +58,7 @@ Il rendering definitivo può richiedere 15–30 minuti o più: dipende dal proce
 | `audio/` | Testo, montaggio della voce, sintesi di musica ed effetti, mix |
 | `video/reale/cherenkov2.js` | Le scene e le scritte del video |
 | `video/dati/ph/` | Materiali, modelli 3D e cieli |
-| `comune/` | Mascotte e libreria del canale |
+| `../comune/` | Mascotte e libreria del canale (in comune fra le puntate) |
 | `pubblicazione/` | Copertina e descrizione |
 
 `python crea.py` riscrive le tre tracce in `suoni/` con i tempi della tua voce; gli effetti singoli e l'elenco restano quelli provvisori.

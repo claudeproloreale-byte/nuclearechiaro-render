@@ -1,4 +1,20 @@
-# Oklo, il reattore naturale
+# Puntata 19 — Oklo, il reattore naturale
+
+> **Stato al 25/12/2026: animazione pronta (v1), manca la voce dell'autore.** Nel codice l'identificativo resta `oklo2`. Usa la libreria `comune/` del repository, che deve stare accanto a `ep19/`.
+> Dopo la registrazione: `python crea.py` (vedi sotto), poi archivio in `Post 19/` a puntata pubblicata.
+
+## Revisione del 25/12/2026
+- Fusti: avevano il simbolo «esplosivo» del modello originale, ora hanno il trifoglio della radioattività (`video/fusti_simbolo.py`).
+- A 24,0 s il riquadro 0,720% / 0,717% saltava verso l'alto: un tratto del video era stato fatto con una versione vecchia del codice.
+- A 57,6 s il reattore si spegneva per un attimo prima di «Circa mezz'ora acceso»: ora resta acceso, e alla fine dei cicli si spegne piano (`video/reale/roccia.js`).
+- Macchie gialle del minerale: il disegno cambiava da un computer all'altro; ora è sempre lo stesso.
+- Mix con la voce a **−14 LUFS** come la puntata 16 (voce +2 dB, musica ed effetti come prima), e respiri fra le parole tolti da soli (`togli_respiri` in `audio/voce.py`).
+- `crea.py` rifà un segmento anche quando cambiano `scene/` o `comune/`, così non restano tratti vecchi nel video.
+
+Dati ricontrollati il 25/12/2026: 0,720% e 0,717%, 200 kg mancanti e «una mezza dozzina di bombe» (Scientific American, A. Meshik), ciclo di 30 minuti acceso e 2 ore e mezza spento (Meshik), uranio 235 oltre il 3% due miliardi di anni fa.
+
+## Rendering su GitHub
+Workflow `Rendering`: `dir` = `ep19/video`, `page` = `lungo.html`, `seconds` = `76.5667` (cambia con la voce: è `END` in `audio/tempi_oklo2.json`), `tag` = `ep19_v1`. Il video muto finisce nel ramo `render-<tag>`; audio e sottotitoli si aggiungono come in `crea.py`.
 
 Tutto il necessario per rifare il video (1080×1920, 30 fps, circa 77 secondi) con la tua voce. Non contiene nessuna voce sintetizzata.
 
@@ -43,7 +59,7 @@ Il rendering definitivo può richiedere 15–30 minuti o più: dipende dal proce
 | `audio/` | Testo, montaggio della voce, sintesi di musica ed effetti, mix |
 | `video/reale/lungo.js` | Le scene e le scritte del video |
 | `video/dati/ph/` | Materiali, modelli 3D e cieli |
-| `comune/` | Mascotte e libreria del canale |
+| `../comune/` | Mascotte e libreria del canale (in comune fra le puntate) |
 | `pubblicazione/` | Copertina e descrizione |
 
 `python crea.py` riscrive le tre tracce in `suoni/` con i tempi della tua voce; gli effetti singoli e l'elenco restano quelli provvisori.
