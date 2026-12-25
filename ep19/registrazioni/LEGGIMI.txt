@@ -1,0 +1,2 @@
+Metti qui le tue registrazioni: b1.wav, b2.wav ... b14.wav (anche m4a, mp3, flac).
+Il testo di ogni battuta è in TESTO_DA_REGISTRARE.md.
