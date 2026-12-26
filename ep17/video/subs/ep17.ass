@@ -1,0 +1,62 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Poppins,112,&H00FFFFFF,&H00FFFFFF,&H004A1C0C,&H804A1C0C,-1,0,0,0,100,100,0,0,1,9,3,5,40,40,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.88,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}L'Italia era terza al
+Dialogue: 0,0:00:01.88,0:00:03.41,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}mondo nel nucleare!
+Dialogue: 0,0:00:03.96,0:00:06.14,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Negli anni 60, davanti
+Dialogue: 0,0:00:06.14,0:00:07.50,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}a noi, solo Regno
+Dialogue: 0,0:00:07.50,0:00:09.64,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Unito e Stati Uniti
+Dialogue: 0,0:00:10.19,0:00:10.94,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Latina
+Dialogue: 0,0:00:10.94,0:00:12.63,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Garigliano, Trino
+Dialogue: 0,0:00:12.63,0:00:13.44,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}tre centrali
+Dialogue: 0,0:00:13.44,0:00:15.17,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}accese in due anni
+Dialogue: 0,0:00:15.72,0:00:17.47,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Poi un piano enorme
+Dialogue: 0,0:00:17.47,0:00:19.22,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}altre 20 centrali
+Dialogue: 0,0:00:19.22,0:00:21.20,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Se ne accende una sola
+Dialogue: 0,0:00:21.20,0:00:21.90,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Caorso
+Dialogue: 0,0:00:22.45,0:00:24.90,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ma nel 1986
+Dialogue: 0,0:00:24.90,0:00:26.22,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}esplode Chernobyl
+Dialogue: 0,0:00:26.92,0:00:28.67,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}L'anno dopo si vota
+Dialogue: 0,0:00:28.67,0:00:30.24,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Tre quesiti, e il sì
+Dialogue: 0,0:00:30.24,0:00:32.99,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}vince con oltre il 70%
+Dialogue: 0,0:00:33.54,0:00:34.97,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ma nessuno chiedeva
+Dialogue: 0,0:00:34.97,0:00:35.78,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}di chiudere
+Dialogue: 0,0:00:35.78,0:00:36.92,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}le centrali!
+Dialogue: 0,0:00:36.92,0:00:38.35,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Si votava su dove
+Dialogue: 0,0:00:38.35,0:00:39.51,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}farle, sui soldi
+Dialogue: 0,0:00:39.51,0:00:40.73,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ai Comuni e sui
+Dialogue: 0,0:00:40.73,0:00:42.46,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}progetti all'estero
+Dialogue: 0,0:00:43.01,0:00:44.24,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}È la politica
+Dialogue: 0,0:00:44.24,0:00:45.58,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}a dire basta
+Dialogue: 0,0:00:45.58,0:00:48.23,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Nel 1990 chiudono
+Dialogue: 0,0:00:48.23,0:00:49.55,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}le ultime due
+Dialogue: 0,0:00:50.25,0:00:51.27,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Vent'anni dopo
+Dialogue: 0,0:00:51.27,0:00:52.61,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ci riproviamo
+Dialogue: 0,0:00:52.61,0:00:54.38,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ma arriva Fukushima
+Dialogue: 0,0:00:54.38,0:00:55.72,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}e si rivota
+Dialogue: 0,0:00:55.72,0:00:58.06,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}94% contro
+Dialogue: 0,0:00:58.62,0:01:01.06,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Intanto il 15% della
+Dialogue: 0,0:01:01.06,0:01:02.49,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}nostra elettricità
+Dialogue: 0,0:01:02.49,0:01:04.24,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}arriva dall'estero
+Dialogue: 0,0:01:04.24,0:01:05.78,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Molta dalla Francia
+Dialogue: 0,0:01:05.78,0:01:06.54,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}nucleare
+Dialogue: 0,0:01:06.54,0:01:07.65,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}per due terzi
+Dialogue: 0,0:01:08.20,0:01:09.14,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}E oggi?
+Dialogue: 0,0:01:09.14,0:01:10.36,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}C'è una legge per
+Dialogue: 0,0:01:10.36,0:01:12.11,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}tornare al nucleare
+Dialogue: 0,0:01:12.11,0:01:13.68,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ma nessuna centrale
+Dialogue: 0,0:01:13.68,0:01:15.41,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}e nessun luogo scelto
+Dialogue: 0,0:01:15.96,0:01:19.34,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Tu nel 1987 c'eri?
+Dialogue: 0,0:01:19.34,0:01:21.49,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}E oggi cosa voteresti?
+Dialogue: 0,0:01:21.49,0:01:22.31,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Scrivimelo
+Dialogue: 0,0:01:22.31,0:01:23.43,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}nei commenti!

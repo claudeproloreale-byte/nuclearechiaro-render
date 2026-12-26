@@ -1,0 +1,4 @@
+segmento 0-1281: 217.3 s, 170 ms per fotogramma
+segmento 1281-2563: 238.9 s, 186 ms per fotogramma
+ffmpeg: this sandbox ran x264 at -preset veryfast -crf 20 instead of -preset medium -crf 23. That's much faster and keeps most of the picture quality, but the file is usually larger.
+-rw-r--r-- 1 root root 20519711 Dec 26 12:18 ep17_meta.mp4
