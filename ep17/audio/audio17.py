@@ -100,6 +100,7 @@ for i, w in enumerate(('sceglie', 'soldi', 'progetti')): put(fx, P('b7', w) - 0.
 [put(fx, P('b7', 'soldi') + 0.12 + 0.07*i, glock(mtof(96 + [0, 4, 2, 7][i]), 0.4), 0.05) for i in range(4)]
 # la politica dice basta: l'interruttore, poi le centrali
 put(fx, T_ITA2 + 0.1, soffio(0.7, 300, 900), 0.25); put(fx, BAS + 0.2, tonfo(72, 0.7), 0.95); put(fx, BAS + 0.2, scatto(), 0.9); spegne(BAS + 0.4); spegne(SP1 + 0.15); spegne(SP2 + 0.35)
+for i in range(4): put(fx, B['b8'][1] + 0.38 + [0, .08, .16, .26][i], bloop(560 - 50*i, 210 - 20*i, 0.24), 0.15, [0.1, 0.25, -0.5, -0.3][i])   # le centrali spariscono
 for i in range(4): put(fx, RIP + 0.16*i, glock(mtof([72, 76, 79, 84][i]), 0.9), 0.11, -0.4 + 0.27*i)
 put(fx, FUK, tonfo(46, 1.5), 0.85); t = tt(1.8); put(fx, FUK, lp(rng.standard_normal(len(t)), 260)*(0.6 + 0.4*np.sin(2*np.pi*9*t))*np.exp(-t*1.8)*env(len(t), 0.03, 0.5), 0.8); [put(fx, FUK + 0.45 + 0.12*i, bloop(620, 200, 0.16), 0.13) for i in range(3)]
 for i in range(12): put(fx, RIV + 0.13*i, carta(0.3), 0.12, np.sin(i*2.2)*0.8)

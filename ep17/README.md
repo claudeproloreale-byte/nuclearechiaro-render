@@ -2,7 +2,7 @@
 
 > **Stato al 26/12/2026: video finale con la voce dell'autore** (`sorgenti/p17-voce.mp3`, registrata il 26/12). Usa la libreria `comune/`, che deve stare accanto a `ep17/`.
 
-1080×1920, 30 fps, 84,6 s, −14 LUFS. Copertina «TERZI / AL MONDO».
+1080×1920, 30 fps, 85,5 s, −14 LUFS. Copertina «TERZI / AL MONDO».
 La battuta sulla fabbrica («come i Lego», B13 della scaletta) non è stata registrata: nel codice le battute finali si chiamano b12, b14, b15, b16.
 
 ## Dove si corregge
