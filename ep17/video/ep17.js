@@ -1,5 +1,6 @@
 // Puntata 17 — «L'Italia era terza al mondo nel nucleare» (storia del nucleare in Italia) — MONTAGGIO.
-//  PODIO (B1–B2): scene/podio.js · ITALIA in rilievo (B3–B5, B8–B11): scene/italia.js · SEGGIO (B6–B7, B12): scene/seggio.js
+//  PODIO (B1–B2): scene/podio.js · ITALIA in rilievo (B3–B5, B8–B11): scene/italia.js · SEGGIO (B6–B7): scene/seggio.js
+//  SMR che si monta (B12): scene/smr.js · EUROPA (B14): scene/italia.js · di nuovo il PODIO (B15–B16)
 //  primo piano (titolo, contatore degli anni, schede): scene/primopiano17.js · mascotte: mascotte17.js · tempi: tempi.js
 import { THREE, clamp01, fadeMat } from '/comune/base.js';
 import { creaMascotte } from '/comune/mascotte.js';
@@ -8,12 +9,13 @@ import { END, SWITCH, START_WORLD } from './tempi.js';
 import { creaPodio } from './scene/podio.js';
 import { creaItalia } from './scene/italia.js';
 import { creaSeggio } from './scene/seggio.js';
+import { creaSmr } from './scene/smr.js';
 import { creaPrimoPiano17 } from './scene/primopiano17.js';
 import { posa } from './mascotte17.js';
 
 await document.fonts.load('700 64px Poppins');
 const renderer = creaRenderer(); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-const MONDI = { podio: creaPodio(), italia: creaItalia(), seggio: creaSeggio() };
+const MONDI = { podio: creaPodio(), italia: creaItalia(), seggio: creaSeggio(), smr: creaSmr() };
 const { hud, hudCam } = creaPrimoPiano(), M = creaMascotte(hud);
 const PP = creaPrimoPiano17(hud, hudCam, MONDI), S = creaPalco(renderer, hud, hudCam, MONDI.podio.scene, MONDI.podio.camera);
 const mondo = t => { let w = START_WORLD; for (const [s, n] of SWITCH) if (t >= s) w = n; return w; };

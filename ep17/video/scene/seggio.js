@@ -1,11 +1,11 @@
-// Puntata 17 — IL SEGGIO (B6–B7: novembre 1987; B12: la domanda finale). Aula di scuola, tavolo con l'urna, tre votanti, cabina.
-// B6: i tre votano uno dopo l'altro, poi le schede arrivano da sole nell'urna. B7: guardano le schede grandi (primopiano17.js). B12: salutano.
+// Puntata 17 — IL SEGGIO (B6–B7: novembre 1987). Aula di scuola, tavolo con l'urna, tre votanti, cabina.
+// B6: i tre votano uno dopo l'altro, poi le schede arrivano da sole nell'urna. B7: guardano le schede grandi (primopiano17.js).
 import { THREE, W, H, V, smooth, ramp, lerp, win, hash, clamp01, setSeed, rnd, std, basic, mesh, gradientBg, addFade } from '/comune/base.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { fluido } from './fluido.js';
 import { personaggio } from './pupazzi.js';
 import { bandiera, ombre } from './modelli.js';
-import { P, B, EXIT, END, T_SEGGIO, T_ITALIA2, T_SEGGIO2 } from '../tempi.js';
+import { P, B, EXIT, END, T_SEGGIO, T_ITALIA2 } from '../tempi.js';
 const tex = (w, h, f, rep) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); } return t; };
 export function creaSeggio() {
   setSeed(1987); const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 100); scene.add(cam); addFade(cam);
@@ -28,17 +28,16 @@ export function creaSeggio() {
   // schede: una in mano a ogni votante, più quelle che volano da sole nell'urna
   const schT = tex(192, 256, (g, w, h) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); g.fillStyle = '#c8d4e8'; for (let i = 0; i < 4; i++) g.fillRect(26, 34 + i * 22, w - 52 - (i === 3 ? 50 : 0), 9); g.strokeStyle = '#0c1c4a'; g.lineWidth = 7; g.strokeRect(30, 160, 48, 48); g.strokeRect(114, 160, 48, 48); g.strokeStyle = '#d8262e'; g.lineWidth = 10; g.beginPath(); g.moveTo(38, 168); g.lineTo(70, 200); g.moveTo(70, 168); g.lineTo(38, 200); g.stroke(); });
   const NSC = 30, sG = new THREE.PlaneGeometry(0.17, 0.23), sM = new THREE.MeshStandardMaterial({ map: schT, side: THREE.DoubleSide, roughness: 0.9, emissive: 0xffffff, emissiveIntensity: 0.12 }), S = Array.from({ length: NSC + 3 }, () => { const m = mesh(sG, sM, scene); m.castShadow = true; m.visible = false; return m; });
-  const V0 = B.b6[0] + 0.15, VOTO = i => V0 + 0.35 + i * 0.75, PIOGGIA = [P('b6', 'quesiti') - 0.2, B.b6[1] + 0.2];
+  const V0 = B.b6[0] + 0.15, VOTO = i => V0 + 0.35 + i * 0.75, PIOGGIA = [P('b6', 'referendum') - 0.1, B.b6[1] + 0.2];
   const K1 = fluido([[T_SEGGIO - 0.3, [0.5, 1.95, 7.4, 0, 1.42, 0]], [PIOGGIA[0], [0.1, 1.95, 8.2, 0, 1.62, 0]], [B.b6[1], [-0.1, 2.0, 9.3, 0, 1.82, 0]], [T_ITALIA2 + 0.3, [-0.35, 2.05, 9.9, 0, 1.92, 0]]]);
-  const K2 = fluido([[T_SEGGIO2 - 0.3, [-0.45, 1.95, 8.0, 0, 1.6, 0]], [P('b12', 'oggi'), [0, 1.98, 8.9, 0, 1.78, 0]], [END + 0.2, [0.3, 2.0, 9.4, 0, 1.86, 0]]]);
   const q = new THREE.Quaternion(), m3 = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
   function aggiorna(t) {
-    const due = t > T_ITALIA2 + 1, c = (due ? K2 : K1)(t); cam.position.set(c[0], c[1], c[2]); cam.lookAt(c[3], c[4], c[5]); fl.forEach((f, i) => f.update(t * 0.6 + i * 2)); let colpo = 0;
+    const due = false, c = K1(t); cam.position.set(c[0], c[1], c[2]); cam.lookAt(c[3], c[4], c[5]); fl.forEach((f, i) => f.update(t * 0.6 + i * 2)); let colpo = 0;
     chi.forEach((p, i) => { const tv = VOTO(i), a = due ? 0 : smooth(ramp(t, tv - 0.45, tv - 0.05)) * (1 - smooth(ramp(t, tv + 0.2, tv + 0.65))), dx = -p.x * Math.cos(p.g.rotation.y), y0 = p.g.position.y, su = BOCCA.y + 0.3 - y0, resp = 0.008 * Math.sin(t * 2.2 + i * 1.9);
-      const lato = p.x > 0 ? 'manoS' : 'manoD', s = p.x > 0 ? -1 : 1, rip = [s * 0.2, 0.72, 0.2], alta = [s * 0.12 + dx * 0.55, su - 0.08, 0.36], sal = due ? win(t, B.b12[0] + 0.1 + i * 0.12, P('b12', 'oggi') + 0.2, 0.25) + win(t, EXIT - 0.2 + i * 0.1, END + 1, 0.3) : 0;
+      const lato = p.x > 0 ? 'manoS' : 'manoD', s = p.x > 0 ? -1 : 1, rip = [s * 0.2, 0.72, 0.2], alta = [s * 0.12 + dx * 0.55, su - 0.08, 0.36], sal = 0;
       let mn = m3(rip, alta, a); const e = p.x > 0 ? 1 : -1, altra = p.x > 0 ? 'manoD' : 'manoS', ms = m3([e * 0.2, 0.72, 0.2], [e * 0.37 + 0.07 * Math.sin(t * 11 + i), 1.2, 0.16], smooth(clamp01(sal))); const guarda = due ? 0 : smooth(ramp(t, B.b7[0] - 0.2, B.b7[0] + 0.3));
       p.posa({ hip: [0, 0.6 + resp, 0], lean: 0.1 * a, twist: 0.18 * a * s, [lato]: mn, [altra]: ms, testa: [0.12 * a - 0.10 * guarda, -0.25 * a * Math.sign(p.x || 0.3) + 0.12 * Math.sin(t * 0.7 + i * 2), 0.05 * Math.sin(t * 1.1 + i)] });
-      const bl = Math.max(0, 1 - Math.abs(((t + i * 1.3) % 3.4) - 1.7) / 0.09), sorpresa = due ? 0 : win(t, P('b7', 'nessuno'), P('b7', 'centrali', 0, true) + 0.4, 0.2);
+      const bl = Math.max(0, 1 - Math.abs(((t + i * 1.3) % 3.4) - 1.7) / 0.09), sorpresa = due ? 0 : win(t, P('b7', 'nessuna'), P('b7', 'centrali', 0, true) + 0.4, 0.2);
       p.viso({ occhi: [guarda ? 0 : -Math.sign(p.x) * 0.5 * a, 0.6 * guarda - 0.5 * a], chiusi: bl, grandi: 1 + 0.1 * sorpresa, su: sorpresa, bocca: 0.6 * sorpresa, sorriso: 1, felice: sal });
       const m = S[NSC + i], cade = ramp(t, tv, tv + 0.28); m.visible = !due && t > tv - 0.6 && cade < 1; if (m.visible) { p.g.updateMatrixWorld(true); const h = V(...mn).applyMatrix4(p.g.matrixWorld).add(V(0, -0.12 + 0.0, 0.07)); const u = smooth(ramp(t, tv - 0.12, tv)); m.position.lerpVectors(h, BOCCA.clone().add(V(0, 0.16, 0)), u); m.position.y -= 0.36 * cade * cade; m.rotation.set(0, 0, 0.1 * (1 - u) * s); m.scale.setScalar(1); } colpo = Math.max(colpo, win(t, tv + 0.2, tv + 0.5, 0.1)); });
     for (let i = 0; i < NSC; i++) { const t0 = lerp(PIOGGIA[0], PIOGGIA[1] - 0.8, i / NSC), u = (t - t0) / 0.95, m = S[i]; m.visible = !due && u > 0 && u < 1; if (!m.visible) continue; const l = i % 2 ? 1 : -1, a = V(l * (1.5 + 0.4 * hash(i)), 1.7 + 1.0 * hash(i + 4), 1.2 + 0.6 * hash(i + 8)), k = BOCCA.clone().add(V(0, 0.95, 0.15)), v = Math.min(1, u / 0.82), z = BOCCA.clone().add(V(0, 0.14, 0)); m.position.set((1 - v) ** 2 * a.x + 2 * v * (1 - v) * k.x + v * v * z.x, (1 - v) ** 2 * a.y + 2 * v * (1 - v) * k.y + v * v * z.y, (1 - v) ** 2 * a.z + 2 * v * (1 - v) * k.z + v * v * z.z); m.position.y -= 0.34 * ramp(u, 0.82, 1); m.rotation.set((1 - v) * 2.5, (1 - v) * 4 * l, (1 - v) * l); m.scale.setScalar(1); if (u > 0.82) colpo = Math.max(colpo, 0.5); }

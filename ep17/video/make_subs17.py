@@ -3,8 +3,8 @@
 import json, re, sys, os
 sys.path.insert(0, '../audio'); from testo17 import TESTO
 PAR = json.load(open('../audio/parole.json')); B = json.load(open('../audio/battute.json'))['B']
-LEG = set("un una uno il lo la i gli le di a da in con su e ed ci si se lei come così ha è che circa sull' dai del".split()); C = []
-pul = lambda s: re.sub(r'[.,:;]+$', '', s).strip()
+LEG = set("un una uno il lo la i gli le di a da in con su e ed ci si se lei come così ha è che circa sull' dai del sui sugli dalla alla al ai degli dei chi".split()); C = []
+pul = lambda s: re.sub(r'[.,:;]+$', '', s.replace('«', '').replace('»', '')).strip()
 for id, txt in TESTO:
     w = txt.split(); p = [q for q in PAR if q[0] == id]; assert len(w) == len(p), id
     n = len(w); best = [0] + [None]*n; frm = [0]*(n + 1)
