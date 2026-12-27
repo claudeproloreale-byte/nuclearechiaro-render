@@ -1,0 +1,74 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Poppins,112,&H00FFFFFF,&H00FFFFFF,&H004A1C0C,&H804A1C0C,-1,0,0,0,100,100,0,0,1,9,3,5,40,40,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.95,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Questa luce blu
+Dialogue: 0,0:00:00.95,0:00:02.09,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}non è un effetto
+Dialogue: 0,0:00:02.09,0:00:02.69,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}speciale
+Dialogue: 0,0:00:02.69,0:00:03.63,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}È vera!
+Dialogue: 0,0:00:04.26,0:00:05.25,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}La vedi nell'acqua
+Dialogue: 0,0:00:05.25,0:00:05.85,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}intorno al
+Dialogue: 0,0:00:05.85,0:00:07.01,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}combustibile nucleare
+Dialogue: 0,0:00:08.04,0:00:08.79,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Nel vuoto niente
+Dialogue: 0,0:00:08.79,0:00:09.64,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}supera la luce
+Dialogue: 0,0:00:09.64,0:00:11.03,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}300.000 chilometri
+Dialogue: 0,0:00:11.03,0:00:11.71,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}al secondo
+Dialogue: 0,0:00:12.53,0:00:12.99,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ma nell'acqua
+Dialogue: 0,0:00:12.99,0:00:13.71,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}la luce rallenta
+Dialogue: 0,0:00:13.71,0:00:15.01,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}va a circa tre quarti
+Dialogue: 0,0:00:15.01,0:00:15.93,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}di quella velocità
+Dialogue: 0,0:00:16.63,0:00:17.32,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}E lì qualcuno
+Dialogue: 0,0:00:17.32,0:00:18.18,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}la sorpassa
+Dialogue: 0,0:00:18.18,0:00:19.17,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}gli elettroni!
+Dialogue: 0,0:00:19.80,0:00:20.41,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Il combustibile
+Dialogue: 0,0:00:20.41,0:00:21.59,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}emette raggi gamma
+Dialogue: 0,0:00:21.59,0:00:22.07,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Colpiscono
+Dialogue: 0,0:00:22.07,0:00:22.63,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}gli elettroni
+Dialogue: 0,0:00:22.63,0:00:23.17,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}dell'acqua
+Dialogue: 0,0:00:23.17,0:00:23.59,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}e li spingono
+Dialogue: 0,0:00:23.59,0:00:24.39,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}fortissimo
+Dialogue: 0,0:00:25.13,0:00:25.93,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Un aereo più veloce
+Dialogue: 0,0:00:25.93,0:00:27.27,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}del suono fa un boom
+Dialogue: 0,0:00:27.27,0:00:28.01,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Un elettrone
+Dialogue: 0,0:00:28.01,0:00:28.99,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}più veloce della luce
+Dialogue: 0,0:00:28.99,0:00:29.81,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}nell'acqua
+Dialogue: 0,0:00:29.81,0:00:30.63,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}fa un lampo blu
+Dialogue: 0,0:00:31.25,0:00:32.05,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Tantissimi lampi
+Dialogue: 0,0:00:32.05,0:00:32.69,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}insieme fanno
+Dialogue: 0,0:00:32.69,0:00:33.49,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}questo bagliore
+Dialogue: 0,0:00:33.49,0:00:35.03,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}È l'effetto Čerenkov
+Dialogue: 0,0:00:35.03,0:00:36.53,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}e nel 1958
+Dialogue: 0,0:00:36.53,0:00:37.64,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ha vinto il Nobel
+Dialogue: 0,0:00:38.52,0:00:39.47,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}E serve davvero
+Dialogue: 0,0:00:39.47,0:00:40.45,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}guardando il bagliore
+Dialogue: 0,0:00:40.45,0:00:40.99,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}gli ispettori
+Dialogue: 0,0:00:40.99,0:00:41.53,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}controllano
+Dialogue: 0,0:00:41.53,0:00:42.27,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}che il combustibile
+Dialogue: 0,0:00:42.27,0:00:43.03,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}usato sia ancora
+Dialogue: 0,0:00:43.03,0:00:43.93,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}al suo posto
+Dialogue: 0,0:00:44.57,0:00:45.24,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}In Giappone
+Dialogue: 0,0:00:45.24,0:00:46.20,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}sotto una montagna
+Dialogue: 0,0:00:46.20,0:00:47.30,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}50.000 tonnellate
+Dialogue: 0,0:00:47.30,0:00:48.06,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}d'acqua aspettano
+Dialogue: 0,0:00:48.06,0:00:49.08,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}lampi come questo
+Dialogue: 0,0:00:49.08,0:00:49.90,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Così si vedono
+Dialogue: 0,0:00:49.90,0:00:50.66,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}i neutrini
+Dialogue: 0,0:00:51.34,0:00:52.18,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}E chi guarda dal bordo
+Dialogue: 0,0:00:52.18,0:00:53.52,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}della piscina?
+Dialogue: 0,0:00:53.52,0:00:54.34,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Tranquillo
+Dialogue: 0,0:00:54.34,0:00:55.18,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}qualche metro d'acqua
+Dialogue: 0,0:00:55.18,0:00:55.84,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}basta a fermare
+Dialogue: 0,0:00:55.84,0:00:56.80,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}le radiazioni
+Dialogue: 0,0:00:57.47,0:00:58.29,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Tu di che colore
+Dialogue: 0,0:00:58.29,0:00:59.33,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}la immaginavi?
+Dialogue: 0,0:00:59.33,0:00:59.65,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Scrivimelo
+Dialogue: 0,0:00:59.65,0:01:00.49,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}nei commenti!

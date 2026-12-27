@@ -1,0 +1,80 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Poppins,112,&H00FFFFFF,&H00FFFFFF,&H004A1C0C,&H804A1C0C,-1,0,0,0,100,100,0,0,1,9,3,5,40,40,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.81,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Il primo reattore
+Dialogue: 0,0:00:00.81,0:00:01.71,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}nucleare non l'ha
+Dialogue: 0,0:00:01.71,0:00:02.78,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}costruito l'uomo!
+Dialogue: 0,0:00:03.41,0:00:04.36,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Si è acceso da solo
+Dialogue: 0,0:00:04.36,0:00:05.36,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}quasi 2 miliardi
+Dialogue: 0,0:00:05.36,0:00:06.14,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}di anni fa
+Dialogue: 0,0:00:06.14,0:00:07.46,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}sottoterra, in Africa
+Dialogue: 0,0:00:08.96,0:00:11.32,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Nel 1972, in Francia
+Dialogue: 0,0:00:11.32,0:00:12.02,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}un laboratorio
+Dialogue: 0,0:00:12.02,0:00:12.90,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}controlla dell'uranio
+Dialogue: 0,0:00:12.90,0:00:13.90,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}che arriva da Oklo
+Dialogue: 0,0:00:13.90,0:00:14.66,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}in Gabon
+Dialogue: 0,0:00:15.36,0:00:17.10,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}L'uranio 235 dovrebbe
+Dialogue: 0,0:00:17.10,0:00:19.86,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}essere lo 0,720%
+Dialogue: 0,0:00:19.86,0:00:20.58,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Sempre
+Dialogue: 0,0:00:20.58,0:00:22.96,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Qui è lo 0,717
+Dialogue: 0,0:00:23.67,0:00:24.51,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Sembra niente
+Dialogue: 0,0:00:24.51,0:00:25.15,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ma in tutto ne
+Dialogue: 0,0:00:25.15,0:00:26.29,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}mancano 200 chili
+Dialogue: 0,0:00:26.29,0:00:26.85,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}abbastanza
+Dialogue: 0,0:00:26.85,0:00:27.33,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}per una mezza
+Dialogue: 0,0:00:27.33,0:00:28.37,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}dozzina di bombe
+Dialogue: 0,0:00:29.07,0:00:30.14,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Qualcuno l'ha rubato?
+Dialogue: 0,0:00:30.14,0:00:30.60,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}No
+Dialogue: 0,0:00:30.60,0:00:31.60,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Si era già consumato
+Dialogue: 0,0:00:31.60,0:00:32.61,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}con la fissione
+Dialogue: 0,0:00:33.24,0:00:33.53,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}La prova
+Dialogue: 0,0:00:33.53,0:00:34.43,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}è nella roccia
+Dialogue: 0,0:00:34.43,0:00:35.11,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ci sono i resti
+Dialogue: 0,0:00:35.11,0:00:35.79,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}della fissione
+Dialogue: 0,0:00:35.79,0:00:36.77,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}come nel combustibile
+Dialogue: 0,0:00:36.77,0:00:38.03,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}usato delle centrali
+Dialogue: 0,0:00:38.69,0:00:39.34,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Oggi non potrebbe
+Dialogue: 0,0:00:39.34,0:00:40.19,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}più succedere
+Dialogue: 0,0:00:40.19,0:00:42.34,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ma allora l'uranio 235
+Dialogue: 0,0:00:42.34,0:00:43.65,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}era circa il 3%
+Dialogue: 0,0:00:43.65,0:00:43.97,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}come nelle
+Dialogue: 0,0:00:43.97,0:00:44.96,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}centrali di oggi
+Dialogue: 0,0:00:45.72,0:00:46.86,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Mancava solo l'acqua
+Dialogue: 0,0:00:46.86,0:00:48.06,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}È entrata nella roccia
+Dialogue: 0,0:00:48.06,0:00:48.72,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ha rallentato
+Dialogue: 0,0:00:48.72,0:00:49.36,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}i neutroni
+Dialogue: 0,0:00:49.36,0:00:50.04,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}ed è partita
+Dialogue: 0,0:00:50.04,0:00:51.24,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}la reazione a catena
+Dialogue: 0,0:00:51.95,0:00:52.80,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Il calore faceva
+Dialogue: 0,0:00:52.80,0:00:53.60,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}bollire l'acqua
+Dialogue: 0,0:00:53.60,0:00:54.18,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}e il reattore
+Dialogue: 0,0:00:54.18,0:00:55.00,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}si spegneva
+Dialogue: 0,0:00:55.00,0:00:56.12,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Poi l'acqua tornava
+Dialogue: 0,0:00:56.12,0:00:57.24,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}e si riaccendeva
+Dialogue: 0,0:00:57.92,0:00:59.05,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Circa mezz'ora acceso
+Dialogue: 0,0:00:59.05,0:01:00.61,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}due ore e mezza spento
+Dialogue: 0,0:01:00.61,0:01:01.39,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Per centinaia
+Dialogue: 0,0:01:01.39,0:01:02.43,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}di migliaia di anni!
+Dialogue: 0,0:01:03.28,0:01:03.94,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}E le scorie?
+Dialogue: 0,0:01:03.94,0:01:04.54,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}In gran parte
+Dialogue: 0,0:01:04.54,0:01:05.68,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}sono rimaste lì
+Dialogue: 0,0:01:05.68,0:01:06.16,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}nella roccia
+Dialogue: 0,0:01:06.16,0:01:06.57,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}per quasi
+Dialogue: 0,0:01:06.57,0:01:07.68,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}2 miliardi di anni
+Dialogue: 0,0:01:08.37,0:01:09.09,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Ecco perché Oklo
+Dialogue: 0,0:01:09.09,0:01:09.63,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}viene studiato
+Dialogue: 0,0:01:09.63,0:01:10.39,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}da chi progetta
+Dialogue: 0,0:01:10.39,0:01:11.65,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}i depositi di oggi
+Dialogue: 0,0:01:12.34,0:01:13.46,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Tu lo sapevi?
+Dialogue: 0,0:01:13.46,0:01:13.82,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}Scrivimelo
+Dialogue: 0,0:01:13.82,0:01:14.74,S,,0,0,0,,{\pos(540,1526)\fscx88\fscy88\t(0,90,\fscx100\fscy100)}nei commenti!
