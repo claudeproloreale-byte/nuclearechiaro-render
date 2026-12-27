@@ -4,8 +4,8 @@ import numpy as np, soundfile as sf, subprocess, json, re
 from scipy.signal import butter, sosfiltfilt, stft
 from scipy.ndimage import uniform_filter1d
 from testo17 import TESTO
-subprocess.run(['ffmpeg','-y','-loglevel','error','-i','../sorgenti/p17-voce.mp3','-ac','1','-ar','48000','voce_in.wav'], check=True)
-a, sr = sf.read('voce_in.wav')
+subprocess.run(['ffmpeg','-y','-loglevel','error','-i','../sorgenti/p17-voce-enhanced-v2.mp3','-af','volume=5.1dB','-ac','1','-ar','48000','voce_in.wav'], check=True)
+a, sr = sf.read('voce_in.wav')   # versione migliorata dall'autore (27/12), stessi tempi di p17-voce.mp3 e 5,1 dB più bassa: riportata allo stesso livello
 PH = {'b1': [(.67,2.77)], 'b2': [(4.92,8.26)], 'b3': [(10.16,14.46)], 'b4': [(16.55,18.85),(19.28,20.34),(21.04,22.66),(23.0,23.57)], 'b5': [(25.83,28.81)],
  'b6': [(30.94,32.13),(32.70,33.52),(33.69,34.88),(35.03,36.28)], 'b7': [(38.17,40.14),(40.33,41.25),(41.41,43.38),(43.53,44.38),(44.57,45.62)], 'b8': [(47.43,49.48),(49.90,50.51),(51.11,53.43)],
  'b9': [(55.36,56.74),(57.29,58.85),(59.03,61.0)], 'b10': [(63.14,64.85),(65.27,67.11),(67.41,68.62),(68.79,70.19)], 'b11': [(72.64,73.12),(74.0,75.54),(76.10,77.36),(77.77,79.33)],
