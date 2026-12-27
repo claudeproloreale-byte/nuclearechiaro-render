@@ -1,8 +1,8 @@
 # Puntata 17 — MUSICA ed EFFETTI. Uso: python3 audio17.py (da ep17/audio) → musica.wav, effetti.wav, mix17.wav
-# Dal 27/12/2026 (nota dell'autore: «più bassa e meno infantile»): pianoforte morbido e archi, 72 bpm, registro medio-basso, poche note;
-# niente kalimba, campanelli né shaker. L'umore segue la storia (apertura, strada, Chernobyl, seggio, spegnimento, oggi).
+# La musica è in musica17.py (tre stili ritmati, scelti con l'argomento); qui ci sono sezioni, effetti e mix.
 # Tutto si aggancia a parole.json: con la voce vera si sposta da solo. Con voice_fx.wav (da voce17.py) il mix abbassa la musica sotto la voce (−14 LUFS).
-import numpy as np, soundfile as sf, json, os, subprocess, re
+import numpy as np, soundfile as sf, json, os, subprocess, re, sys
+from musica17 import componi, TOCCO
 from scipy.signal import butter, sosfilt, fftconvolve
 SR = 48000; J = json.load(open('battute.json')); B, EXIT, END = J['B'], J['EXIT'], J['END']; PAR = json.load(open('parole.json'))
 def P(i, w, n=0, fine=False): return [p for p in PAR if p[0] == i and p[1].lower() == w.lower()][n][3 if fine else 2]
@@ -22,28 +22,13 @@ def put(bus, t0, x, amp=1.0, pan=0.0):
     if i < 0 or i >= N: return
     x = x[:N - i]; bus[i:i + len(x), 0] += x * amp * np.cos((pan + 1) * np.pi / 4) * 1.414; bus[i:i + len(x), 1] += x * amp * np.sin((pan + 1) * np.pi / 4) * 1.414
 # ---- strumenti
-def piano(f, d=3.2, brill=1.0):      # pianoforte con il feltro: parziali leggermente stonate, le alte si spengono prima, attacco morbido
-    t = tt(d); x = np.zeros(len(t)); b = 0.00035
-    for n in range(1, 11):
-        fn = f*n*np.sqrt(1 + b*n*n)
-        if fn > 5200: break
-        a = n**-1.15*np.exp(-fn/(2600*brill))
-        for det in (0.9994, 1.0006): x += a*np.sin(2*np.pi*fn*det*t + n*0.7)*(0.65*np.exp(-t*(2.2 + 0.55*n)) + 0.35*np.exp(-t*(0.75 + 0.22*n)))
-    return (0.5*x + 0.05*lp(rng.standard_normal(len(t)), 420)*np.exp(-t*45))*env(len(t), 0.010, min(0.6, d*0.4))
-def tocco(f, d=0.9): return 1.5*piano(f/2, d + 0.5, 0.8)      # note degli effetti: stesso pianoforte, un'ottava sotto (prima erano campanelli)
+STILE = sys.argv[1] if len(sys.argv) > 1 else 'anni60'      # anni60, elettronica, orchestra: vedi musica17.py
+def tocco(f, d=0.9): return TOCCO[STILE](f, d)
 def archi(ms, d, a=0.5, r=0.9, taglio=1300):
     t = tt(d); x = np.zeros(len(t))
     for m in ms:
         for det in (-0.09, 0.08): f = mtof(m + det); x += sum(np.sin(2*np.pi*f*k*t + k*1.3)/k for k in range(1, 8))
     return lp(x, taglio)*(1 + 0.05*np.sin(2*np.pi*4.6*t))/(2*len(ms))*env(len(t), a, r)
-def basso(f, d=1.1): t = tt(d); return (np.sin(2*np.pi*f*t) + 0.35*np.sin(4*np.pi*f*t)*np.exp(-t*5))*np.exp(-t*2.4)*env(len(t), 0.006, 0.1)
-def pulsa(f, d=0.42): t = tt(d); return lp(sum(np.sin(2*np.pi*f*k*t)/k for k in range(1, 7)), 520)*np.exp(-t*7)*env(len(t), 0.012, 0.12)      # archi bassi pizzicati piano, danno il passo
-# ---- musica: battute da 3,3 s (72 bpm); accordi aperti (none e settime), una o due note di melodia per battuta
-BEAT = 60/72; BAR = 4*BEAT
-AC = {'C': (36, [48, 55, 62, 64]), 'G': (43, [50, 55, 59, 62]), 'F': (41, [48, 53, 57, 67]), 'a': (45, [52, 57, 60, 67]), 'e': (40, [52, 55, 59, 62]), 'd': (38, [50, 57, 60, 65])}
-GIRI = {'festa': ['C', 'G', 'a', 'F'], 'strada': ['a', 'F', 'C', 'G'], 'cupo': ['a', 'F'], 'seggio': ['d', 'a', 'F', 'G'], 'spento': ['a', 'e', 'F', 'd'], 'oggi': ['F', 'G', 'a', 'C']}
-FIG = {'festa': [0, 1, 2, 1, 3, 1, 2, 1], 'strada': [0, None, 1, 2, None, 1, 3, None], 'cupo': [0, None, None, None, None, None, None, None], 'seggio': [0, None, 1, None, 2, None, 1, None], 'spento': [0, None, None, None, 2, None, None, None], 'oggi': [0, 1, 2, None, 3, None, 2, 1]}
-MEL = {'festa': [(0, 72), (2.5, 74)], 'strada': [(0.5, 72), (3, 71)], 'cupo': [], 'seggio': [(1, 69)], 'spento': [(1, 64)], 'oggi': [(0, 72), (2, 76)]}
 def sez(t):
     if t < T_ITA - 0.6: return 'festa'
     if t < CHE - 1.2: return 'strada'
@@ -56,24 +41,7 @@ def sez(t):
     if t < T_POD - 0.5: return 'strada'
     if OGGI - 0.9 < t < B['b16'][0] - 0.9: return 'strada'
     return 'festa'
-t0, k, prec = 0.05, 0, None
-while t0 < END - 1.2:
-    s = sez(t0); k = 0 if s != prec else k + 1; prec = s; b, ch = AC[GIRI[s][k % len(GIRI[s])]]; tacet = CHE - 0.1 < t0 + 0.8 < CHE + 1.2
-    q = {'festa': 1, 'strada': .85, 'cupo': .6, 'seggio': .8, 'spento': .7, 'oggi': .95}[s]
-    if not tacet:
-        for j, n in enumerate(FIG[s]):
-            if n is not None: put(mus, t0 + j*BEAT/2 + 0.012*rng.standard_normal(), piano(mtof(ch[n])), 0.30*q*(1.1 if j == 0 else 0.62 + 0.10*rng.random()), -0.22 + 0.13*n)
-        for u, m in MEL[s]:
-            m2 = min([c + 12*o for c in ch for o in (0, 1, 2)], key=lambda c: abs(c - m)); put(mus, t0 + u*BEAT, piano(mtof(m2), 3.6), 0.34*q, 0.18)
-        put(mus, t0, piano(mtof(b), 4.0, 0.7), 0.26*q); put(mus, t0, basso(mtof(b), 2.6), 0.08*q)
-        if s in ('festa', 'strada', 'oggi', 'seggio'):
-            for j in range(8): put(mus, t0 + j*BEAT/2, pulsa(mtof(b + (0 if b > 40 else 12))), 0.085*q*(1 if j % 4 == 0 else 0.6), -0.15)
-    put(mus, t0, archi([c - (12 if s == 'cupo' else 0) for c in ch[:3]], BAR + 1.4, 1.1, 1.3, 800 if s in ('cupo', 'spento') else 1300), {'cupo': 0.34, 'spento': 0.30}.get(s, 0.20))
-    t0 += BAR
-for m, a in ((36, .4), (48, .3), (55, .24), (64, .24), (74, .18)): put(mus, END - 2.3, piano(mtof(m), 2.3), a)
-mus = np.stack([hp(mus[:, i], 110) for i in range(2)], 1)      # i bassi restano leggeri: non coprono la voce e sul telefono non si sentirebbero
-ir_t = tt(1.4); ir = np.stack([rng.standard_normal(len(ir_t))*np.exp(-ir_t*4.2) for _ in range(2)], 1); ir[:int(0.012*SR)] = 0
-mus += np.stack([fftconvolve(lp(mus[:, i], 5000), ir[:, i])[:N] for i in range(2)], 1)*0.16/np.sqrt((ir**2).sum(0)).mean()
+mus = componi(STILE, sez, N, (CHE - 0.12, CHE + 1.0), EXIT + 0.25)
 # ---- effetti
 def soffio(d, f0, f1, forma=2.0):
     n = int(d*SR); x = rng.standard_normal(n); out = np.zeros(n); K = 24
@@ -133,8 +101,8 @@ spegne(OGGI + 0.1); put(fx, RIPA, bloop(520, 180, 0.45), 0.22); put(fx, ZERO - 0
 fx *= 0.55
 coda = np.ones(N); n = int(0.7*SR); coda[-n:] = np.cos(np.linspace(0, np.pi/2, n))**1.2; mus *= coda[:, None]; fx *= coda[:, None]
 def lufs(f): return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', subprocess.run(['ffmpeg', '-hide_banner', '-i', f, '-af', 'ebur128=framelog=quiet', '-f', 'null', '-'], capture_output=True, text=True).stderr)[-1])
-MUSICA = -18.0      # volume della musica in LUFS prima del mix (la kalimba era a -13,7: 4 dB in meno)
-sf.write('m.wav', mus/np.abs(mus).max()*0.5, SR, subtype='FLOAT'); mus = mus/np.abs(mus).max()*0.5*10**((MUSICA - lufs('m.wav'))/20); os.remove('m.wav')
+MUSICA = -21.8      # dB della musica sopra i 300 Hz, cioè come si sente da un telefono (la kalimba era a -19: circa 3 dB in meno)
+mus *= 10**((MUSICA - 20*np.log10(np.sqrt((hp(hp(mus.mean(1), 300), 300)**2).mean())))/20)
 sf.write('musica.wav', np.clip(mus*0.6, -1, 1), SR); sf.write('effetti.wav', np.clip(fx, -1, 1), SR); voce = None
 if os.path.exists('voice_fx.wav'): v, _ = sf.read('voice_fx.wav'); voce = np.zeros(N); voce[:min(N, len(v))] = v[:N]
 if voce is None: mix = mus*0.5 + fx*0.8; LU = -19
