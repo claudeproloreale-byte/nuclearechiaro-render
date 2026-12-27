@@ -48,7 +48,7 @@ export function creaPrimoPiano17(hud, hudCam, MONDI) {
   const tutti = [tit, cont, num, ref, anello, S0, ...S3, lex, FRT, ...TSMR, TEU, ...Object.values(TA)];
   function aggiorna(t, mondo, cover) {
     tutti.forEach(f => { f.m.visible = false; }); cad.forEach(m => { m.visible = false; });
-    if (cover) { tit.d(1); tit.mostra(1); return; }
+    if (cover) return;   // copertina: il titolo lo scrive make_cover17.py
     { const f = B.b1[1] + 0.15, o = 1 - smooth(ramp(t, f, f + 0.35)); if (o > 0.003) { tit.d(1); tit.mostra(1 + 0.035 * Math.sin(Math.min(1, t / 0.35) * Math.PI) + 0.15 * (1 - o)); tit.m.material.opacity = o; } }
     { const a = B.b1[1] + 0.35, k = dentro(t, a, EXIT + 0.4); if (k > 0) { let s = 0; for (const [q] of ANNI) if (q > a) s = Math.max(s, win(t, q, q + 0.6, 0.2)); cont.d(cifreA(t)); cont.mostra(k * (1 + 0.05 * s)); } }
     if (mondo === 'smr') { const M = MONDI.smr; aggancia3(TSMR[0], M, M.CLASSICA, dentro(t, B.b12[0] + 0.15, T_EUROPA - 0.05)); aggancia3(TSMR[1], M, M.PICCOLO, dentro(t, EV.pezzi[1] - 0.2, T_EUROPA - 0.05)); }
