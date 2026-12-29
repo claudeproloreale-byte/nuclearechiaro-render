@@ -1,0 +1,113 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Poppins,112,&H00FFFFFF,&H00FFFFFF,&H004A1C0C,&H804A1C0C,-1,0,0,0,100,100,0,0,1,8,2,5,40,40,40,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.09,S,,0,0,0,,{\pos(540,1526)}Sono un ingegnere
+Dialogue: 0,0:00:01.09,0:00:02.01,S,,0,0,0,,{\pos(540,1526)}nucleare e ho sempre
+Dialogue: 0,0:00:02.01,0:00:03.33,S,,0,0,0,,{\pos(540,1526)}votato a sinistra
+Dialogue: 0,0:00:03.33,0:00:03.87,S,,0,0,0,,{\pos(540,1526)}ma proprio sul
+Dialogue: 0,0:00:03.87,0:00:04.63,S,,0,0,0,,{\pos(540,1526)}nucleare la sinistra
+Dialogue: 0,0:00:04.63,0:00:05.85,S,,0,0,0,,{\pos(540,1526)}mi sta perdendo
+Dialogue: 0,0:00:06.69,0:00:07.69,S,,0,0,0,,{\pos(540,1526)}A settembre PD
+Dialogue: 0,0:00:07.69,0:00:08.83,S,,0,0,0,,{\pos(540,1526)}5 Stelle e AVS
+Dialogue: 0,0:00:08.83,0:00:09.69,S,,0,0,0,,{\pos(540,1526)}hanno votato contro
+Dialogue: 0,0:00:09.69,0:00:10.95,S,,0,0,0,,{\pos(540,1526)}la legge sul nucleare
+Dialogue: 0,0:00:11.15,0:00:11.79,S,,0,0,0,,{\pos(540,1526)\1c&H5CE0FF&}Ci siamo noi
+Dialogue: 0,0:00:11.79,0:00:12.89,S,,0,0,0,,{\pos(540,1526)\1c&H5CE0FF&}quelli che denunciano
+Dialogue: 0,0:00:12.89,0:00:13.51,S,,0,0,0,,{\pos(540,1526)\1c&H5CE0FF&}il carattere
+Dialogue: 0,0:00:13.51,0:00:14.43,S,,0,0,0,,{\pos(540,1526)\1c&H5CE0FF&}propagandistico
+Dialogue: 0,0:00:14.43,0:00:15.63,S,,0,0,0,,{\pos(540,1526)\1c&H5CE0FF&}della vostra scelta
+Dialogue: 0,0:00:15.63,0:00:16.69,S,,0,0,0,,{\pos(540,1526)\1c&H5CE0FF&}sul nucleare
+Dialogue: 0,0:00:16.98,0:00:18.74,S,,0,0,0,,{\pos(540,1526)\1c&H5CE0FF&}Ci vogliono decenni!
+Dialogue: 0,0:00:18.98,0:00:19.68,S,,0,0,0,,{\pos(540,1526)}Sui tempi un po'
+Dialogue: 0,0:00:19.68,0:00:20.60,S,,0,0,0,,{\pos(540,1526)}ha ragione
+Dialogue: 0,0:00:20.60,0:00:21.14,S,,0,0,0,,{\pos(540,1526)}in Finlandia
+Dialogue: 0,0:00:21.14,0:00:22.12,S,,0,0,0,,{\pos(540,1526)}per l'ultimo reattore
+Dialogue: 0,0:00:22.12,0:00:22.90,S,,0,0,0,,{\pos(540,1526)}quasi 18 anni
+Dialogue: 0,0:00:22.90,0:00:24.14,S,,0,0,0,,{\pos(540,1526)}ci sono voluti
+Dialogue: 0,0:00:24.26,0:00:24.88,S,,0,0,0,,{\pos(540,1526)}Ma allora è un motivo
+Dialogue: 0,0:00:24.88,0:00:25.42,S,,0,0,0,,{\pos(540,1526)}per decidere
+Dialogue: 0,0:00:25.42,0:00:26.60,S,,0,0,0,,{\pos(540,1526)}il prima possibile
+Dialogue: 0,0:00:27.08,0:00:28.32,S,,0,0,0,,{\pos(540,1526)}Ed inoltre con gli SMR
+Dialogue: 0,0:00:28.32,0:00:29.08,S,,0,0,0,,{\pos(540,1526)}i tempi dovrebbero
+Dialogue: 0,0:00:29.08,0:00:30.36,S,,0,0,0,,{\pos(540,1526)}essere molto ridotti
+Dialogue: 0,0:00:30.67,0:00:31.59,S,,0,0,0,,{\pos(540,1526)\1c&H5CE0FF&}Nucleare?
+Dialogue: 0,0:00:31.59,0:00:32.45,S,,0,0,0,,{\pos(540,1526)\1c&H5CE0FF&}Sì, no?
+Dialogue: 0,0:00:33.09,0:00:34.25,S,,0,0,0,,{\pos(540,1526)\1c&H5CE0FF&}Sì, assolutamente sì
+Dialogue: 0,0:00:34.25,0:00:35.21,S,,0,0,0,,{\pos(540,1526)\1c&H5CE0FF&}alla fusione
+Dialogue: 0,0:00:35.44,0:00:36.14,S,,0,0,0,,{\pos(540,1526)}Peccato che una
+Dialogue: 0,0:00:36.14,0:00:36.86,S,,0,0,0,,{\pos(540,1526)}centrale a fusione
+Dialogue: 0,0:00:36.86,0:00:38.48,S,,0,0,0,,{\pos(540,1526)}oggi, non esista
+Dialogue: 0,0:00:38.48,0:00:38.94,S,,0,0,0,,{\pos(540,1526)}Dire sì solo
+Dialogue: 0,0:00:38.94,0:00:39.42,S,,0,0,0,,{\pos(540,1526)}alla fusione
+Dialogue: 0,0:00:39.42,0:00:39.94,S,,0,0,0,,{\pos(540,1526)}in pratica
+Dialogue: 0,0:00:39.94,0:00:40.62,S,,0,0,0,,{\pos(540,1526)}è come dire no
+Dialogue: 0,0:00:40.62,0:00:41.66,S,,0,0,0,,{\pos(540,1526)}al nucleare
+Dialogue: 0,0:00:41.78,0:00:42.88,S,,0,0,0,,{\pos(540,1526)\1c&H5CE0FF&}E noi non abbiamo
+Dialogue: 0,0:00:42.88,0:00:44.08,S,,0,0,0,,{\pos(540,1526)\1c&H5CE0FF&}alcuna preclusione
+Dialogue: 0,0:00:44.08,0:00:45.08,S,,0,0,0,,{\pos(540,1526)\1c&H5CE0FF&}ideologica
+Dialogue: 0,0:00:45.08,0:00:45.78,S,,0,0,0,,{\pos(540,1526)\1c&H5CE0FF&}Il problema che noi
+Dialogue: 0,0:00:45.78,0:00:46.98,S,,0,0,0,,{\pos(540,1526)\1c&H5CE0FF&}poniamo è di costi
+Dialogue: 0,0:00:46.98,0:00:48.48,S,,0,0,0,,{\pos(540,1526)\1c&H5CE0FF&}e tempi di produzione
+Dialogue: 0,0:00:48.85,0:00:49.85,S,,0,0,0,,{\pos(540,1526)}Domanda giusta
+Dialogue: 0,0:00:49.85,0:00:50.81,S,,0,0,0,,{\pos(540,1526)}e infatti il PD dice
+Dialogue: 0,0:00:50.81,0:00:52.25,S,,0,0,0,,{\pos(540,1526)}prima le rinnovabili
+Dialogue: 0,0:00:52.43,0:00:53.05,S,,0,0,0,,{\pos(540,1526)}Per me, invece
+Dialogue: 0,0:00:53.05,0:00:54.29,S,,0,0,0,,{\pos(540,1526)}servono tutte e due
+Dialogue: 0,0:00:54.29,0:00:54.87,S,,0,0,0,,{\pos(540,1526)}insieme
+Dialogue: 0,0:00:55.60,0:00:56.88,S,,0,0,0,,{\pos(540,1526)}E la destra cosa dice?
+Dialogue: 0,0:00:57.00,0:00:58.36,S,,0,0,0,,{\pos(540,1526)\1c&H5CE0FF&}Il nucleare in tutto
+Dialogue: 0,0:00:58.36,0:00:59.12,S,,0,0,0,,{\pos(540,1526)\1c&H5CE0FF&}il mondo è la forma
+Dialogue: 0,0:00:59.12,0:01:00.80,S,,0,0,0,,{\pos(540,1526)\1c&H5CE0FF&}di energia più sicura
+Dialogue: 0,0:01:00.80,0:01:02.28,S,,0,0,0,,{\pos(540,1526)\1c&H5CE0FF&}più pulita e meno
+Dialogue: 0,0:01:02.28,0:01:03.94,S,,0,0,0,,{\pos(540,1526)\1c&H5CE0FF&}costosa in assoluto
+Dialogue: 0,0:01:04.31,0:01:05.03,S,,0,0,0,,{\pos(540,1526)}Sicura e pulita
+Dialogue: 0,0:01:05.03,0:01:06.59,S,,0,0,0,,{\pos(540,1526)}come eolico e solare
+Dialogue: 0,0:01:06.59,0:01:07.17,S,,0,0,0,,{\pos(540,1526)}qui mi tocca dare
+Dialogue: 0,0:01:07.17,0:01:08.33,S,,0,0,0,,{\pos(540,1526)}ragione a Salvini
+Dialogue: 0,0:01:08.58,0:01:09.54,S,,0,0,0,,{\pos(540,1526)}La meno costosa
+Dialogue: 0,0:01:09.54,0:01:10.94,S,,0,0,0,,{\pos(540,1526)}non proprio
+Dialogue: 0,0:01:11.51,0:01:12.60,S,,0,0,0,,{\pos(540,1526)}Una centrale nuova
+Dialogue: 0,0:01:12.60,0:01:13.40,S,,0,0,0,,{\pos(540,1526)}oggi, fa corrente
+Dialogue: 0,0:01:13.40,0:01:14.76,S,,0,0,0,,{\pos(540,1526)}più cara del sole, ma
+Dialogue: 0,0:01:14.76,0:01:15.58,S,,0,0,0,,{\pos(540,1526)}la produce in maniera
+Dialogue: 0,0:01:15.58,0:01:16.78,S,,0,0,0,,{\pos(540,1526)}più costante, quindi
+Dialogue: 0,0:01:16.78,0:01:17.68,S,,0,0,0,,{\pos(540,1526)}anche di notte e nelle
+Dialogue: 0,0:01:17.68,0:01:18.82,S,,0,0,0,,{\pos(540,1526)}giornate nuvolose
+Dialogue: 0,0:01:19.51,0:01:20.09,S,,0,0,0,,{\pos(540,1526)}Eppure un'altra
+Dialogue: 0,0:01:20.09,0:01:21.11,S,,0,0,0,,{\pos(540,1526)}sinistra c'è
+Dialogue: 0,0:01:21.11,0:01:21.65,S,,0,0,0,,{\pos(540,1526)}In Inghilterra
+Dialogue: 0,0:01:21.65,0:01:22.43,S,,0,0,0,,{\pos(540,1526)}i laburisti hanno
+Dialogue: 0,0:01:22.43,0:01:23.09,S,,0,0,0,,{\pos(540,1526)}finanziato due
+Dialogue: 0,0:01:23.09,0:01:24.01,S,,0,0,0,,{\pos(540,1526)}nuovi reattori
+Dialogue: 0,0:01:24.01,0:01:25.05,S,,0,0,0,,{\pos(540,1526)}e in Finlandia i Verdi
+Dialogue: 0,0:01:25.05,0:01:26.59,S,,0,0,0,,{\pos(540,1526)}hanno detto sì
+Dialogue: 0,0:01:27.30,0:01:27.80,S,,0,0,0,,{\pos(540,1526)}Clima, lavoro
+Dialogue: 0,0:01:27.80,0:01:28.98,S,,0,0,0,,{\pos(540,1526)}e bollette per me sono
+Dialogue: 0,0:01:28.98,0:01:29.84,S,,0,0,0,,{\pos(540,1526)}temi sia di destra
+Dialogue: 0,0:01:29.84,0:01:31.04,S,,0,0,0,,{\pos(540,1526)}che di sinistra
+Dialogue: 0,0:01:31.04,0:01:31.76,S,,0,0,0,,{\pos(540,1526)}e il nucleare li
+Dialogue: 0,0:01:31.76,0:01:32.98,S,,0,0,0,,{\pos(540,1526)}tocca tutti e tre
+Dialogue: 0,0:01:33.54,0:01:34.14,S,,0,0,0,,{\pos(540,1526)}Quindi faccio
+Dialogue: 0,0:01:34.14,0:01:34.40,S,,0,0,0,,{\pos(540,1526)}un appello
+Dialogue: 0,0:01:34.40,0:01:35.40,S,,0,0,0,,{\pos(540,1526)}al campo largo
+Dialogue: 0,0:01:35.68,0:01:36.52,S,,0,0,0,,{\pos(540,1526)}Vi chiedo di guardare
+Dialogue: 0,0:01:36.52,0:01:37.58,S,,0,0,0,,{\pos(540,1526)}i dati, tutti
+Dialogue: 0,0:01:37.58,0:01:38.80,S,,0,0,0,,{\pos(540,1526)}anche quelli scomodi
+Dialogue: 0,0:01:38.94,0:01:39.68,S,,0,0,0,,{\pos(540,1526)}e di riconsiderare
+Dialogue: 0,0:01:39.68,0:01:40.76,S,,0,0,0,,{\pos(540,1526)}il nucleare
+Dialogue: 0,0:01:41.66,0:01:42.44,S,,0,0,0,,{\pos(540,1526)}Io voglio continuare
+Dialogue: 0,0:01:42.44,0:01:43.76,S,,0,0,0,,{\pos(540,1526)}a votare a sinistra
+Dialogue: 0,0:01:43.88,0:01:44.38,S,,0,0,0,,{\pos(540,1526)}ma mi dovete
+Dialogue: 0,0:01:44.38,0:01:45.52,S,,0,0,0,,{\pos(540,1526)}dare una mano
+Dialogue: 0,0:01:46.72,0:01:47.32,S,,0,0,0,,{\pos(540,1526)}Seguimi per altre
+Dialogue: 0,0:01:47.32,0:01:48.50,S,,0,0,0,,{\pos(540,1526)}verità sul nucleare

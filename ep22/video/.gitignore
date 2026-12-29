@@ -1,0 +1,9 @@
+*.mp4
+*.log
+foglio*.jpg
+p?.jpg
+node_modules
+vecchia_v*
+dati/hdr
+dati/tex
+l.txt
