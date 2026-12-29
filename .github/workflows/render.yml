@@ -72,6 +72,8 @@ jobs:
           ls segs | sort | sed "s|^|file 'segs/|; s|$|'|" > list.txt
           cat list.txt
           ffmpeg -y -loglevel error -f concat -safe 0 -i list.txt -c copy pub/${{ inputs.tag }}.mp4
+          # GitHub non accetta file oltre 100 MB: se serve si ricomprime
+          if [ $(stat -c %s pub/${{ inputs.tag }}.mp4) -gt 95000000 ]; then ffmpeg -y -loglevel error -i pub/${{ inputs.tag }}.mp4 -c:v libx264 -crf 20 -maxrate 6M -bufsize 12M -preset medium -pix_fmt yuv420p tmp.mp4 && mv tmp.mp4 pub/${{ inputs.tag }}.mp4; fi
           ffprobe -v error -show_entries format=duration -of csv=p=0 pub/${{ inputs.tag }}.mp4
       - uses: actions/upload-artifact@v4
         with:
