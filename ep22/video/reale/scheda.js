@@ -3,6 +3,7 @@
 import { THREE, V, clamp01, smooth, ramp, lerp, hash, cam, mat, M, std, tela, fb } from './att.js';
 import { curva } from './camera.js';
 import { P, B, EV, END, T_AULA, T_SEGGIO2 } from '../tempi.js';
+const COV = (q => q && q.split(',').map(Number))(new URLSearchParams(location.search).get('cov'));      // inquadratura della copertina
 export async function scheda(r, hdr) {
   const sc = new THREE.Scene(), c = cam(sc, 30, 0.01, 30); sc.background = new THREE.Color(0xf3dcb8); sc.environment = hdr.interno.env; sc.environmentIntensity = 0.55;
   const legno = await mat('dark_wood', [1.6, 1.6], { color: 0xb09078, roughness: 0.75 }); M(new THREE.PlaneGeometry(3, 3).rotateX(-Math.PI / 2), legno, sc, V(0, 0, 0));
@@ -34,7 +35,7 @@ export async function scheda(r, hdr) {
   const K1 = curva([[0, [-0.12, 0.27, 0.37, 0.012, 0.012, -0.075]], [a3, [-0.09, 0.27, 0.36, 0.008, 0.01, -0.062]], [EV.ripensa, [-0.05, 0.24, 0.31, -0.012, 0.008, -0.04]], [T_AULA + 0.3, [-0.02, 0.22, 0.285, -0.018, 0.008, -0.034]]], 0.25);
   const K2 = curva([[T_SEGGIO2 - 0.3, [0.13, 0.31, 0.46, 0.035, 0.02, -0.085]], [EV.mano, [0.04, 0.27, 0.37, 0.004, 0.012, -0.06]], [END, [-0.02, 0.23, 0.31, -0.015, 0.008, -0.04]]], 0.3);
   return { sc, c, exp: 1.0, bloom: 0.05, aggiorna(t, j) {
-    const due = t > T_AULA + 1, k = (due ? K2 : K1)(t); c.position.set(k[0], k[1], k[2]); const m = V(k[3], k[4], k[5] + 0.036);
+    const due = t > T_AULA + 1, k = COV || (due ? K2 : K1)(t); c.position.set(k[0], k[1], k[2]); const m = V(k[3], k[4], k[5] + 0.036);
     // profondità di campo vera: l'obiettivo si sposta sul cerchio dell'apertura e resta puntato sul fuoco
     if (j) { const d = m.clone().sub(c.position), f = d.length(), dx = V(0, 1, 0).cross(d).normalize(), dy = d.clone().cross(dx).normalize(); c.position.addScaledVector(dx, j[0] * 0.0021).addScaledVector(dy, j[1] * 0.0021); } c.lookAt(m);
     const p = (due ? pun2 : pun)(t), tre = due ? 0.0006 * smooth(ramp(t, EV.mano - 0.3, EV.mano + 0.5)) : 0; mt.position.set(p[0] + tre * Math.sin(t * 13), p[1] + tre * Math.sin(t * 9 + 1), p[2] + tre * Math.cos(t * 11)); mt.rotation.set(0.62, 0, -0.52 + 0.04 * Math.sin(t * 1.7)); mt.rotation.order = 'ZXY';
